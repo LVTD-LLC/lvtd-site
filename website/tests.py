@@ -11,30 +11,44 @@ from website.models import BlogPost
 
 
 class HomePageTests(TestCase):
-    @patch("website.views.catalogue")
-    def test_homepage_shows_work_and_released_games(self, catalogue: Mock) -> None:
-        catalogue.return_value = {"demo": {"title": "Demo game", "slug": "demo"}}
+    def test_homepage_links_to_collections_and_contact(self):
         response = self.client.get(reverse("home"))
-        self.assertContains(response, 'href="/demo/"')
-        for name in (
-            "ShipRust",
-            "TastefulKit",
-            "Drape",
-            "Jev Benchmark",
-            "AI Steering",
-        ):
-            self.assertContains(response, name)
-        for route in ("projects", "games", "research", "blog-list"):
-            self.assertContains(response, f'href="{reverse(route)}"')
+        for route in ("products", "services", "blog-list"):
+            self.assertContains(response, f'href="{reverse(route)}"', count=2)
+        self.assertContains(response, "mailto:rasul@lvtd.dev")
         self.assertNotContains(response, "deposit")
         self.assertNotContains(response, "OpenClaw")
         self.assertNotContains(response, "buy.stripe.com")
 
-    @patch("website.views.catalogue", return_value={})
-    def test_homepage_still_works_without_the_arcade(self, catalogue: Mock) -> None:
-        response = self.client.get(reverse("home"))
-        self.assertContains(response, "Browse the arcade")
+    @patch("website.views.catalogue")
+    def test_products_combines_apps_games_and_client_work(self, catalogue):
+        catalogue.return_value = {"demo": {"title": "Demo game", "slug": "demo"}}
+        response = self.client.get(reverse("products"))
+        self.assertContains(response, 'href="/demo/"')
+        self.assertContains(response, "Meliora Advisory")
         self.assertContains(response, "Drape")
+        self.assertNotContains(response, "Jev Benchmark")
+
+    @patch("website.views.catalogue", return_value={})
+    def test_products_still_works_without_the_arcade(self, catalogue):
+        response = self.client.get(reverse("products"))
+        self.assertContains(response, "temporarily unavailable")
+        self.assertContains(response, "Drape")
+
+    def test_services_and_product_discovery(self):
+        response = self.client.get(reverse("services"))
+        for phrase in (
+            "Autonomous AI systems",
+            "MVP",
+            "production app",
+            "SEO &amp; AEO",
+            "search engines and AI assistants",
+            "mailto:rasul@lvtd.dev",
+        ):
+            self.assertContains(response, phrase)
+        sitemap = self.client.get(reverse("sitemap"))
+        for route in ("products", "services"):
+            self.assertContains(sitemap, reverse(route) + "</loc>")
 
     def test_homepage_has_legal_links(self) -> None:
         client = Client()
@@ -47,15 +61,17 @@ class HomePageTests(TestCase):
 
     def test_shared_navigation_marks_current_section(self) -> None:
         for route, label in (
-            ("projects", "Projects"),
-            ("research", "Research"),
+            ("products", "Products"),
+            ("services", "Services"),
             ("blog-list", "Blog"),
         ):
             with self.subTest(route=route):
                 response = self.client.get(reverse(route))
                 self.assertContains(response, 'aria-label="Primary navigation"')
                 self.assertContains(response, f'aria-current="page">{label}</a>')
-                self.assertContains(response, "prefers-color-scheme: dark")
+                self.assertContains(
+                    response, 'name="color-scheme" content="only light"'
+                )
                 self.assertContains(response, 'href="#main-content"')
 
     @override_settings(SITE_URL="https://lvtd.test")
@@ -111,13 +127,13 @@ class ProjectsPageTests(TestCase):
                 self.assertContains(
                     detail, f'rel="canonical" href="https://lvtd.test{url}"'
                 )
-                self.assertContains(detail, 'aria-current="location">Projects</a>')
+                self.assertContains(detail, 'aria-current="location">Products</a>')
                 for link in entry["links"]:
                     target = link.get("url") or reverse(link["route"])
                     self.assertContains(detail, f'href="{escape(target)}"')
 
-    def test_featured_projects_open_their_profiles(self):
-        page = self.client.get(reverse("home"))
+    def test_products_open_their_profiles(self):
+        page = self.client.get(reverse("products"))
         for slug in ("shiprust", "tastefulkit", "drape"):
             self.assertContains(page, f'href="/projects/{slug}/"')
         self.assertNotContains(page, "https://shiprust.com/")
@@ -140,7 +156,9 @@ class ResearchPageTests(TestCase):
         self.assertContains(response, "https://github.com/LVTD-LLC/ai-steering")
         self.assertContains(response, "https://github.com/LVTD-LLC/lvtd-site")
         self.assertContains(response, "https://lvtd.test/research/")
-        self.assertContains(self.client.get(reverse("home")), reverse("research"))
+        blog = self.client.get(reverse("blog-list"))
+        for route in ("jev-benchmark", "ai-steering"):
+            self.assertContains(blog, reverse(route))
         self.assertContains(
             self.client.get(reverse("sitemap")),
             "<loc>https://lvtd.test/research/</loc>",
@@ -595,7 +613,7 @@ class JevArticleTests(TestCase):
         )
         self.assertContains(response, '<figure class="jev-chart">')
         self.assertNotContains(response, post.body)
-        for source in ("home", "blog-list", "sitemap", "jev-benchmark"):
+        for source in ("blog-list", "sitemap", "jev-benchmark"):
             self.assertContains(self.client.get(reverse(source)), url)
         post.is_published = False
         post.save()

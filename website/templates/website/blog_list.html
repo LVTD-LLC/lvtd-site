@@ -1,11 +1,11 @@
 {% extends "website/base.html" %}
 
-{% block title %}LVTD Blog - Product engineering notes{% endblock %}
-{% block description %}Practical notes from LVTD on product engineering, shipping, automation, and building useful software products.{% endblock %}
-{% block og_title %}LVTD Blog - Product engineering notes{% endblock %}
-{% block og_description %}Practical notes from LVTD on product engineering, shipping, automation, and building useful software products.{% endblock %}
-{% block twitter_title %}LVTD Blog - Product engineering notes{% endblock %}
-{% block twitter_description %}Practical notes from LVTD on product engineering, shipping, automation, and building useful software products.{% endblock %}
+{% block title %}LVTD Blog - Research and posts{% endblock %}
+{% block description %}Research and posts from LVTD on AI, automation, and building software.{% endblock %}
+{% block og_title %}LVTD Blog - Research and posts{% endblock %}
+{% block og_description %}Research and posts from LVTD on AI, automation, and building software.{% endblock %}
+{% block twitter_title %}LVTD Blog - Research and posts{% endblock %}
+{% block twitter_description %}Research and posts from LVTD on AI, automation, and building software.{% endblock %}
 {% block structured_data %}
   {{ block.super }}
   <script type="application/ld+json">
@@ -14,12 +14,17 @@
       "@type": "Blog",
       "name": "LVTD Blog",
       "url": "{{ canonical_url }}",
-      "description": "Practical notes from LVTD on product engineering, shipping, automation, and building useful software products."
+      "description": "Research and posts from LVTD on AI, automation, and building software."
     }
   </script>
 {% endblock %}
 
 {% block content %}
 <header class="index-intro motif-leaves"><h1>Blog</h1></header>
+<section class="shelf"><h2>Posts</h2>
   {% include "website/includes/post_list.html" with posts=posts only %}
+</section>
+<section class="shelf" id="research"><h2>Research</h2>
+  {% include "website/includes/portfolio_list.html" with entries=research_entries only %}
+</section>
 {% endblock %}

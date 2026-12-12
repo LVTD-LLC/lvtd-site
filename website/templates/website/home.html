@@ -1,44 +1,33 @@
 {% extends "website/base.html" %}
 {% load static %}
-{% block title %}LVTD - Software, games &amp; experiments{% endblock %}
+{% block title %}LVTD - Independent software studio{% endblock %}
 {% block content %}
   <header class="studio-intro">
     <div>
-      <h1>Software, games<br><em>&amp; experiments.</em></h1>
-      <p>The work of LVTD, LLC, an independent software studio.</p>
+      <h1>Independent<br>software studio<span>.</span></h1>
+      <p>We build apps, websites, and autonomous AI systems for businesses, alongside our own products and games.</p>
+      <a class="contact" href="mailto:rasul@lvtd.dev">Get in touch {% include "website/includes/arrow.html" %}</a>
     </div>
-    <img class="staircourt" src="{% static 'images/prints/staircourt.svg' %}" width="385" height="326" alt="">
+    <img src="{% static 'images/prints/knot.svg' %}" width="500" height="420" alt="">
   </header>
-  <section class="shelf" aria-labelledby="projects-heading">
-    <div class="shelf-head"><h2 id="projects-heading">Projects &amp; apps</h2><a href="{% url 'projects' %}">All projects <span aria-hidden="true">&rarr;</span></a></div>
-    <ul class="featured">
-      {% for entry in featured %}
-        <li><a href="{% url 'project-detail' entry.slug %}">
-          <img class="print" src="{% static entry.cover %}" width="400" height="200" alt="">
-          <h3>{{ entry.name }} <span aria-hidden="true">&rarr;</span></h3>
-          <p>{{ entry.description }}</p>
-        </a></li>
-      {% endfor %}
-    </ul>
-  </section>
-  <div class="paired-shelves">
-    <section class="shelf" aria-labelledby="games-heading">
-      <div class="shelf-head"><h2 id="games-heading">Games</h2><a href="{% url 'games' %}">All games <span aria-hidden="true">&rarr;</span></a></div>
-      <ul class="small-list">{% for game in games %}
-        <li><a href="/{{ game.slug }}/"><span lang="{{ game.language }}">{{ game.title }}</span><small>{{ game.category }}</small></a></li>
-      {% empty %}<li><a href="{% url 'games' %}">Browse the arcade <span aria-hidden="true">&rarr;</span></a></li>{% endfor %}</ul>
-    </section>
-    <section class="shelf" aria-labelledby="research-heading">
-      <div class="shelf-head"><h2 id="research-heading">Research</h2><a href="{% url 'research' %}">All research <span aria-hidden="true">&rarr;</span></a></div>
-      <ul class="small-list">{% for entry in research_entries %}
-        <li><a href="{% url entry.links.0.route %}">{{ entry.name }} <small>{{ entry.category }}</small></a></li>
-      {% endfor %}</ul>
-    </section>
+  <div class="collections">
+    <a href="{% url 'products' %}">
+      <img src="{% static 'images/prints/blocks.svg' %}" width="104" height="90" alt="">
+      {% include "website/includes/arrow.html" %}
+      <h2>Products</h2>
+      <p>Our apps, tools, and browser games.</p>
+    </a>
+    <a href="{% url 'services' %}">
+      <img src="{% static 'images/prints/coil.svg' %}" width="104" height="90" alt="">
+      {% include "website/includes/arrow.html" %}
+      <h2>Services</h2>
+      <p>AI systems, software, SEO &amp; AEO.</p>
+    </a>
+    <a href="{% url 'blog-list' %}">
+      <img src="{% static 'images/prints/pages.svg' %}" width="104" height="90" alt="">
+      {% include "website/includes/arrow.html" %}
+      <h2>Blog</h2>
+      <p>Research and notes from the studio.</p>
+    </a>
   </div>
-  {% if latest_blog_posts %}
-    <section class="shelf" aria-labelledby="blog-heading">
-      <div class="shelf-head"><h2 id="blog-heading">Blog</h2><a href="{% url 'blog-list' %}">All posts <span aria-hidden="true">&rarr;</span></a></div>
-      {% include "website/includes/post_list.html" with posts=latest_blog_posts only %}
-    </section>
-  {% endif %}
 {% endblock %}

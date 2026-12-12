@@ -46,6 +46,8 @@ def sitemap_xml(request: HttpRequest) -> HttpResponse:
 
     static_urls = [
         (reverse("home"), settings.SITE_LASTMOD, "weekly", "1.0"),
+        (reverse("products"), settings.SITE_LASTMOD, "weekly", "0.9"),
+        (reverse("services"), settings.SITE_LASTMOD, "monthly", "0.9"),
         (reverse("games"), settings.SITE_LASTMOD, "weekly", "0.8"),
         (reverse("projects"), settings.SITE_LASTMOD, "monthly", "0.8"),
         (reverse("research"), settings.SITE_LASTMOD, "monthly", "0.7"),
@@ -94,17 +96,19 @@ class PortfolioView(TemplateView):
         return context
 
 
-class HomePageView(PortfolioView):
+class HomePageView(TemplateView):
     template_name = "website/home.html"
 
-    def get_context_data(self, **kwargs: object) -> dict[str, object]:
-        context = super().get_context_data(**kwargs)
-        context["featured"] = [
-            entry for entry in context["active_entries"] if "cover" in entry
-        ]
-        context["games"] = list(catalogue().values())[:3]
-        context["latest_blog_posts"] = BlogPost.objects.filter(is_published=True)[:3]
-        return context
+
+class ProductsView(PortfolioView):
+    template_name = "website/products.html"
+
+    def get_context_data(self, **kwargs):
+        return super().get_context_data(games=catalogue().values(), **kwargs)
+
+
+class ServicesView(TemplateView):
+    template_name = "website/services.html"
 
 
 class ProjectsView(PortfolioView):
@@ -136,6 +140,11 @@ class AISteeringView(TemplateView):
 
 
 class BlogListView(ListView):
+    extra_context = {
+        "research_entries": [
+            entry for entry in PORTFOLIO if entry["section"] == "research"
+        ]
+    }
     template_name = "website/blog_list.html"
     context_object_name = "posts"
 

@@ -1,0 +1,20 @@
+{% extends "website/base.html" %}
+{% block title %}Products - LVTD{% endblock %}
+{% block og_title %}Products - LVTD{% endblock %}
+{% block twitter_title %}Products - LVTD{% endblock %}
+{% block description %}Browse apps, developer tools, games, and client work from LVTD.{% endblock %}
+{% block content %}
+<header class="index-intro motif-tiles"><h1>Products</h1></header>
+<nav class="jump-links" aria-label="Product sections">
+  <a href="#apps">Apps &amp; tools</a><a href="#games">Games</a><a href="#client-work">Client work</a>
+</nav>
+<section id="apps" class="shelf"><h2>Apps &amp; tools</h2>
+  {% include "website/includes/project_list.html" with entries=active_entries only %}
+</section>
+<section id="games" class="shelf"><h2>Games</h2>
+  {% include "website/includes/game_list.html" %}
+</section>
+<section id="client-work" class="shelf"><h2>Client work</h2>
+  {% include "website/includes/project_list.html" with entries=client_entries only %}
+</section>
+{% endblock %}

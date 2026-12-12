@@ -7,20 +7,15 @@
     <title>{% block title %}LVTD{% endblock %}</title>
     <meta
       name="description"
-      content="{% block description %}Software, browser games, research, and writing from LVTD, LLC.{% endblock %}"
+      content="{% block description %}LVTD is an independent software studio building apps, websites, games, and autonomous AI systems.{% endblock %}"
     />
-    <meta
-      name="theme-color"
-      content="#faf9f5"
-      data-theme-color
-      data-light-color="#faf9f5"
-      data-dark-color="#20231f"
-    />
+    <meta name="color-scheme" content="only light" />
+    <meta name="theme-color" content="#ffffff" />
     <link rel="canonical" href="{{ canonical_url }}" />
     <meta property="og:site_name" content="LVTD" />
     <meta property="og:type" content="{% block og_type %}website{% endblock %}" />
     <meta property="og:title" content="{% block og_title %}LVTD - Independent software studio{% endblock %}" />
-    <meta property="og:description" content="{% block og_description %}Software, browser games, research, and writing from LVTD, LLC.{% endblock %}" />
+    <meta property="og:description" content="{% block og_description %}LVTD is an independent software studio building apps, websites, games, and autonomous AI systems.{% endblock %}" />
     <meta property="og:url" content="{{ canonical_url }}" />
     {% block og_image_meta %}
     <meta property="og:image" content="{{ site_url }}{% static 'images/brand/lvtd-fire-heart.png' %}" />
@@ -31,33 +26,13 @@
     {% endblock %}
     <meta name="twitter:card" content="{% block twitter_card %}summary{% endblock %}" />
     <meta name="twitter:title" content="{% block twitter_title %}LVTD - Independent software studio{% endblock %}" />
-    <meta name="twitter:description" content="{% block twitter_description %}Software, browser games, research, and writing from LVTD, LLC.{% endblock %}" />
+    <meta name="twitter:description" content="{% block twitter_description %}LVTD is an independent software studio building apps, websites, games, and autonomous AI systems.{% endblock %}" />
     {% block twitter_image_meta %}
     <meta name="twitter:image" content="{{ site_url }}{% static 'images/brand/lvtd-fire-heart.png' %}" />
     <meta name="twitter:image:alt" content="LVTD fire heart logo" />
     {% endblock %}
     <link rel="icon" type="image/png" sizes="32x32" href="{% static 'images/brand/favicon-32.png' %}" />
     <link rel="apple-touch-icon" sizes="180x180" href="{% static 'images/brand/apple-touch-icon.png' %}" />
-    <script>
-      ;(() => {
-        const systemTheme = window.matchMedia('(prefers-color-scheme: dark)')
-
-        const applySystemTheme = () => {
-          const theme = systemTheme.matches ? 'dark' : 'light'
-          document.documentElement.classList.toggle('dark', theme === 'dark')
-          document.documentElement.style.colorScheme = theme
-          const themeColor = document.querySelector('[data-theme-color]')
-          const chromeColor =
-            themeColor?.dataset[theme === 'dark' ? 'darkColor' : 'lightColor']
-          if (chromeColor) {
-            themeColor.setAttribute('content', chromeColor)
-          }
-        }
-
-        applySystemTheme()
-        systemTheme.addEventListener?.('change', applySystemTheme)
-      })()
-    </script>
     {% block structured_data %}
       <script type="application/ld+json">
         {
@@ -95,10 +70,9 @@
         <a class="wordmark" href="{% url 'home' %}" aria-label="LVTD home"><img src="{% static 'images/brand/favicon-32.png' %}" alt="" width="28" height="28"> LVTD</a>
         <nav aria-label="Primary navigation">
           {% with route=request.resolver_match.url_name %}
-          <a href="{% url 'projects' %}" {% if route == 'projects' %}aria-current="page"{% elif route == 'project-detail' %}aria-current="location"{% endif %}>Projects</a>
-          <a href="{% url 'games' %}" {% if route == 'games' %}aria-current="page"{% endif %}>Games</a>
-          <a href="{% url 'research' %}" {% if route == 'research' %}aria-current="page"{% elif route == 'ai-steering' or route == 'jev-benchmark' or route == 'jev-question' %}aria-current="location"{% endif %}>Research</a>
-          <a href="{% url 'blog-list' %}" {% if route == 'blog-list' %}aria-current="page"{% elif route == 'blog-detail' %}aria-current="location"{% endif %}>Blog</a>
+          <a href="{% url 'products' %}" {% if route == 'products' %}aria-current="page"{% elif route == 'project-detail' or route == 'projects' or route == 'games' %}aria-current="location"{% endif %}>Products</a>
+          <a href="{% url 'services' %}" {% if route == 'services' %}aria-current="page"{% endif %}>Services</a>
+          <a href="{% url 'blog-list' %}" {% if route == 'blog-list' %}aria-current="page"{% elif route == 'blog-detail' or route == 'research' or route == 'ai-steering' or route == 'jev-benchmark' or route == 'jev-question' %}aria-current="location"{% endif %}>Blog</a>
           {% endwith %}
         </nav>
       </header>

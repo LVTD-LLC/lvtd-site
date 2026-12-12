@@ -1,0 +1,8 @@
+  <ul class="games-list" aria-label="Game collection">{% for game in games %}
+    <li><a href="/{{ game.slug }}/" data-game="{{ game.slug }}">
+      <img src="/games{{ game.logo }}" width="64" height="64" alt="">
+      <div><h3 lang="{{ game.language }}">{{ game.title }}</h3><p>{{ game.description }}</p></div>
+      <span class="play">Play <span aria-hidden="true">&rarr;</span></span>
+    </a></li>
+  {% empty %}<li>The game collection is temporarily unavailable. Please try again shortly.</li>{% endfor %}</ul>
+  <script type="module" src="/games/tracking/catalogue.js"></script>

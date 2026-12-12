@@ -7,6 +7,8 @@ urlpatterns = [
     path("robots.txt", views.robots_txt, name="robots"),
     path("sitemap.xml", views.sitemap_xml, name="sitemap"),
     path("", views.HomePageView.as_view(), name="home"),
+    path("products/", views.ProductsView.as_view(), name="products"),
+    path("services/", views.ServicesView.as_view(), name="services"),
     path("games/", games.games_index, name="games"),
     path("projects/", views.ProjectsView.as_view(), name="projects"),
     path(
