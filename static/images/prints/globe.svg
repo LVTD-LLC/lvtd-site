@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 104 90" fill="none" stroke="#20242b">
+  <g transform="translate(52 45) rotate(25)">
+    <circle r="39"/>
+    <ellipse rx="36" ry="39"/>
+    <ellipse rx="28" ry="39"/>
+    <ellipse rx="15" ry="39"/>
+    <path d="M0-39V39M-39 0H39M-36-15H36M-36 15H36M-27-28H27M-27 28H27M-15-36H15M-15 36H15"/>
+  </g>
+</svg>

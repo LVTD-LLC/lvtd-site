@@ -75,7 +75,8 @@ This file explains where things belong in `lvtd-site`.
 
 - `base.html` owns the document shell, metadata defaults, navigation, theme
   toggle, Plausible script, footer, and block definitions.
-- `home.html` features work from the project directory, arcade, research index, and blog.
+- `home.html` introduces the studio and links to Products, Services, and Blog.
+- `products.html` combines projects and games. `services.html` describes the studio services.
 - `website/data/portfolio.json` supplies the project directory, project detail pages,
   and research list. Active projects and client work have stable slugs and an overview.
   Project logo provenance is recorded in `docs/portfolio-logos.md`.

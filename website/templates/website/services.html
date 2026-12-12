@@ -1,0 +1,31 @@
+{% extends "website/base.html" %}
+{% load static %}
+{% block title %}Services - LVTD{% endblock %}
+{% block og_title %}Services - LVTD{% endblock %}
+{% block twitter_title %}Services - LVTD{% endblock %}
+{% block description %}We set up autonomous AI systems, build apps and websites, and optimize sites for search engines and AI answers.{% endblock %}
+{% block content %}
+<header class="index-intro motif-orbits"><h1>Services</h1></header>
+<section class="service">
+  <img src="{% static 'images/prints/coil.svg' %}" width="104" height="90" alt="">
+  <div>
+    <h2>Autonomous AI systems</h2>
+    <p>We connect an AI agent to the tools your team already uses. It can sort incoming requests, update records, and draft follow-ups. You decide what it handles on its own and what needs your approval.</p>
+  </div>
+</section>
+<section class="service">
+  <img src="{% static 'images/prints/blocks.svg' %}" width="104" height="90" alt="">
+  <div>
+    <h2>Apps &amp; websites</h2>
+    <p>Testing an idea? We build an MVP around the first thing your users need to do. For a full launch, we design, build, and deploy a production app or website.</p>
+  </div>
+</section>
+<section class="service search-service">
+  <img src="{% static 'images/prints/globe.svg' %}" width="104" height="90" alt="">
+  <div>
+    <h2>SEO &amp; AEO</h2>
+    <p>We help people find your site through search engines and AI assistants. We fix technical issues that keep pages out of search results and structure your content around the questions your customers ask.</p>
+  </div>
+</section>
+<a class="contact" href="mailto:rasul@lvtd.dev">Get in touch {% include "website/includes/arrow.html" %}</a>
+{% endblock %}
