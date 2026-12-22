@@ -1,11 +1,17 @@
 from django.urls import path
 from django.views.generic import RedirectView
 
-from website import games, views
+from website import games, indexnow_views, views
 
 urlpatterns = [
     path("robots.txt", views.robots_txt, name="robots"),
     path("sitemap.xml", views.sitemap_xml, name="sitemap"),
+    path("indexnow-key.txt", indexnow_views.ownership_key, name="indexnow-key"),
+    path(
+        "deployment.txt",
+        indexnow_views.deployment_revision,
+        name="deployment-revision",
+    ),
     path("", views.HomePageView.as_view(), name="home"),
     path("products/", views.ProductsView.as_view(), name="products"),
     path("services/", views.ServicesView.as_view(), name="services"),

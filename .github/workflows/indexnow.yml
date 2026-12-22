@@ -1,0 +1,48 @@
+name: IndexNow public URL changes
+on:
+  schedule:
+    - cron: '27 * * * *'
+  workflow_dispatch:
+  workflow_run:
+    workflows: [deploy]
+    types: [completed]
+    branches: [main]
+permissions:
+  actions: write
+  contents: read
+concurrency:
+  group: lvtd-site-indexnow
+  cancel-in-progress: false
+jobs:
+  notify:
+    if: >-
+      github.repository == 'LVTD-LLC/lvtd-site' &&
+      (github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success')
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/cache/restore@v4
+        with:
+          path: indexnow-state.json
+          key: indexnow-v1-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: indexnow-v1-
+      - name: Notify IndexNow after verifying the live revision
+        env:
+          EXPECTED_REVISION: ${{ github.event.workflow_run.head_sha || github.sha }}
+          EVENT_NAME: ${{ github.event_name }}
+        run: |
+          flags=()
+          if [ "$EVENT_NAME" = workflow_run ]; then flags+=(--force); fi
+          python3 scripts/indexnow.py --site-url https://lvtd.dev --state indexnow-state.json --expected-revision "$EXPECTED_REVISION" "${flags[@]}"
+      - uses: actions/cache/save@v4
+        with:
+          path: indexnow-state.json
+          key: indexnow-v1-${{ github.run_id }}-${{ github.run_attempt }}
+      # GitHub disables scheduled workflows after 60 days without repository activity.
+      # Enabling this workflow again on each run resets that timer.
+      - name: Keep the schedule active
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api --method PUT "repos/$GITHUB_REPOSITORY/actions/workflows/indexnow.yml/enable"

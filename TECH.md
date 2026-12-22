@@ -39,6 +39,8 @@ This file is the technical source of truth for agents working in `lvtd-site`.
 - `static/css/app.css`: generated CSS output used by Django.
 - `.github/workflows/ci.yml`: CI checks.
 - `.github/workflows/deploy.yml`: CapRover deployment.
+- `.github/workflows/indexnow.yml` and `scripts/indexnow.py`: notify IndexNow after
+  deploys and hourly, using the live sitemap.
 
 ## Commands
 
