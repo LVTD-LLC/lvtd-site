@@ -672,6 +672,7 @@ class MvpTimelineArticleTests(TestCase):
     def test_article_is_discoverable_and_credited_to_the_studio(self):
         response = self.client.get(self.url)
         self.assertTemplateUsed(response, "website/articles/mvp_timelines.html")
+        self.assertContains(response, "The first versions were ready within two days.")
         self.assertContains(response, "&middot; LVTD</p>")
         for source in ("blog-list", "sitemap", "services"):
             self.assertContains(self.client.get(reverse(source)), self.url)
