@@ -329,6 +329,8 @@ class LegalPagesTests(TestCase):
         self.assertContains(response, "Privacy Policy")
         self.assertContains(response, "Last updated")
         self.assertContains(response, "Plausible Analytics")
+        self.assertContains(response, "PostHog")
+        self.assertContains(response, "Sentry")
         self.assertContains(response, "Mailgun")
         self.assertContains(response, '"@type": "WebPage"')
         self.assertContains(
@@ -709,3 +711,15 @@ class JevArticleTests(TestCase):
         post.refresh_from_db()
         self.assertEqual(post.title, migration.OLD_TITLE)
         self.assertEqual(post.summary, "An independently edited summary")
+
+
+class AnalyticsTests(TestCase):
+    @override_settings(POSTHOG_PROJECT_TOKEN="")
+    def test_analytics_is_off_without_a_token(self):
+        self.assertNotContains(self.client.get(reverse("home")), "js/analytics.js")
+
+    @override_settings(POSTHOG_PROJECT_TOKEN="phc_test")
+    def test_analytics_loads_with_a_token(self):
+        response = self.client.get(reverse("home"))
+        self.assertContains(response, "js/analytics.js")
+        self.assertContains(response, 'data-token="phc_test"')

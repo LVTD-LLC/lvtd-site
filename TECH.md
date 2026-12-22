@@ -19,6 +19,10 @@ This file is the technical source of truth for agents working in `lvtd-site`.
 - Stripe for legacy webhook-driven deposit follow-up.
 - Mailgun for outbound follow-up emails.
 - Plausible for analytics script loading in the base template.
+- PostHog pageviews through `static/js/analytics.js` when `POSTHOG_PROJECT_TOKEN`
+  is set.
+- Sentry error reporting when `SENTRY_DSN` is set; request bodies and local
+  variables are excluded.
 - CapRover for deployment.
 
 ## Important Files

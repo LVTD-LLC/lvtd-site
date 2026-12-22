@@ -9,4 +9,6 @@ def seo(request: HttpRequest) -> dict[str, str]:
     return {
         "site_url": site_url,
         "canonical_url": f"{site_url}{request.path}",
+        "posthog_token": settings.POSTHOG_PROJECT_TOKEN,
+        "posthog_host": settings.POSTHOG_HOST,
     }

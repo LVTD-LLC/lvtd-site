@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-22 - Analytics and error reporting
+
+- Add optional PostHog pageviews and Sentry error reporting, and describe both in the privacy policy.
+
 ## 2026-11-18
 
 - Rebuild lvtd.dev around the project directory, arcade, research, and blog. Retire the public service pages and checkout.

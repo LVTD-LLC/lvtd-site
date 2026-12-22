@@ -5,6 +5,7 @@ import sys
 from pathlib import Path
 
 import dj_database_url
+import sentry_sdk
 
 BASE_DIR = Path(__file__).resolve().parent.parent
 
@@ -170,3 +171,18 @@ OPENROUTER_JEVBENCHMARK_AI_API_KEY = os.getenv("OPENROUTER_JEVBENCHMARK_AI_API_K
 TYPESAFE_API_KEY = os.getenv("TYPESAFE_API_KEY", "")
 # Pause before the operator's $20 alert threshold; costs from a dedicated OR key.
 JEV_SPEND_ALERT_USD = os.getenv("JEV_SPEND_ALERT_USD", "18")
+
+# Optional analytics and error reporting. Blank values disable each integration.
+POSTHOG_PROJECT_TOKEN = os.getenv("POSTHOG_PROJECT_TOKEN", "")
+POSTHOG_HOST = os.getenv("POSTHOG_HOST", "https://us.i.posthog.com").rstrip("/")
+
+SENTRY_DSN = os.getenv("SENTRY_DSN", "")
+if SENTRY_DSN and not DEBUG and not TESTING:
+    sentry_sdk.init(
+        dsn=SENTRY_DSN,
+        environment=os.getenv("SENTRY_ENVIRONMENT", "production"),
+        send_default_pii=False,
+        # Service inquiries and payment webhooks must not leave the site.
+        max_request_body_size="never",
+        include_local_variables=False,
+    )
