@@ -70,7 +70,11 @@
       <p class="mt-3">
         LVTD uses Plausible Analytics to understand website usage, file downloads,
         and outbound link activity. Plausible is designed to provide aggregate site
-        metrics without building advertising profiles. The site may also use
+        metrics without building advertising profiles. LVTD also uses PostHog to
+        count page visits and measure page speed, with a random identifier kept in
+        your browser's local storage, and Sentry to report application errors.
+        Session replay is off and form contents are not sent to either service. The
+        site may also use
         cookies or local storage where needed for security, payments, preferences,
         or third-party services.
       </p>

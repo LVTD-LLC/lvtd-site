@@ -62,6 +62,9 @@
           (window.plausible.q = window.plausible.q || []).push(arguments)
         }
     </script>
+    {% if posthog_token %}
+      <script defer src="{% static 'js/analytics.js' %}" data-token="{{ posthog_token }}" data-host="{{ posthog_host }}"></script>
+    {% endif %}
   </head>
   <body class="antialiased">
     <a class="skip-link" href="#main-content">Skip to content</a>
