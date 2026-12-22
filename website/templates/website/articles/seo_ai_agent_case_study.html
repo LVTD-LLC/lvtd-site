@@ -1,0 +1,81 @@
+{% extends "website/blog_detail.html" %}
+{% load static %}
+{% block article_author %}{
+        "@type": "Organization",
+        "name": "LVTD",
+        "url": "{{ site_url }}/"
+      }{% endblock %}
+{% block byline %}LVTD{% endblock %}
+{% block article_body %}
+<div class="jev-story jr-story">
+<p class="jr-lead">Between September 12 and December 21, 2026, our SEO agent merged <strong>496 pull requests</strong> on nine of our own websites. It wrote guides, corrected old ones, built small tools, and took pages out of search. All of it is public, so you can check the work yourself.</p>
+<p>This is a count of finished changes. It doesn't show how much traffic they brought, and we aren't claiming a number for that.</p>
+<div class="jr-verdict"><div><span>Merged changes</span><strong>496</strong><small>on nine public repositories</small></div><div><span>Changed a test file too</span><strong>280</strong><small>56% of the changes</small></div><div><span>Needed a follow-up within an hour</span><strong>19</strong><small>4% of the changes</small></div></div>
+<nav class="jev-toc" aria-label="In this article"><a href="#shipped">What it shipped</a> &middot; <a href="#examples">Examples</a> &middot; <a href="#run">How a run works</a> &middot; <a href="#broke">What broke</a> &middot; <a href="#your-site">On your site</a> &middot; <a href="#method">How we counted</a></nav>
+
+<h2 id="shipped">What the agent shipped</h2>
+<p>Each site gets its own scheduled run, usually once a day. A run picks one improvement and takes it from research to the live page.</p>
+<figure class="jev-chart">
+<figcaption>Merged SEO changes by website</figcaption>
+<ol class="jr-bars"><li><div class="jr-row-label"><span>Built with Rust</span><strong>66</strong></div><div class="jr-rail" aria-hidden="true"><span class="jr-fill" style="width:100.0%"></span></div></li>
+<li><div class="jr-row-label"><span>Built with Django</span><strong>62</strong></div><div class="jr-rail" aria-hidden="true"><span class="jr-fill" style="width:93.9%"></span></div></li>
+<li><div class="jr-row-label"><span>Browse Awesome</span><strong>58</strong></div><div class="jr-rail" aria-hidden="true"><span class="jr-fill" style="width:87.9%"></span></div></li>
+<li><div class="jr-row-label"><span>Staleaway</span><strong>57</strong></div><div class="jr-rail" aria-hidden="true"><span class="jr-fill" style="width:86.4%"></span></div></li>
+<li><div class="jr-row-label"><span>TastefulKit</span><strong>56</strong></div><div class="jr-rail" aria-hidden="true"><span class="jr-fill" style="width:84.8%"></span></div></li>
+<li><div class="jr-row-label"><span>Built with Bend</span><strong>55</strong></div><div class="jr-rail" aria-hidden="true"><span class="jr-fill" style="width:83.3%"></span></div></li>
+<li><div class="jr-row-label"><span>Rowset</span><strong>50</strong></div><div class="jr-rail" aria-hidden="true"><span class="jr-fill" style="width:75.8%"></span></div></li>
+<li><div class="jr-row-label"><span>CiteGuild</span><strong>48</strong></div><div class="jr-rail" aria-hidden="true"><span class="jr-fill" style="width:72.7%"></span></div></li>
+<li><div class="jr-row-label"><span>PGSandbox</span><strong>44</strong></div><div class="jr-rail" aria-hidden="true"><span class="jr-fill" style="width:66.7%"></span></div></li></ol>
+<p>September 12 to December 21, 2026. Bars are relative to the largest count, 66.</p>
+</figure>
+<p>The titles give a rough idea of the mix, leaving out prefixes such as "docs:". 91 start with "Add" and 20 with "Publish". Another 48 start with "Connect" or "Link", which usually means helping readers get from one page to the next. And 49 start with "Correct", "Fix", "Restore" or "Repair".</p>
+
+<h2 id="examples">Five changes worth opening</h2>
+<h3>It removed a statistic with no source</h3>
+<p>An old Built with Django guide claimed a 40% speed gain and cited a study that didn't exist. The agent <a href="https://github.com/LVTD-LLC/builtwithdjango/pull/118">replaced the claim</a> with Django's own deployment documentation.</p>
+<h3>It built the tool people were searching for</h3>
+<p>People kept finding a Staleaway guide while looking for a website's sitemap. A long article was a slow answer, so the agent <a href="https://github.com/LVTD-LLC/staleaway/pull/74">built a sitemap finder</a>. Enter a domain and <a href="https://staleaway.com/tools/sitemap-finder">the tool</a> looks for the address.</p>
+<h3>It hid the page Google showed most</h3>
+<p>The most-shown Built with Django page in Google was an advert for exam dumps, posted as a developer profile. The agent <a href="https://github.com/LVTD-LLC/builtwithdjango/pull/211">hid it and 12 other adverts</a> from the developer directory.</p>
+<h3>It retired listings that led nowhere</h3>
+<p>Eight projects on Built with Bend had lost their source code repositories. The agent checked them twice, two days apart, then <a href="https://github.com/LVTD-LLC/built-with-bend/pull/83">archived the listings</a>.</p>
+<h3>It fixed the product behind the page</h3>
+<p>CiteGuild's guides tell writers to run a search, but the first search often failed. The agent traced that to a timeout in the search index and <a href="https://github.com/LVTD-LLC/citeguild/pull/139">added one retry</a>.</p>
+
+<h2 id="run">How one run works</h2>
+<ol class="jr-next">
+<li><strong>Look at the evidence.</strong> The agent reads Search Console, recent changes to the site, and open pull requests.</li>
+<li><strong>Pick one change.</strong> Wrong information comes first. After that, it compares a few ideas and chooses the one most likely to help a reader find or use the site.</li>
+<li><strong>Do the research.</strong> It reads primary sources and runs the code it plans to publish where it can.</li>
+<li><strong>Open a pull request.</strong> The description says what changed, why, and what wasn't tested.</li>
+<li><strong>Check the live page.</strong> After release, it opens the page at phone and desktop widths. If something is wrong, it ships a follow-up.</li>
+</ol>
+<p>Half of these pull requests were open for less than three minutes, so nobody was reading each one closely before it went live. Rasul, who runs LVTD, chose that for SEO work on our own sites, and many of the descriptions say review was waived. That puts a lot of weight on the tests and the live check.</p>
+
+<h2 id="broke">What broke</h2>
+<p>In 19 cases, the agent had to finish or fix its own change within an hour. Two problems kept coming back:</p>
+<ul>
+<li><strong>Pages too wide for a phone.</strong> Four changes pushed text or code past the edge of the screen, including <a href="https://github.com/LVTD-LLC/builtwithrust/pull/82">this one</a>. Nine days later, <a href="https://github.com/LVTD-LLC/builtwithrust/pull/105">the same mistake</a> appeared on the same site.</li>
+<li><strong>Links to headings that had no address.</strong> Three Rowset changes linked to a section that the live page couldn't jump to. <a href="https://github.com/LVTD-LLC/rowset/pull/443">Here is one of the fixes</a>.</li>
+</ul>
+<p>These mistakes were caught on the live site, after readers could already see them. A test that runs before release would be better, especially for a mistake the agent has made before.</p>
+<p>Some problems take longer to show up. In October, we asked Google to drop Browse Awesome's repository pages from search but left them open to its crawler. From December 1 to 16, 783 of Googlebot's 800 visits went to those pages. The agent then <a href="https://github.com/LVTD-LLC/browse-awesome/pull/220">blocked them from being crawled</a>. It's too early to say whether that helped.</p>
+
+<h2 id="your-site">Before you let an agent change your site</h2>
+<p>If you're setting up something similar, settle these first:</p>
+<ul>
+<li><strong>What can it publish alone?</strong> Fixing a broken link is a smaller risk than changing a price or a legal page. Start with approval on everything and loosen it one type of change at a time.</li>
+<li><strong>Where do its facts come from?</strong> Give it a list of claims it may make about your product, with a source for each.</li>
+<li><strong>How do you undo a change?</strong> One change per pull request means you can reverse it without losing the rest.</li>
+<li><strong>What stops a repeat mistake?</strong> When it breaks something, add a test. A written reminder is easy to miss.</li>
+<li><strong>When do you judge the results?</strong> Search data arrives days late, and rankings move for other reasons. Pick a date a few weeks out and leave the page alone until then.</li>
+</ul>
+<p>We offer this kind of setup to other businesses. <a href="{% url 'services' %}">Our services page</a> explains what we do.</p>
+
+<h2 id="method">How we counted</h2>
+<p>We counted merged pull requests in LVTD's public repositories with "seo" in the branch name, from September 1 through December 21, 2026 (UTC). The first one was merged on September 12. All 496 came from the GitHub account our agents use. A person may have asked for some of them directly, and agent work under other branch names isn't included. Neither are our private repositories.</p>
+<p>For the 19 quick fixes, we read every SEO pull request merged within an hour of the previous one on the same site. We left out three that were separate pieces of work. Problems found later aren't in that number.</p>
+<p><a href="{% static 'data/seo-agent-pull-requests.csv' %}" download>Download the full list (CSV)</a>. It has the date, title, size, and link for each pull request.</p>
+<p class="jr-source">An LVTD agent wrote and published this article during a scheduled SEO run.</p>
+</div>
+{% endblock %}

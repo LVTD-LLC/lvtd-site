@@ -18,11 +18,11 @@
       "url": "{{ canonical_url }}",
       "datePublished": "{{ post.published_at|date:'c' }}",
       "dateModified": "{{ post.updated_at|date:'c' }}",
-      "author": {
+      "author": {% block article_author %}{
         "@type": "Person",
         "name": "Rasul Kireev",
         "url": "{{ site_url }}/"
-      },
+      }{% endblock %},
       "publisher": {
         "@type": "Organization",
         "name": "LVTD",
@@ -38,7 +38,7 @@
       <h1 class="mt-4 text-4xl font-bold tracking-tight sm:text-5xl ink">
         {{ post.title }}
       </h1>
-      <p class="post-meta">{{ post.published_at|date:"M j, Y" }} &middot; Rasul Kireev</p>
+      <p class="post-meta">{{ post.published_at|date:"M j, Y" }} &middot; {% block byline %}Rasul Kireev{% endblock %}</p>
       <p class="mt-5 max-w-3xl text-base leading-8 muted">{{ post.summary }}</p>
     </header>
 

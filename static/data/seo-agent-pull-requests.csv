@@ -1,0 +1,497 @@
+merged_at,repository,pull_request,title,files_changed,lines_added,lines_deleted,test_file_changed,minutes_open,url
+2026-09-12T20:52:13Z,tastefulkit,12,SEO: clarify homepage previews and establish measured baseline,13,544,7,yes,5.8,https://github.com/LVTD-LLC/tastefulkit/pull/12
+2026-09-16T13:21:43Z,rowset,405,fix: restore page-level public content analytics,12,408,8,yes,28.8,https://github.com/LVTD-LLC/rowset/pull/405
+2026-09-16T16:50:09Z,rowset,406,docs: clarify Dataset API reference and SEO authority,3,39,5,no,3.4,https://github.com/LVTD-LLC/rowset/pull/406
+2026-09-18T06:10:55Z,rowset,408,docs: correct self-hosting and MCP comparison claims,9,142,26,no,0.8,https://github.com/LVTD-LLC/rowset/pull/408
+2026-09-19T06:11:18Z,rowset,409,docs: reverify Google Sheets comparison sources,7,150,10,no,0.8,https://github.com/LVTD-LLC/rowset/pull/409
+2026-09-19T06:25:02Z,pgsandbox,131,fix(seo): repair migration routing and restore workflow docs,20,131,12,no,5.2,https://github.com/LVTD-LLC/pgsandbox/pull/131
+2026-09-20T06:16:07Z,pgsandbox,132,fix(seo): align runtime installation and cleanup claims,20,310,23,no,3.2,https://github.com/LVTD-LLC/pgsandbox/pull/132
+2026-09-20T06:19:46Z,rowset,411,perf: skip unused article rendering on blog index,3,34,1,yes,9.6,https://github.com/LVTD-LLC/rowset/pull/411
+2026-09-20T13:24:50Z,tastefulkit,28,"Launch repo-managed blog, SEO strategy and four design guides",29,1526,15,yes,38.1,https://github.com/LVTD-LLC/tastefulkit/pull/28
+2026-09-21T06:11:38Z,rowset,412,Fix incomplete structured data on 404 pages,3,12,0,yes,3.5,https://github.com/LVTD-LLC/rowset/pull/412
+2026-09-21T06:12:50Z,pgsandbox,133,docs(seo): correct extension provisioning authority,12,100,27,no,2.7,https://github.com/LVTD-LLC/pgsandbox/pull/133
+2026-09-23T07:17:47Z,tastefulkit,29,Fix public 404 handling and slash redirects,6,152,21,yes,2.5,https://github.com/LVTD-LLC/tastefulkit/pull/29
+2026-09-23T07:32:22Z,builtwithdjango,116,Fix sitemap inclusion of sign-in-only project submission,12,362,1,yes,4343.9,https://github.com/LVTD-LLC/builtwithdjango/pull/116
+2026-09-23T07:44:02Z,builtwithdjango,117,"Fix broken article links to existing guides, showcase and tools",4,45,4,yes,7.8,https://github.com/LVTD-LLC/builtwithdjango/pull/117
+2026-09-24T06:11:40Z,pgsandbox,134,docs(seo): remove internal editorial labels from guides,24,128,38,no,0.8,https://github.com/LVTD-LLC/pgsandbox/pull/134
+2026-09-24T06:18:37Z,rowset,413,fix: acknowledge Airtable MCP access in comparisons,8,116,52,yes,3.8,https://github.com/LVTD-LLC/rowset/pull/413
+2026-09-24T07:14:07Z,tastefulkit,31,Correct blog access claims after free-account rollout,13,173,28,no,2.1,https://github.com/LVTD-LLC/tastefulkit/pull/31
+2026-09-25T07:16:34Z,tastefulkit,35,Fix privacy-safe article and docs analytics identity,11,159,7,yes,3.5,https://github.com/LVTD-LLC/tastefulkit/pull/35
+2026-09-25T07:17:57Z,builtwithdjango,118,Correct unsupported CDN performance-study claim,4,24,2,no,1446.4,https://github.com/LVTD-LLC/builtwithdjango/pull/118
+2026-09-25T12:08:02Z,built-with-bend,14,Fix canonical URLs for directory pagination,3,37,1,yes,7.4,https://github.com/LVTD-LLC/built-with-bend/pull/14
+2026-09-27T07:08:47Z,builtwithdjango,123,Fix broken social-auth links in three articles,5,25,3,yes,2.8,https://github.com/LVTD-LLC/builtwithdjango/pull/123
+2026-09-28T07:08:46Z,builtwithdjango,124,Shorten project archive discovery with numbered pagination,4,68,14,yes,1.6,https://github.com/LVTD-LLC/builtwithdjango/pull/124
+2026-09-29T07:10:03Z,builtwithdjango,127,Correct unsupported Django power-feature claims and examples,4,80,85,no,2.1,https://github.com/LVTD-LLC/builtwithdjango/pull/127
+2026-09-29T07:16:55Z,builtwithdjango,128,Keep article explanation within mobile viewport,2,3,1,no,1.2,https://github.com/LVTD-LLC/builtwithdjango/pull/128
+2026-09-29T10:16:06Z,built-with-bend,15,Add privacy-safe public-content analytics (first-run hold),25,625,4,yes,122.7,https://github.com/LVTD-LLC/built-with-bend/pull/15
+2026-09-30T07:08:16Z,builtwithdjango,129,Correct frontend integration claims against primary sources,4,31,5,no,1.4,https://github.com/LVTD-LLC/builtwithdjango/pull/129
+2026-09-30T07:16:45Z,tastefulkit,45,Fix SEO free-access guidance and article modification dates,11,52,26,no,2.2,https://github.com/LVTD-LLC/tastefulkit/pull/45
+2026-09-30T08:11:56Z,built-with-bend,17,Make the existing Bend 2 guide discoverable from the homepage,9,77,4,yes,2.9,https://github.com/LVTD-LLC/built-with-bend/pull/17
+2026-10-01T07:11:25Z,builtwithdjango,130,Restore navigation to the Django articles index,4,38,1,yes,2.3,https://github.com/LVTD-LLC/builtwithdjango/pull/130
+2026-10-01T07:18:33Z,tastefulkit,53,Correct public browsing and account setup guidance,19,120,51,no,2.8,https://github.com/LVTD-LLC/tastefulkit/pull/53
+2026-10-01T08:27:01Z,built-with-bend,18,Give project submission a relevant search description,2,5,1,no,19.5,https://github.com/LVTD-LLC/built-with-bend/pull/18
+2026-10-03T07:11:25Z,builtwithdjango,131,Keep maker project cards within public visibility rules,4,125,23,yes,1.9,https://github.com/LVTD-LLC/builtwithdjango/pull/131
+2026-10-03T07:19:52Z,tastefulkit,54,Prioritize UI library directory LCP image,3,40,1,yes,2.7,https://github.com/LVTD-LLC/tastefulkit/pull/54
+2026-10-04T07:10:16Z,builtwithdjango,132,Correct Django cursor examples and unsupported performance claims,4,63,34,no,1.5,https://github.com/LVTD-LLC/builtwithdjango/pull/132
+2026-10-05T07:14:02Z,builtwithdjango,133,Clarify Django secret-key generator search snippet,4,30,4,yes,2.2,https://github.com/LVTD-LLC/builtwithdjango/pull/133
+2026-10-06T07:08:32Z,builtwithdjango,134,"Correct Django ContentTypes, signals and query-expression guidance",4,81,56,no,1.3,https://github.com/LVTD-LLC/builtwithdjango/pull/134
+2026-10-06T07:14:57Z,builtwithdjango,135,Render corrected article comparisons as readable lists,2,12,17,no,1.5,https://github.com/LVTD-LLC/builtwithdjango/pull/135
+2026-10-06T08:13:21Z,built-with-bend,19,Add same-category project discovery links,9,86,2,yes,3.0,https://github.com/LVTD-LLC/built-with-bend/pull/19
+2026-10-07T07:09:58Z,builtwithdjango,141,Correct authentication tutorial setup instructions,4,65,82,no,1.7,https://github.com/LVTD-LLC/builtwithdjango/pull/141
+2026-10-08T06:06:28Z,rowset,420,Make the agent task board setup actionable,2,71,2,no,0.8,https://github.com/LVTD-LLC/rowset/pull/420
+2026-10-08T06:09:21Z,pgsandbox,137,docs: guide Cursor users to their first Postgres sandbox,4,90,1,no,3.0,https://github.com/LVTD-LLC/pgsandbox/pull/137
+2026-10-08T07:13:14Z,builtwithdjango,142,Improve project directory learning and open-source discovery,5,65,1,yes,2.2,https://github.com/LVTD-LLC/builtwithdjango/pull/142
+2026-10-08T08:15:07Z,built-with-bend,25,Add optional newsletter signup after Bend guides,12,37,1,yes,3.7,https://github.com/LVTD-LLC/built-with-bend/pull/25
+2026-10-08T19:51:59Z,builtwithrust,7,Improve category discovery and establish SEO baseline,16,402,3,yes,3.6,https://github.com/LVTD-LLC/builtwithrust/pull/7
+2026-10-08T21:20:02Z,browse-awesome,150,Fix catalog redirect and missing-page 500 errors,12,350,58,yes,2.0,https://github.com/LVTD-LLC/browse-awesome/pull/150
+2026-10-09T02:07:04Z,pgsandbox,139,docs: add Claude Code Postgres MCP setup walkthrough,6,107,1,no,2.3,https://github.com/LVTD-LLC/pgsandbox/pull/139
+2026-10-09T07:07:21Z,citeguild,83,Harden blog canonical URLs and refresh CiteGuild SEO foundation,12,273,33,yes,3.5,https://github.com/LVTD-LLC/citeguild/pull/83
+2026-10-09T07:49:23Z,staleaway,26,Improve public SEO discovery and blog publication safety,23,570,52,yes,1.9,https://github.com/LVTD-LLC/staleaway/pull/26
+2026-10-09T07:59:18Z,staleaway,27,Preserve hero spacing after SEO copy refinement,3,6,2,yes,2.2,https://github.com/LVTD-LLC/staleaway/pull/27
+2026-10-09T08:53:58Z,builtwithdjango,144,Improve Django secret-key setup guidance,5,37,6,yes,1.6,https://github.com/LVTD-LLC/builtwithdjango/pull/144
+2026-10-09T11:11:59Z,tastefulkit,60,Connect AI skills to the visual reference workflow,3,26,1,no,2.2,https://github.com/LVTD-LLC/tastefulkit/pull/60
+2026-10-09T15:45:07Z,built-with-bend,27,Help guide readers verify their Bend 2 toolchain,7,55,2,no,2.6,https://github.com/LVTD-LLC/built-with-bend/pull/27
+2026-10-09T17:57:00Z,builtwithrust,10,Help visitors choose Rust developer tools by task,8,154,0,yes,2.2,https://github.com/LVTD-LLC/builtwithrust/pull/10
+2026-10-09T22:28:34Z,browse-awesome,151,Add a practical GitHub repository shortlisting guide,11,363,5,yes,5.4,https://github.com/LVTD-LLC/browse-awesome/pull/151
+2026-10-10T00:29:19Z,citeguild,84,Publish source-selection guide for AI writing agents,11,404,14,yes,2.2,https://github.com/LVTD-LLC/citeguild/pull/84
+2026-10-10T02:07:42Z,pgsandbox,140,docs: clarify managed-local setup in Testcontainers comparison,5,41,5,no,3.3,https://github.com/LVTD-LLC/pgsandbox/pull/140
+2026-10-10T04:18:11Z,rowset,421,docs: connect MCP architecture choice to first dataset setup,3,31,0,no,0.1,https://github.com/LVTD-LLC/rowset/pull/421
+2026-10-10T04:27:26Z,rowset,422,docs: mirror MCP setup handoff in public HTML,2,16,0,no,0.2,https://github.com/LVTD-LLC/rowset/pull/422
+2026-10-10T07:46:33Z,staleaway,28,Protect public acquisition analytics from private URL and identity data,15,441,120,yes,3.0,https://github.com/LVTD-LLC/staleaway/pull/28
+2026-10-10T11:11:48Z,tastefulkit,61,Add pricing-page reference selection guide,2,159,0,no,1.9,https://github.com/LVTD-LLC/tastefulkit/pull/61
+2026-10-10T18:00:40Z,builtwithrust,11,"Help Python developers choose uv, Ruff and Polars by task",14,312,2,yes,2.0,https://github.com/LVTD-LLC/builtwithrust/pull/11
+2026-10-10T22:22:52Z,browse-awesome,153,Improve awesome-list discovery with task-based starting points,7,214,1,yes,1.9,https://github.com/LVTD-LLC/browse-awesome/pull/153
+2026-10-11T00:25:45Z,citeguild,85,Make the HARO comparison readable on mobile,8,101,3,yes,1.8,https://github.com/LVTD-LLC/citeguild/pull/85
+2026-10-11T04:19:00Z,rowset,423,docs: test one real agent workflow before moving more data,2,19,1,no,0.3,https://github.com/LVTD-LLC/rowset/pull/423
+2026-10-11T07:47:31Z,staleaway,29,Publish an actionable website content review checklist,18,817,4,yes,7.1,https://github.com/LVTD-LLC/staleaway/pull/29
+2026-10-11T08:56:30Z,builtwithdjango,145,Restore template formatting and add tested Django guidance,10,192,31,yes,1.6,https://github.com/LVTD-LLC/builtwithdjango/pull/145
+2026-10-11T11:15:52Z,tastefulkit,62,Send IndexNow notifications only for public content changes,6,364,33,yes,2.5,https://github.com/LVTD-LLC/tastefulkit/pull/62
+2026-10-11T15:48:15Z,built-with-bend,28,Publish Bend 2 editor chooser with compiler-path guidance,10,187,4,yes,2.7,https://github.com/LVTD-LLC/built-with-bend/pull/28
+2026-10-11T17:59:45Z,builtwithrust,12,Add a reversible-trial guide to Rust terminal tools,11,307,1,yes,2.8,https://github.com/LVTD-LLC/builtwithrust/pull/12
+2026-10-11T22:24:58Z,browse-awesome,155,Improve bookmark discovery within the self-hosted list,8,186,1,yes,2.1,https://github.com/LVTD-LLC/browse-awesome/pull/155
+2026-10-12T00:29:09Z,citeguild,86,Measure public guide engagement without expanding consent,16,245,10,yes,2.7,https://github.com/LVTD-LLC/citeguild/pull/86
+2026-10-12T04:19:42Z,rowset,424,docs: clarify account-wide access in Airtable comparison,4,47,2,no,0.2,https://github.com/LVTD-LLC/rowset/pull/424
+2026-10-12T04:24:44Z,rowset,425,docs: use valid MCP guide destination,2,3,1,no,0.2,https://github.com/LVTD-LLC/rowset/pull/425
+2026-10-12T07:42:05Z,staleaway,30,Measure real signup and first-reminder activation safely,8,333,69,yes,2.1,https://github.com/LVTD-LLC/staleaway/pull/30
+2026-10-12T08:55:06Z,builtwithdjango,146,Improve homepage discovery of existing Django tools,5,28,4,yes,1.7,https://github.com/LVTD-LLC/builtwithdjango/pull/146
+2026-10-12T17:54:23Z,builtwithrust,13,Connect developer category to workflow selection guides,5,51,7,yes,4.8,https://github.com/LVTD-LLC/builtwithrust/pull/13
+2026-10-12T22:25:38Z,browse-awesome,156,Measure discovery shortcuts without collecting search text,9,178,7,yes,2.0,https://github.com/LVTD-LLC/browse-awesome/pull/156
+2026-10-13T00:26:55Z,citeguild,87,Add worked SaaS source-readiness example and correct FAQ schema,7,125,4,yes,2.3,https://github.com/LVTD-LLC/citeguild/pull/87
+2026-10-13T07:58:45Z,staleaway,31,Publish a practical sitemap-finding and import-readiness guide,12,307,27,yes,16.8,https://github.com/LVTD-LLC/staleaway/pull/31
+2026-10-13T08:56:30Z,builtwithdjango,149,Fix and verify the hosted Django MCP tutorial,5,249,31,no,1.8,https://github.com/LVTD-LLC/builtwithdjango/pull/149
+2026-10-13T11:09:36Z,tastefulkit,64,Measure privacy-safe guide-to-reference engagement,4,128,5,no,2.6,https://github.com/LVTD-LLC/tastefulkit/pull/64
+2026-10-13T15:44:39Z,built-with-bend,29,Connect editor project discovery to the Bend 2 guide,11,96,1,yes,3.2,https://github.com/LVTD-LLC/built-with-bend/pull/29
+2026-10-13T18:01:52Z,builtwithrust,14,Add workflow-led Zed and Lapce comparison guide,11,362,2,yes,2.3,https://github.com/LVTD-LLC/builtwithrust/pull/14
+2026-10-13T22:30:26Z,browse-awesome,157,Publish a tested MCP awesome-list discovery guide,12,429,0,yes,4.0,https://github.com/LVTD-LLC/browse-awesome/pull/157
+2026-10-14T04:20:56Z,rowset,426,docs: clarify NocoDB workflow fit and Rowset permissions,4,81,26,no,0.3,https://github.com/LVTD-LLC/rowset/pull/426
+2026-10-14T07:40:48Z,staleaway,32,Improve sitemap setup help and validation recovery,8,110,16,yes,5.5,https://github.com/LVTD-LLC/staleaway/pull/32
+2026-10-14T15:41:46Z,built-with-bend,30,Correct Knot published package availability,10,212,1,yes,3.2,https://github.com/LVTD-LLC/built-with-bend/pull/30
+2026-10-14T17:59:29Z,builtwithrust,15,Clarify Fish implementation and language-server choices,12,208,2,yes,2.6,https://github.com/LVTD-LLC/builtwithrust/pull/15
+2026-10-14T22:30:11Z,browse-awesome,159,Test saved web pages offline with a reusable archive fixture,18,485,5,yes,3.6,https://github.com/LVTD-LLC/browse-awesome/pull/159
+2026-10-15T00:28:27Z,citeguild,88,Add MCP first-search path to the source-selection guide,3,37,5,no,5.1,https://github.com/LVTD-LLC/citeguild/pull/88
+2026-10-15T04:21:13Z,rowset,427,fix: align SEO operator with public domain and GSC scope,2,22,9,no,3.0,https://github.com/LVTD-LLC/rowset/pull/427
+2026-10-15T08:03:58Z,staleaway,33,Add a free content review workload planner,28,652,10,yes,20.0,https://github.com/LVTD-LLC/staleaway/pull/33
+2026-10-15T08:59:09Z,builtwithdjango,150,Add tested Nginx routing guidance to Django MCP tutorial,2,45,2,no,2.4,https://github.com/LVTD-LLC/builtwithdjango/pull/150
+2026-10-15T11:13:22Z,tastefulkit,65,Add a reference-to-runtime worksheet to the AI design guide,3,38,1,no,3.9,https://github.com/LVTD-LLC/tastefulkit/pull/65
+2026-10-15T15:43:59Z,built-with-bend,31,Clarify HTTP server compatibility and source-study path,13,184,4,yes,2.6,https://github.com/LVTD-LLC/built-with-bend/pull/31
+2026-10-15T18:05:25Z,builtwithrust,16,Correct Warp client licensing and clarify framework identity,11,197,3,yes,7.2,https://github.com/LVTD-LLC/builtwithrust/pull/16
+2026-10-15T22:24:28Z,browse-awesome,160,Report observed archive status instead of claiming active maintenance,6,135,3,yes,2.5,https://github.com/LVTD-LLC/browse-awesome/pull/160
+2026-10-16T00:29:26Z,citeguild,89,Connect dashboard setup to first useful source search,5,48,21,yes,5.3,https://github.com/LVTD-LLC/citeguild/pull/89
+2026-10-16T02:07:12Z,pgsandbox,141,docs: connect extension upgrade guide to runtime setup,5,48,3,no,2.9,https://github.com/LVTD-LLC/pgsandbox/pull/141
+2026-10-16T04:18:57Z,rowset,428,docs: explain private dataset row pagination,3,48,1,no,0.2,https://github.com/LVTD-LLC/rowset/pull/428
+2026-10-16T04:22:26Z,rowset,429,docs: avoid pagination wording search-fixture collision,2,5,1,no,0.2,https://github.com/LVTD-LLC/rowset/pull/429
+2026-10-16T07:42:45Z,staleaway,34,Connect review guides to the free workload planner,5,13,4,no,5.3,https://github.com/LVTD-LLC/staleaway/pull/34
+2026-10-16T08:53:30Z,builtwithdjango,151,Correct Poetry setup tutorial with tested Django walkthrough,4,233,393,no,1.3,https://github.com/LVTD-LLC/builtwithdjango/pull/151
+2026-10-16T11:10:45Z,tastefulkit,66,Connect library details to relevant comparison guides,7,95,0,yes,2.1,https://github.com/LVTD-LLC/tastefulkit/pull/66
+2026-10-16T15:45:22Z,built-with-bend,33,Guide readers to a tested browser proof demo,7,56,1,no,3.1,https://github.com/LVTD-LLC/built-with-bend/pull/33
+2026-10-16T18:01:14Z,builtwithrust,17,Connect Data & AI visitors to practical workflows,7,116,0,yes,2.8,https://github.com/LVTD-LLC/builtwithrust/pull/17
+2026-10-16T22:21:16Z,browse-awesome,161,Restore incremental IndexNow notifications after repository rename,6,197,32,yes,1.6,https://github.com/LVTD-LLC/browse-awesome/pull/161
+2026-10-17T00:21:43Z,citeguild,90,Preserve recoverable source-search transport failures,3,106,0,yes,1.9,https://github.com/LVTD-LLC/citeguild/pull/90
+2026-10-17T04:21:04Z,rowset,430,docs: explain private export handoff and snapshot boundaries,4,63,1,no,2.8,https://github.com/LVTD-LLC/rowset/pull/430
+2026-10-17T07:43:09Z,staleaway,35,Help owners choose content review or change monitoring,7,228,5,yes,6.8,https://github.com/LVTD-LLC/staleaway/pull/35
+2026-10-17T08:51:25Z,builtwithdjango,152,Make Django formatter easy to try with a safe example,8,95,9,yes,1.5,https://github.com/LVTD-LLC/builtwithdjango/pull/152
+2026-10-17T15:42:56Z,built-with-bend,34,Restore JendHub live search and source destinations,8,201,0,yes,2.5,https://github.com/LVTD-LLC/built-with-bend/pull/34
+2026-10-17T18:01:20Z,builtwithrust,18,Clarify database/search scope and guide visitors by task,14,364,42,yes,2.4,https://github.com/LVTD-LLC/builtwithrust/pull/18
+2026-10-17T22:25:00Z,browse-awesome,162,Add task-based coding-agent list discovery,9,201,9,yes,1.9,https://github.com/LVTD-LLC/browse-awesome/pull/162
+2026-10-18T00:29:28Z,citeguild,91,Verify actual web and worker deployment readiness,14,428,47,yes,6.7,https://github.com/LVTD-LLC/citeguild/pull/91
+2026-10-18T02:07:49Z,pgsandbox,144,docs: clarify local runtime and partial-index first-run checks,13,87,31,no,2.9,https://github.com/LVTD-LLC/pgsandbox/pull/144
+2026-10-18T04:22:35Z,rowset,432,docs: clarify agency fit and client access boundaries,2,43,1,no,3.6,https://github.com/LVTD-LLC/rowset/pull/432
+2026-10-18T07:39:52Z,staleaway,36,Make unfinished content reviews easier to hand over,3,29,2,no,4.5,https://github.com/LVTD-LLC/staleaway/pull/36
+2026-10-18T08:52:39Z,builtwithdjango,153,Correct Poetry 2 export workflow in pre-commit guide,4,69,16,no,1.2,https://github.com/LVTD-LLC/builtwithdjango/pull/153
+2026-10-18T11:14:09Z,tastefulkit,67,Add a worked motion acceptance brief to the design-agent guide,3,49,2,no,4.3,https://github.com/LVTD-LLC/tastefulkit/pull/67
+2026-10-18T15:52:24Z,built-with-bend,35,Publish a tested Bend 2 package import walkthrough,7,205,8,yes,2.9,https://github.com/LVTD-LLC/built-with-bend/pull/35
+2026-10-18T17:58:16Z,builtwithrust,19,Add task-led network project discovery to Infrastructure,7,127,3,yes,3.0,https://github.com/LVTD-LLC/builtwithrust/pull/19
+2026-10-18T22:21:46Z,browse-awesome,163,Connect directory tasks to coding-agent discovery,7,104,11,yes,1.9,https://github.com/LVTD-LLC/browse-awesome/pull/163
+2026-10-19T00:27:03Z,citeguild,92,Clarify publisher article indexing readiness and recovery,8,117,9,yes,5.3,https://github.com/LVTD-LLC/citeguild/pull/92
+2026-10-19T02:05:46Z,pgsandbox,145,docs: make snapshot review requests and teardown explicit,6,84,8,no,2.5,https://github.com/LVTD-LLC/pgsandbox/pull/145
+2026-10-19T04:22:44Z,rowset,433,docs: correct MCP verification trial boundary,3,16,4,no,3.0,https://github.com/LVTD-LLC/rowset/pull/433
+2026-10-19T08:52:00Z,builtwithdjango,154,Connect blog readers with Django tools and related guides,3,22,0,no,1.4,https://github.com/LVTD-LLC/builtwithdjango/pull/154
+2026-10-19T11:09:51Z,tastefulkit,68,Connect motion skills to the worked animation review brief,4,23,0,yes,2.9,https://github.com/LVTD-LLC/tastefulkit/pull/68
+2026-10-19T17:55:48Z,builtwithrust,20,Add task-led Rust file-sharing discovery,6,121,10,yes,2.6,https://github.com/LVTD-LLC/builtwithrust/pull/20
+2026-10-19T22:26:21Z,browse-awesome,164,Connect detected instruction files to catalog discovery,10,232,3,yes,3.9,https://github.com/LVTD-LLC/browse-awesome/pull/164
+2026-10-20T00:26:57Z,citeguild,93,"Help AI writers choose primary, web or member sources",3,40,2,yes,3.2,https://github.com/LVTD-LLC/citeguild/pull/93
+2026-10-20T02:09:10Z,pgsandbox,146,docs: clarify integration-test readiness and expired cleanup,8,79,21,no,4.7,https://github.com/LVTD-LLC/pgsandbox/pull/146
+2026-10-20T04:21:43Z,rowset,434,docs: clarify task-board workflow fit and access boundary,2,32,1,no,2.9,https://github.com/LVTD-LLC/rowset/pull/434
+2026-10-20T07:39:58Z,staleaway,37,Connect imported pages to reminder setup,7,71,7,yes,3.1,https://github.com/LVTD-LLC/staleaway/pull/37
+2026-10-20T11:12:11Z,tastefulkit,69,Make UI-library comparison tables directly browsable,7,45,37,no,2.1,https://github.com/LVTD-LLC/tastefulkit/pull/69
+2026-10-20T17:56:59Z,builtwithrust,21,Measure catalog selection and project outbound intent without new JS,5,70,3,no,5.9,https://github.com/LVTD-LLC/builtwithrust/pull/21
+2026-10-20T22:22:15Z,browse-awesome,165,Add catalog-backed detected-stack discovery shortcuts,9,148,2,yes,1.8,https://github.com/LVTD-LLC/browse-awesome/pull/165
+2026-10-21T00:33:17Z,citeguild,94,Add publisher research methods worksheet,6,261,52,yes,7.0,https://github.com/LVTD-LLC/citeguild/pull/94
+2026-10-21T04:22:24Z,rowset,435,docs: show safe restart when approval state changes,2,40,0,no,3.0,https://github.com/LVTD-LLC/rowset/pull/435
+2026-10-21T07:45:03Z,staleaway,38,"Help planner readers choose reminders, deadlines or monitoring",6,54,7,yes,6.3,https://github.com/LVTD-LLC/staleaway/pull/38
+2026-10-21T08:54:42Z,builtwithdjango,155,Add guided Django source-code reading paths,3,34,2,no,1.7,https://github.com/LVTD-LLC/builtwithdjango/pull/155
+2026-10-21T11:17:34Z,tastefulkit,71,Guide MCP users from first search to an inspectable brief,2,46,0,no,5.5,https://github.com/LVTD-LLC/tastefulkit/pull/71
+2026-10-21T15:46:18Z,built-with-bend,38,Connect package discovery to the checked import guide,14,187,6,yes,3.4,https://github.com/LVTD-LLC/built-with-bend/pull/38
+2026-10-21T18:01:26Z,builtwithrust,22,Add task-led JavaScript tooling discovery,5,99,2,yes,3.1,https://github.com/LVTD-LLC/builtwithrust/pull/22
+2026-10-21T22:28:41Z,browse-awesome,166,Explain GitHub star growth with worked snapshot examples,9,323,30,yes,1.8,https://github.com/LVTD-LLC/browse-awesome/pull/166
+2026-10-22T00:26:58Z,citeguild,96,Make the first source search discoverable at membership entry,8,61,0,yes,3.9,https://github.com/LVTD-LLC/citeguild/pull/96
+2026-10-22T02:08:58Z,pgsandbox,148,docs: demonstrate bounded Postgres error recovery,3,94,2,no,2.8,https://github.com/LVTD-LLC/pgsandbox/pull/148
+2026-10-22T07:44:32Z,staleaway,39,Make sitemap-to-review inventory reconciliation actionable,4,96,9,no,7.2,https://github.com/LVTD-LLC/staleaway/pull/39
+2026-10-22T08:54:53Z,builtwithdjango,157,Correct unsafe custom-user migration guidance,4,108,105,no,1.3,https://github.com/LVTD-LLC/builtwithdjango/pull/157
+2026-10-22T15:47:32Z,built-with-bend,39,Give HTTP-server readers a checked official local demo,12,102,7,yes,6.0,https://github.com/LVTD-LLC/built-with-bend/pull/39
+2026-10-22T17:59:00Z,builtwithrust,23,Add output-first Rust document tool discovery,8,131,1,yes,2.0,https://github.com/LVTD-LLC/builtwithrust/pull/23
+2026-10-22T22:25:22Z,browse-awesome,167,Explain growth percentages where catalog users evaluate them,7,96,1,yes,2.4,https://github.com/LVTD-LLC/browse-awesome/pull/167
+2026-10-23T00:32:07Z,citeguild,97,Verify Qwoted pricing in the HARO alternatives comparison,6,76,23,yes,5.5,https://github.com/LVTD-LLC/citeguild/pull/97
+2026-10-23T02:10:33Z,pgsandbox,149,docs: distinguish read-only inspection from sandbox writes,3,28,1,no,2.9,https://github.com/LVTD-LLC/pgsandbox/pull/149
+2026-10-23T04:19:48Z,rowset,437,docs: test relational behavior before choosing an agent database,2,40,3,no,0.2,https://github.com/LVTD-LLC/rowset/pull/437
+2026-10-23T07:47:01Z,staleaway,40,Add nonprofit content review reminder fit page,15,208,16,yes,7.0,https://github.com/LVTD-LLC/staleaway/pull/40
+2026-10-23T08:51:49Z,builtwithdjango,158,Correct environment variable precedence and secret setup guidance,4,108,60,no,1.4,https://github.com/LVTD-LLC/builtwithdjango/pull/158
+2026-10-23T15:46:01Z,built-with-bend,40,Guide Bend Explained visitors to their first browser check,14,145,2,yes,2.8,https://github.com/LVTD-LLC/built-with-bend/pull/40
+2026-10-23T17:55:50Z,builtwithrust,24,Add task-led terminal presentation discovery,6,115,2,yes,2.6,https://github.com/LVTD-LLC/builtwithrust/pull/24
+2026-10-23T22:23:49Z,browse-awesome,168,Keep repository discovery moving after empty searches,9,193,11,yes,1.6,https://github.com/LVTD-LLC/browse-awesome/pull/168
+2026-10-24T00:28:02Z,citeguild,98,Connect publisher source readiness to research methods worksheet,7,32,12,yes,5.2,https://github.com/LVTD-LLC/citeguild/pull/98
+2026-10-24T02:10:17Z,pgsandbox,150,docs: prove first-clone setup and explicit cleanup,6,92,6,no,3.2,https://github.com/LVTD-LLC/pgsandbox/pull/150
+2026-10-24T08:55:39Z,builtwithdjango,159,Preserve search intent when browsing open-source projects,4,33,3,yes,1.8,https://github.com/LVTD-LLC/builtwithdjango/pull/159
+2026-10-24T11:20:31Z,tastefulkit,72,Make Svelte UI selection concrete with a dialog/form exercise,9,1478,2,no,4.1,https://github.com/LVTD-LLC/tastefulkit/pull/72
+2026-10-24T15:41:10Z,built-with-bend,41,fix(seo): scope deployment IndexNow notifications to changed URLs,6,148,33,yes,3.0,https://github.com/LVTD-LLC/built-with-bend/pull/41
+2026-10-24T17:54:49Z,builtwithrust,25,Connect GitUI discovery to selective Git workflows,7,99,5,yes,3.0,https://github.com/LVTD-LLC/builtwithrust/pull/25
+2026-10-25T00:26:35Z,citeguild,99,Add technical benchmark evidence record to publisher worksheet,3,34,3,yes,2.1,https://github.com/LVTD-LLC/citeguild/pull/99
+2026-10-25T02:07:47Z,pgsandbox,151,docs: clarify retained sandbox recovery in proof guides,13,94,21,no,2.6,https://github.com/LVTD-LLC/pgsandbox/pull/151
+2026-10-25T04:17:47Z,rowset,438,docs: add a private crosswalk lookup exercise,2,47,4,no,0.1,https://github.com/LVTD-LLC/rowset/pull/438
+2026-10-25T07:50:57Z,staleaway,41,Add downloadable manual content review logs,5,42,8,no,13.3,https://github.com/LVTD-LLC/staleaway/pull/41
+2026-10-25T15:45:38Z,built-with-bend,42,Restore package discovery and clarify editor server releases,6,123,7,no,3.2,https://github.com/LVTD-LLC/built-with-bend/pull/42
+2026-10-25T18:02:45Z,builtwithrust,26,Teach Hurl HTTP checks with reproducible false-green fixtures,16,420,55,yes,2.9,https://github.com/LVTD-LLC/builtwithrust/pull/26
+2026-10-25T22:30:34Z,browse-awesome,169,Find Django projects with verifiable dependency evidence,12,297,4,yes,4.1,https://github.com/LVTD-LLC/browse-awesome/pull/169
+2026-10-26T02:11:09Z,pgsandbox,152,docs: clarify connection pool proof readiness and closeout,7,62,9,no,2.4,https://github.com/LVTD-LLC/pgsandbox/pull/152
+2026-10-26T07:51:14Z,staleaway,42,"Clarify review dates, expiry and CMS workflow fit",3,54,2,no,11.6,https://github.com/LVTD-LLC/staleaway/pull/42
+2026-10-26T11:11:37Z,tastefulkit,73,Make headless UI selection concrete with a date submission exercise,8,1129,2,no,2.3,https://github.com/LVTD-LLC/tastefulkit/pull/73
+2026-10-26T17:57:40Z,builtwithrust,27,Connect HTTP testing discovery to the Hurl exercise,5,63,1,yes,2.4,https://github.com/LVTD-LLC/builtwithrust/pull/27
+2026-10-26T22:28:50Z,browse-awesome,170,Narrow repository shortlists by stored license label,10,162,8,yes,4.8,https://github.com/LVTD-LLC/browse-awesome/pull/170
+2026-10-27T00:25:20Z,citeguild,100,Clarify HARO workflows and Connectively free limits,6,41,11,yes,2.3,https://github.com/LVTD-LLC/citeguild/pull/100
+2026-10-27T02:10:59Z,pgsandbox,153,docs: add checked restricted-role pytest-django recipe,3,82,1,no,2.7,https://github.com/LVTD-LLC/pgsandbox/pull/153
+2026-10-27T04:18:31Z,rowset,439,docs: make the first real row handoff verifiable,2,50,0,no,0.2,https://github.com/LVTD-LLC/rowset/pull/439
+2026-10-27T07:42:43Z,staleaway,43,Measure privacy-safe public signup intent,8,160,15,yes,6.0,https://github.com/LVTD-LLC/staleaway/pull/43
+2026-10-27T08:53:50Z,builtwithdjango,160,Correct reusable model tutorial and verify timestamp writes,4,116,19,no,2.2,https://github.com/LVTD-LLC/builtwithdjango/pull/160
+2026-10-27T11:10:08Z,tastefulkit,74,Clarify typeahead versus search in headless UI selection,2,28,1,no,2.0,https://github.com/LVTD-LLC/tastefulkit/pull/74
+2026-10-27T15:41:25Z,built-with-bend,43,Help Neovim visitors reach their first Bend 2 check,13,171,1,yes,3.0,https://github.com/LVTD-LLC/built-with-bend/pull/43
+2026-10-27T17:58:57Z,builtwithrust,32,Clarify rustic mixed-client repository safety,9,195,0,yes,2.5,https://github.com/LVTD-LLC/builtwithrust/pull/32
+2026-10-27T22:30:06Z,browse-awesome,171,Compare GitHub repositories using dated catalog evidence,15,901,1,yes,3.1,https://github.com/LVTD-LLC/browse-awesome/pull/171
+2026-10-28T00:31:23Z,citeguild,101,Add editable publisher research worksheet download,9,151,10,yes,5.2,https://github.com/LVTD-LLC/citeguild/pull/101
+2026-10-28T04:19:00Z,rowset,440,docs: verify observed evidence versions in provenance workflows,2,43,2,no,0.2,https://github.com/LVTD-LLC/rowset/pull/440
+2026-10-28T07:37:31Z,staleaway,44,Help tools visitors choose the right review workflow,5,25,6,yes,3.6,https://github.com/LVTD-LLC/staleaway/pull/44
+2026-10-28T08:55:16Z,builtwithdjango,161,Correct GitHub authentication trust and callback guidance,5,81,14,no,1.4,https://github.com/LVTD-LLC/builtwithdjango/pull/161
+2026-10-28T11:12:04Z,tastefulkit,75,Clarify form submission paths in framework-agnostic UI selection,2,30,4,no,2.6,https://github.com/LVTD-LLC/tastefulkit/pull/75
+2026-10-28T15:42:23Z,built-with-bend,44,Add checked Knot release first-use boundary and source paths,13,167,3,yes,3.2,https://github.com/LVTD-LLC/built-with-bend/pull/44
+2026-10-28T18:01:59Z,builtwithrust,33,Add reproducible Rustic restore verification guide,14,356,6,yes,2.9,https://github.com/LVTD-LLC/builtwithrust/pull/33
+2026-10-28T22:25:48Z,browse-awesome,172,Carry repository choices into evidence comparisons,9,202,9,yes,2.3,https://github.com/LVTD-LLC/browse-awesome/pull/172
+2026-10-29T00:25:51Z,citeguild,102,Add REST first-search walkthrough to source guide,4,43,6,yes,2.5,https://github.com/LVTD-LLC/citeguild/pull/102
+2026-10-29T07:41:29Z,staleaway,45,Help editors choose which page to review first,3,22,4,no,5.3,https://github.com/LVTD-LLC/staleaway/pull/45
+2026-10-29T08:52:43Z,builtwithdjango,162,Correct allauth signup styling and error rendering,5,173,303,no,1.6,https://github.com/LVTD-LLC/builtwithdjango/pull/162
+2026-10-29T11:14:12Z,tastefulkit,76,Guide landing-page readers to relevant next steps,10,103,9,yes,3.0,https://github.com/LVTD-LLC/tastefulkit/pull/76
+2026-10-29T15:45:56Z,built-with-bend,45,Add source-reviewed ezmcp Bend 2 library entry,7,99,0,no,3.0,https://github.com/LVTD-LLC/built-with-bend/pull/45
+2026-10-29T17:58:16Z,builtwithrust,34,Improve Rustpad collaboration and retention discovery,9,137,2,no,2.6,https://github.com/LVTD-LLC/builtwithrust/pull/34
+2026-10-29T22:24:52Z,browse-awesome,173,Add task-focused ChatGPT repository discovery,9,194,2,yes,1.7,https://github.com/LVTD-LLC/browse-awesome/pull/173
+2026-10-30T02:11:14Z,pgsandbox,154,docs: add checked migration backfill assertions,3,64,2,no,2.8,https://github.com/LVTD-LLC/pgsandbox/pull/154
+2026-10-30T04:19:19Z,rowset,441,docs: add structured-output validation and staging exercise,2,65,1,no,0.2,https://github.com/LVTD-LLC/rowset/pull/441
+2026-10-30T07:45:06Z,staleaway,46,Connect planner results to the review log,5,42,5,yes,8.2,https://github.com/LVTD-LLC/staleaway/pull/46
+2026-10-30T08:54:10Z,builtwithdjango,163,Add Healthchecks state-transition source-reading path,3,20,5,no,1.4,https://github.com/LVTD-LLC/builtwithdjango/pull/163
+2026-10-30T15:48:41Z,built-with-bend,46,Add checked Bend 2 pocket workshop discovery,13,147,2,yes,2.4,https://github.com/LVTD-LLC/built-with-bend/pull/46
+2026-10-30T22:29:30Z,browse-awesome,175,Recover license-filtered candidates with upstream evidence,12,328,3,yes,2.2,https://github.com/LVTD-LLC/browse-awesome/pull/175
+2026-10-31T00:35:33Z,citeguild,103,Make MCP connection setup publicly discoverable,6,27,9,yes,5.9,https://github.com/LVTD-LLC/citeguild/pull/103
+2026-10-31T04:19:24Z,rowset,442,docs: clarify schema validation and workflow boundaries,2,52,0,no,1.3,https://github.com/LVTD-LLC/rowset/pull/442
+2026-10-31T04:28:01Z,rowset,443,docs: use canonical row-work handoff,2,2,1,no,0.2,https://github.com/LVTD-LLC/rowset/pull/443
+2026-10-31T07:38:35Z,staleaway,47,Prepare sitemap-guide readers for their first reminder,3,21,3,no,4.6,https://github.com/LVTD-LLC/staleaway/pull/47
+2026-10-31T11:21:40Z,tastefulkit,77,Help Vue-library readers evaluate current Nuxt SSR integration,2,23,2,no,5.0,https://github.com/LVTD-LLC/tastefulkit/pull/77
+2026-10-31T15:42:05Z,built-with-bend,47,Improve source-reviewed Bend 2 related-project discovery,14,200,14,yes,2.6,https://github.com/LVTD-LLC/built-with-bend/pull/47
+2026-10-31T17:47:02Z,builtwithrust,35,Add task-facing CSV import discovery,7,74,1,no,1435.0,https://github.com/LVTD-LLC/builtwithrust/pull/35
+2026-10-31T22:28:04Z,browse-awesome,176,Keep search constraints when relaxing a license label,9,197,1,yes,4.3,https://github.com/LVTD-LLC/browse-awesome/pull/176
+2026-11-01T00:25:27Z,citeguild,104,Clarify publisher sitemap and public-source inputs,5,43,6,yes,1.9,https://github.com/LVTD-LLC/citeguild/pull/104
+2026-11-01T02:08:31Z,pgsandbox,155,docs: add checked Prisma 6 shadow sandbox workflow,4,51,2,no,2.7,https://github.com/LVTD-LLC/pgsandbox/pull/155
+2026-11-01T07:54:54Z,staleaway,48,Add a browser-only content inventory comparison tool,39,634,18,yes,15.8,https://github.com/LVTD-LLC/staleaway/pull/48
+2026-11-01T09:53:19Z,builtwithdjango,164,Correct Django version-control and first-commit guidance,4,147,79,no,1.2,https://github.com/LVTD-LLC/builtwithdjango/pull/164
+2026-11-01T11:15:33Z,tastefulkit,78,Connect pricing guide to relevant public references,2,8,2,no,2.6,https://github.com/LVTD-LLC/tastefulkit/pull/78
+2026-11-01T15:40:54Z,built-with-bend,48,content: native Neovim and browser paths in the Bend 2 editor guide,6,75,4,no,3.0,https://github.com/LVTD-LLC/built-with-bend/pull/48
+2026-11-01T18:03:46Z,builtwithrust,36,Add reproducible Polars CSV identifier-preservation guide,14,360,7,yes,4.4,https://github.com/LVTD-LLC/builtwithrust/pull/36
+2026-11-01T22:24:59Z,browse-awesome,177,Help Python-list visitors compare CLI-building libraries,10,236,1,yes,2.2,https://github.com/LVTD-LLC/browse-awesome/pull/177
+2026-11-02T00:25:37Z,citeguild,105,Clarify Qwoted versus HARO workflow and current billing,5,41,13,yes,2.2,https://github.com/LVTD-LLC/citeguild/pull/105
+2026-11-02T02:08:18Z,pgsandbox,156,docs: add checked EXPLAIN plan-to-result walkthrough,3,70,3,no,2.1,https://github.com/LVTD-LLC/pgsandbox/pull/156
+2026-11-02T07:47:41Z,staleaway,49,Carry nonprofit page checks through volunteer handovers,6,37,6,yes,10.8,https://github.com/LVTD-LLC/staleaway/pull/49
+2026-11-02T08:55:27Z,builtwithdjango,165,Correct Django Webpack and Tailwind version compatibility,4,206,266,no,1.4,https://github.com/LVTD-LLC/builtwithdjango/pull/165
+2026-11-02T08:59:50Z,builtwithdjango,166,Preserve frontend entry paths across Django tutorials,3,10,9,no,1.4,https://github.com/LVTD-LLC/builtwithdjango/pull/166
+2026-11-02T15:42:37Z,built-with-bend,49,Add checked native Bendo first-use path,11,166,1,yes,3.0,https://github.com/LVTD-LLC/built-with-bend/pull/49
+2026-11-02T17:55:11Z,builtwithrust,37,Connect CSV discovery to the Polars preservation exercise,2,13,1,no,4.0,https://github.com/LVTD-LLC/builtwithrust/pull/37
+2026-11-02T22:32:59Z,browse-awesome,178,Find repositories shared by two awesome lists,9,250,4,yes,4.3,https://github.com/LVTD-LLC/browse-awesome/pull/178
+2026-11-03T00:32:26Z,citeguild,106,Add a source-evidence worksheet for AI writing,12,188,42,yes,5.2,https://github.com/LVTD-LLC/citeguild/pull/106
+2026-11-03T04:19:32Z,rowset,445,docs: verify the first MCP dataset by stable index,2,71,10,no,0.5,https://github.com/LVTD-LLC/rowset/pull/445
+2026-11-03T07:43:44Z,staleaway,50,Connect sitemap reconciliation to the free comparison tool,3,9,2,no,6.3,https://github.com/LVTD-LLC/staleaway/pull/50
+2026-11-03T09:05:04Z,builtwithdjango,167,Fix Django Cookiecutter template generation walkthrough,5,171,228,no,1.4,https://github.com/LVTD-LLC/builtwithdjango/pull/167
+2026-11-03T15:51:59Z,built-with-bend,50,Add checked native Neovim first use,9,89,10,yes,3.0,https://github.com/LVTD-LLC/built-with-bend/pull/50
+2026-11-03T18:00:00Z,builtwithrust,39,Clarify rqbit desktop and web search previews,3,15,4,no,2.9,https://github.com/LVTD-LLC/builtwithrust/pull/39
+2026-11-04T00:32:39Z,citeguild,108,Help agents recover from empty source searches,4,38,4,yes,5.2,https://github.com/LVTD-LLC/citeguild/pull/108
+2026-11-04T02:22:09Z,pgsandbox,157,docs: prove named application queries against partial indexes,10,197,21,no,12.4,https://github.com/LVTD-LLC/pgsandbox/pull/157
+2026-11-04T04:22:57Z,rowset,446,Fix truncated crosswalk lookup-key examples,2,9,3,no,3.0,https://github.com/LVTD-LLC/rowset/pull/446
+2026-11-04T07:45:33Z,staleaway,51,Clarify who receives review reminders in Settings,5,40,2,no,7.3,https://github.com/LVTD-LLC/staleaway/pull/51
+2026-11-04T08:55:20Z,builtwithdjango,168,Add Paperless-ngx source-reading path to project directory,3,20,5,no,1.5,https://github.com/LVTD-LLC/builtwithdjango/pull/168
+2026-11-04T11:27:16Z,tastefulkit,79,Connect landing-page ideas to evidence-led hero references,2,20,1,no,14.7,https://github.com/LVTD-LLC/tastefulkit/pull/79
+2026-11-04T15:44:48Z,built-with-bend,54,Add checked Knot source-build first use,14,103,12,yes,3.4,https://github.com/LVTD-LLC/built-with-bend/pull/54
+2026-11-04T18:00:18Z,builtwithrust,40,Connect syntax-review discovery to Difftastic exercise,5,71,3,yes,3.8,https://github.com/LVTD-LLC/builtwithrust/pull/40
+2026-11-04T22:27:23Z,browse-awesome,179,Explain cross-list discovery with a source-verified worked example,4,100,3,yes,4.9,https://github.com/LVTD-LLC/browse-awesome/pull/179
+2026-11-05T04:22:17Z,rowset,447,docs: clarify dataset-wide public sharing boundary,4,48,1,no,3.3,https://github.com/LVTD-LLC/rowset/pull/447
+2026-11-05T07:38:15Z,staleaway,52,Connect planner scope to existing inventory comparison,5,14,6,yes,3.6,https://github.com/LVTD-LLC/staleaway/pull/52
+2026-11-05T08:57:08Z,builtwithdjango,169,Surface guided source-code reading from the homepage,5,11,3,yes,4.8,https://github.com/LVTD-LLC/builtwithdjango/pull/169
+2026-11-05T15:46:43Z,built-with-bend,55,content: add checked ezmcp stdio first use,15,186,19,yes,3.4,https://github.com/LVTD-LLC/built-with-bend/pull/55
+2026-11-05T17:58:17Z,builtwithrust,41,Clarify Pueue shell-command queue search preview,4,29,1,no,2.5,https://github.com/LVTD-LLC/builtwithrust/pull/41
+2026-11-05T22:26:13Z,browse-awesome,180,Keep repository comparisons moving when a candidate is unobserved,7,104,2,yes,2.0,https://github.com/LVTD-LLC/browse-awesome/pull/180
+2026-11-06T00:31:08Z,citeguild,109,Add a survey evidence record to the publisher worksheet,5,35,6,yes,3.7,https://github.com/LVTD-LLC/citeguild/pull/109
+2026-11-06T02:12:06Z,pgsandbox,158,docs: unblock Linux setup with a verified source-build path,9,98,16,no,3.3,https://github.com/LVTD-LLC/pgsandbox/pull/158
+2026-11-06T04:30:42Z,rowset,448,docs: demonstrate exact-index row lookup,2,45,2,no,0.3,https://github.com/LVTD-LLC/rowset/pull/448
+2026-11-06T07:55:48Z,staleaway,53,Add public documentation review reminder workflow,20,226,23,yes,14.2,https://github.com/LVTD-LLC/staleaway/pull/53
+2026-11-06T08:55:08Z,builtwithdjango,171,Clarify Python format_html versus template formatting,4,29,4,yes,1.3,https://github.com/LVTD-LLC/builtwithdjango/pull/171
+2026-11-06T11:14:42Z,tastefulkit,80,Clarify data ownership when choosing Svelte UI widgets,2,45,2,no,2.7,https://github.com/LVTD-LLC/tastefulkit/pull/80
+2026-11-06T15:44:42Z,built-with-bend,56,Connect Bend introduction to checked browser workshop,9,74,1,no,3.1,https://github.com/LVTD-LLC/built-with-bend/pull/56
+2026-11-06T18:05:06Z,builtwithrust,42,Add presenterm export acceptance exercise to Productivity,10,131,2,yes,4.4,https://github.com/LVTD-LLC/builtwithrust/pull/42
+2026-11-06T22:26:07Z,browse-awesome,181,Start comparisons from public repository-search results,8,144,2,yes,2.2,https://github.com/LVTD-LLC/browse-awesome/pull/181
+2026-11-07T00:28:45Z,citeguild,110,Keep revised publisher articles useful to writing agents,4,22,4,yes,2.9,https://github.com/LVTD-LLC/citeguild/pull/110
+2026-11-07T07:39:32Z,staleaway,54,Link workflow decisions to documentation review example,4,26,2,no,3.6,https://github.com/LVTD-LLC/staleaway/pull/54
+2026-11-07T15:42:58Z,built-with-bend,57,SEO: connect reviewed Bend 2 tools to Helix,13,119,17,yes,2.9,https://github.com/LVTD-LLC/built-with-bend/pull/57
+2026-11-07T17:54:49Z,builtwithrust,43,Clarify Caligula disk-imaging search preview,5,33,1,no,2.3,https://github.com/LVTD-LLC/builtwithrust/pull/43
+2026-11-07T22:31:28Z,browse-awesome,182,Continue empty list searches in the repository catalog,8,159,4,yes,2.0,https://github.com/LVTD-LLC/browse-awesome/pull/182
+2026-11-08T02:08:33Z,pgsandbox,159,docs: verify integration session results and cleanup,3,63,6,no,2.7,https://github.com/LVTD-LLC/pgsandbox/pull/159
+2026-11-08T04:19:09Z,rowset,449,docs: add business-key evaluation to NocoDB comparison,2,49,1,no,0.2,https://github.com/LVTD-LLC/rowset/pull/449
+2026-11-08T07:47:02Z,staleaway,55,Add WordPress public-page reminder fit and correction workflow,17,192,18,yes,7.0,https://github.com/LVTD-LLC/staleaway/pull/55
+2026-11-08T15:43:42Z,built-with-bend,58,seo: checked package fallback and Helix editing path,7,151,7,no,2.9,https://github.com/LVTD-LLC/built-with-bend/pull/58
+2026-11-08T17:57:39Z,builtwithrust,44,Clarify Rustpad collaborative editor search preview,4,16,1,no,2.6,https://github.com/LVTD-LLC/builtwithrust/pull/44
+2026-11-08T22:28:50Z,browse-awesome,183,Guide Django discovery by package or complete-application task,9,213,0,yes,2.0,https://github.com/LVTD-LLC/browse-awesome/pull/183
+2026-11-09T00:25:05Z,citeguild,111,Clarify SourceBottle free replies versus human-run pitching,5,30,5,yes,1.9,https://github.com/LVTD-LLC/citeguild/pull/111
+2026-11-09T02:06:14Z,pgsandbox,160,docs: clarify optional session cleanup error code,5,42,4,no,2.3,https://github.com/LVTD-LLC/pgsandbox/pull/160
+2026-11-09T04:20:04Z,rowset,450,docs: show intake-to-brief structured record handoff,2,54,1,no,0.4,https://github.com/LVTD-LLC/rowset/pull/450
+2026-11-09T11:11:36Z,tastefulkit,81,Add a worked mobile pricing comparison review,2,21,1,no,2.0,https://github.com/LVTD-LLC/tastefulkit/pull/81
+2026-11-09T15:44:51Z,built-with-bend,59,Correct MyLSM durable API guidance and example discovery,11,215,7,yes,3.8,https://github.com/LVTD-LLC/built-with-bend/pull/59
+2026-11-09T17:58:07Z,builtwithrust,45,Add Dust/dua disk-accounting discovery exercise,6,208,0,no,2.4,https://github.com/LVTD-LLC/builtwithrust/pull/45
+2026-11-09T22:36:39Z,browse-awesome,184,Test Django history packages with a reproducible write-path guide,13,564,3,yes,3.7,https://github.com/LVTD-LLC/browse-awesome/pull/184
+2026-11-10T02:12:39Z,pgsandbox,161,docs: clarify snapshot coverage with checked controls,5,51,5,no,2.2,https://github.com/LVTD-LLC/pgsandbox/pull/161
+2026-11-10T04:20:08Z,rowset,451,docs: compare Baserow and Rowset agent access boundaries,2,39,4,no,0.4,https://github.com/LVTD-LLC/rowset/pull/451
+2026-11-10T07:44:01Z,staleaway,56,Help WordPress sitemap readers choose their review workflow,4,17,2,no,7.0,https://github.com/LVTD-LLC/staleaway/pull/56
+2026-11-16T15:51:21Z,rowset,452,docs: clarify collection datasets do not isolate agent access,4,43,3,no,0.4,https://github.com/LVTD-LLC/rowset/pull/452
+2026-11-16T15:53:20Z,pgsandbox,162,docs: clarify migration diff coverage and function proof,5,42,2,no,2.8,https://github.com/LVTD-LLC/pgsandbox/pull/162
+2026-11-16T15:57:26Z,rowset,453,docs: use actual MCP permission guide destination,1,1,1,no,0.4,https://github.com/LVTD-LLC/rowset/pull/453
+2026-11-16T15:58:10Z,tastefulkit,82,Correct outdated Oat pre-v1 guidance,4,35,5,no,2.2,https://github.com/LVTD-LLC/tastefulkit/pull/82
+2026-11-16T16:07:06Z,built-with-bend,60,feat(seo): add MyLSM release-aware example discovery path,15,186,5,yes,4.5,https://github.com/LVTD-LLC/built-with-bend/pull/60
+2026-11-16T16:21:16Z,builtwithrust,46,Add Niri desktop compatibility evaluation checkpoint,10,162,3,yes,7.4,https://github.com/LVTD-LLC/builtwithrust/pull/46
+2026-11-16T16:27:12Z,citeguild,112,Match first-source-search entry to the agent interface,6,75,9,yes,9601.4,https://github.com/LVTD-LLC/citeguild/pull/112
+2026-11-16T22:28:30Z,browse-awesome,185,Connect repository comparison to task-specific evidence checks,8,143,3,yes,1.8,https://github.com/LVTD-LLC/browse-awesome/pull/185
+2026-11-17T00:29:16Z,citeguild,113,Help invited members recover and complete signup,9,92,28,yes,6.1,https://github.com/LVTD-LLC/citeguild/pull/113
+2026-11-17T02:09:51Z,pgsandbox,163,docs: fix empty tenant context in RLS proof,5,35,3,no,2.6,https://github.com/LVTD-LLC/pgsandbox/pull/163
+2026-11-17T07:52:10Z,staleaway,57,Clarify signup readiness and accessible account fields,6,132,15,yes,14.1,https://github.com/LVTD-LLC/staleaway/pull/57
+2026-11-17T08:58:57Z,builtwithdjango,172,Connect Pinry and Baby Buddy to guided code-reading paths,7,114,4,yes,1.6,https://github.com/LVTD-LLC/builtwithdjango/pull/172
+2026-11-17T09:06:08Z,builtwithdjango,173,Fix mixed project sitemap revision timestamps,3,16,5,yes,2.0,https://github.com/LVTD-LLC/builtwithdjango/pull/173
+2026-11-17T11:34:58Z,tastefulkit,83,Add a design reference brief builder for coding-agent handoffs,28,576,3,yes,7.7,https://github.com/LVTD-LLC/tastefulkit/pull/83
+2026-11-17T15:47:28Z,built-with-bend,63,Add a checked Bendo todo typed-client path,9,79,3,yes,2.6,https://github.com/LVTD-LLC/built-with-bend/pull/63
+2026-11-17T18:01:20Z,builtwithrust,48,Add Pueue evaluation discovery from Productivity,5,63,0,no,2.4,https://github.com/LVTD-LLC/builtwithrust/pull/48
+2026-11-17T22:38:05Z,browse-awesome,186,Test PostgreSQL bulk and raw-SQL history capture with a reproducible guide,12,632,24,yes,3.9,https://github.com/LVTD-LLC/browse-awesome/pull/186
+2026-11-18T00:27:44Z,citeguild,114,Clarify Source of Sources workflows in HARO comparison,5,40,10,yes,2.7,https://github.com/LVTD-LLC/citeguild/pull/114
+2026-11-18T02:09:00Z,pgsandbox,164,docs: add checked trigger-test negative controls,3,23,2,no,2.6,https://github.com/LVTD-LLC/pgsandbox/pull/164
+2026-11-18T07:49:32Z,staleaway,58,Prepare sitemap page URLs locally for inventory comparison,12,139,12,yes,12.6,https://github.com/LVTD-LLC/staleaway/pull/58
+2026-11-18T17:57:24Z,builtwithrust,49,Help Design visitors choose tools by deliverable,7,112,0,yes,2.1,https://github.com/LVTD-LLC/builtwithrust/pull/49
+2026-11-18T22:23:50Z,browse-awesome,187,Keep catalog search text out of analytics,6,115,5,yes,1.9,https://github.com/LVTD-LLC/browse-awesome/pull/187
+2026-11-19T00:24:18Z,citeguild,115,Help publishers diagnose articles missing from CiteGuild,5,34,14,yes,2.1,https://github.com/LVTD-LLC/citeguild/pull/115
+2026-11-19T02:08:25Z,pgsandbox,165,docs: bound advisory-lock disconnect verification,3,40,38,no,0.7,https://github.com/LVTD-LLC/pgsandbox/pull/165
+2026-11-19T07:39:59Z,staleaway,59,Show sitemap guide readers how to prepare XML for comparison,3,15,3,no,4.5,https://github.com/LVTD-LLC/staleaway/pull/59
+2026-11-19T08:53:39Z,builtwithdjango,174,Link the allauth signup tutorial to the template formatter,2,9,1,no,3.4,https://github.com/LVTD-LLC/builtwithdjango/pull/174
+2026-11-19T11:08:32Z,tastefulkit,85,Show how to adapt a measured design reference,2,26,4,no,2.2,https://github.com/LVTD-LLC/tastefulkit/pull/85
+2026-11-19T17:57:00Z,builtwithrust,50,Show a checked bottom process filter exercise,8,103,2,yes,3.1,https://github.com/LVTD-LLC/builtwithrust/pull/50
+2026-11-19T22:26:59Z,browse-awesome,188,Continue empty list searches in the repository catalog,7,123,3,yes,5.1,https://github.com/LVTD-LLC/browse-awesome/pull/188
+2026-11-20T00:21:20Z,citeguild,116,Show research publishers how to submit their first sitemap,3,16,4,yes,2.9,https://github.com/LVTD-LLC/citeguild/pull/116
+2026-11-20T02:07:47Z,pgsandbox,166,docs: verify isolated Django pytest shards,3,36,2,no,0.2,https://github.com/LVTD-LLC/pgsandbox/pull/166
+2026-11-20T04:17:50Z,rowset,457,Verify a first indexed REST read before writes,3,18,5,no,0.2,https://github.com/LVTD-LLC/rowset/pull/457
+2026-11-20T07:41:41Z,staleaway,60,Keep recipient details out of reminder worker diagnostics,4,34,25,yes,4.9,https://github.com/LVTD-LLC/staleaway/pull/60
+2026-11-20T11:08:14Z,tastefulkit,86,Clarify Nuxt SSR version and reference checks,4,30,2,no,1.9,https://github.com/LVTD-LLC/tastefulkit/pull/86
+2026-11-20T20:36:33Z,builtwithrust,51,Show what survives a Rustpad server restart,3,17,2,no,5.5,https://github.com/LVTD-LLC/builtwithrust/pull/51
+2026-11-21T07:36:40Z,staleaway,61,Protect first-sitemap setup and import diagnostics,5,76,39,yes,4.4,https://github.com/LVTD-LLC/staleaway/pull/61
+2026-11-21T11:05:24Z,tastefulkit,87,Show exact names first in public UI library search,4,29,1,yes,1.9,https://github.com/LVTD-LLC/tastefulkit/pull/87
+2026-11-21T15:35:26Z,built-with-bend,66,Retest the proof guide with Bend 2.0.40 and BendTT,4,41,7,no,3.4,https://github.com/LVTD-LLC/built-with-bend/pull/66
+2026-11-21T17:53:18Z,builtwithrust,52,Distinguish Figma’s Rust multiplayer service from its browser canvas,5,30,1,no,6.6,https://github.com/LVTD-LLC/builtwithrust/pull/52
+2026-11-22T07:37:09Z,staleaway,62,Show how to include both translations in a page review,3,10,2,no,3.7,https://github.com/LVTD-LLC/staleaway/pull/62
+2026-11-22T17:50:03Z,builtwithrust,53,Clarify spotify_player playback choices on the existing listing,3,21,1,no,2.6,https://github.com/LVTD-LLC/builtwithrust/pull/53
+2026-11-22T22:19:40Z,browse-awesome,189,Correct the catalog-to-source path in the Django discovery guide,2,6,2,no,1.6,https://github.com/LVTD-LLC/browse-awesome/pull/189
+2026-11-23T08:56:56Z,builtwithdjango,180,Keep the job submission destination through signup,3,9,1,yes,1.8,https://github.com/LVTD-LLC/builtwithdjango/pull/180
+2026-11-23T11:04:26Z,tastefulkit,88,Give the design brief a keyboard-only signup check,2,8,2,no,1.9,https://github.com/LVTD-LLC/tastefulkit/pull/88
+2026-11-23T17:51:39Z,builtwithrust,63,Explain OctaSine patch recall on the existing listing,3,15,1,no,2.6,https://github.com/LVTD-LLC/builtwithrust/pull/63
+2026-11-24T17:49:32Z,builtwithrust,69,Help musicians find sound design and practice tools by task,3,22,0,no,2.1,https://github.com/LVTD-LLC/builtwithrust/pull/69
+2026-11-25T11:05:26Z,tastefulkit,89,Browse design references without leaving an unfinished brief,2,8,0,no,1.6,https://github.com/LVTD-LLC/tastefulkit/pull/89
+2026-11-25T15:36:12Z,built-with-bend,70,Show a counterexample outside Pocket Workshop’s sample,2,25,0,no,2.8,https://github.com/LVTD-LLC/built-with-bend/pull/70
+2026-11-25T17:49:19Z,builtwithrust,70,Keep category context after an empty directory search,3,22,1,yes,2.2,https://github.com/LVTD-LLC/builtwithrust/pull/70
+2026-11-25T22:18:39Z,browse-awesome,193,Identify the renamed Awesome LLM collection,3,53,0,yes,1.6,https://github.com/LVTD-LLC/browse-awesome/pull/193
+2026-11-26T17:49:45Z,builtwithrust,71,Keep category pagination in the same sort order,5,26,9,yes,2.4,https://github.com/LVTD-LLC/builtwithrust/pull/71
+2026-11-27T00:23:54Z,citeguild,118,Show publishers the actual sitemap sync state,3,32,1,yes,2.9,https://github.com/LVTD-LLC/citeguild/pull/118
+2026-11-27T07:35:29Z,staleaway,66,Help editors choose between storefront sitemaps before import,3,8,2,no,3.0,https://github.com/LVTD-LLC/staleaway/pull/66
+2026-11-27T11:05:12Z,tastefulkit,90,Find Solid-tagged libraries when searching for SolidJS,3,24,1,yes,2.0,https://github.com/LVTD-LLC/tastefulkit/pull/90
+2026-11-27T15:36:50Z,built-with-bend,71,Show how to distinguish blank lines from EOF in Bend 2,2,17,0,no,2.9,https://github.com/LVTD-LLC/built-with-bend/pull/71
+2026-11-27T17:48:55Z,builtwithrust,72,Help readers compare real Rust website examples,3,22,0,no,1.9,https://github.com/LVTD-LLC/builtwithrust/pull/72
+2026-11-28T02:01:39Z,pgsandbox,168,Connect Testcontainers comparison to the pytest shard walkthrough,3,11,1,no,0.1,https://github.com/LVTD-LLC/pgsandbox/pull/168
+2026-11-28T11:04:38Z,tastefulkit,91,Help readers find unstyled components from headless library searches,4,34,0,yes,1.8,https://github.com/LVTD-LLC/tastefulkit/pull/91
+2026-11-28T15:35:12Z,built-with-bend,72,Distinguish two Bend 2 language servers in Zed,2,17,2,no,2.8,https://github.com/LVTD-LLC/built-with-bend/pull/72
+2026-11-28T22:18:59Z,browse-awesome,194,Help Awesome Python readers choose how CLI arguments are parsed,4,27,1,yes,1.5,https://github.com/LVTD-LLC/browse-awesome/pull/194
+2026-11-29T08:47:47Z,builtwithdjango,187,Connect Healthchecks listing to its official source,2,19,0,no,1.2,https://github.com/LVTD-LLC/builtwithdjango/pull/187
+2026-11-29T11:03:54Z,tastefulkit,92,Connect the headless UI comparison to a testable wrapper brief,2,7,1,no,2.0,https://github.com/LVTD-LLC/tastefulkit/pull/92
+2026-11-30T00:20:17Z,citeguild,119,Help writers interpret their first member-source search,3,17,6,yes,3.0,https://github.com/LVTD-LLC/citeguild/pull/119
+2026-11-30T17:54:45Z,builtwithrust,73,Distinguish Yazi exit keys in the terminal trial,4,11,6,yes,7.9,https://github.com/LVTD-LLC/builtwithrust/pull/73
+2026-12-01T02:04:37Z,pgsandbox,169,Verify the PostgreSQL task role from a disposable session,3,26,2,no,0.4,https://github.com/LVTD-LLC/pgsandbox/pull/169
+2026-12-01T02:05:40Z,pgsandbox,170,Sync site changelog for role guide deployment,1,4,0,no,0.1,https://github.com/LVTD-LLC/pgsandbox/pull/170
+2026-12-01T07:36:45Z,staleaway,67,Distinguish canonical and legacy signup completions,5,57,8,yes,2.6,https://github.com/LVTD-LLC/staleaway/pull/67
+2026-12-01T15:37:25Z,built-with-bend,73,Measure direct source clicks from published Bend guides,6,42,3,no,2.7,https://github.com/LVTD-LLC/built-with-bend/pull/73
+2026-12-02T11:05:27Z,tastefulkit,93,Prefer framework-tagged libraries in UI category searches,3,42,2,yes,1.8,https://github.com/LVTD-LLC/tastefulkit/pull/93
+2026-12-02T17:51:33Z,builtwithrust,75,Clarify Ruff evaluation for Python teams,4,15,1,no,3.5,https://github.com/LVTD-LLC/builtwithrust/pull/75
+2026-12-03T07:37:26Z,staleaway,68,Take sitemap-guide readers directly to the XML helper instructions,4,8,4,no,2.1,https://github.com/LVTD-LLC/staleaway/pull/68
+2026-12-03T08:53:46Z,builtwithdjango,188,Trace an appointment through Doccure source,5,28,7,yes,4.0,https://github.com/LVTD-LLC/builtwithdjango/pull/188
+2026-12-03T11:05:02Z,tastefulkit,94,Clarify which UI library discovery clicks are measurable,2,20,7,no,1.9,https://github.com/LVTD-LLC/tastefulkit/pull/94
+2026-12-03T15:37:28Z,built-with-bend,75,Link the first Bend 2 example to its project page,2,6,2,no,3.2,https://github.com/LVTD-LLC/built-with-bend/pull/75
+2026-12-03T17:50:47Z,builtwithrust,76,Clarify uv migration choices for Python projects,6,31,1,no,2.4,https://github.com/LVTD-LLC/builtwithrust/pull/76
+2026-12-04T07:35:06Z,staleaway,69,Prepare the intended inventory from a spreadsheet,6,16,7,yes,3.1,https://github.com/LVTD-LLC/staleaway/pull/69
+2026-12-04T17:49:42Z,builtwithrust,77,Give rqbit visitors distinct download and source links,4,23,7,no,1.9,https://github.com/LVTD-LLC/builtwithrust/pull/77
+2026-12-04T22:18:42Z,browse-awesome,197,Keep repository-and-language search retries inside the collection,6,40,0,yes,1.6,https://github.com/LVTD-LLC/browse-awesome/pull/197
+2026-12-05T04:16:32Z,rowset,478,Guide dataset creators to a separate read-only review table,2,14,2,no,0.1,https://github.com/LVTD-LLC/rowset/pull/478
+2026-12-05T07:34:35Z,staleaway,70,Show editors where to find actual imported page URLs,2,9,1,no,2.7,https://github.com/LVTD-LLC/staleaway/pull/70
+2026-12-06T09:50:26Z,browse-awesome,199,Rework the November AI agent series for search intent and fix mobile blog tables,12,1060,258,yes,3.5,https://github.com/LVTD-LLC/browse-awesome/pull/199
+2026-12-07T00:28:46Z,citeguild,129,Compare source MCP servers by the job a writing agent needs,5,181,5,yes,6.8,https://github.com/LVTD-LLC/citeguild/pull/129
+2026-12-07T02:08:37Z,pgsandbox,173,Add a task-first guide to choosing a Postgres MCP server,4,104,1,no,3.7,https://github.com/LVTD-LLC/pgsandbox/pull/173
+2026-12-07T07:41:14Z,staleaway,71,Offer the content review checklist as a downloadable worksheet,4,33,3,no,7.3,https://github.com/LVTD-LLC/staleaway/pull/71
+2026-12-07T07:47:51Z,staleaway,72,Keep the checklist reference beside the checklist,3,6,5,no,3.0,https://github.com/LVTD-LLC/staleaway/pull/72
+2026-12-07T08:51:04Z,builtwithdjango,190,Update Django MCP guide to FastMCP 4.2.7,3,15,7,no,1.2,https://github.com/LVTD-LLC/builtwithdjango/pull/190
+2026-12-07T11:09:43Z,tastefulkit,96,Show which Vue libraries ship the component you need,2,32,1,no,2.2,https://github.com/LVTD-LLC/tastefulkit/pull/96
+2026-12-07T15:51:15Z,built-with-bend,76,Show what real Bend 2 formal-verification projects prove,5,103,4,no,2.6,https://github.com/LVTD-LLC/built-with-bend/pull/76
+2026-12-07T17:53:50Z,builtwithrust,78,Explain what a ReGreet login screen needs before switching,8,103,2,yes,2.5,https://github.com/LVTD-LLC/builtwithrust/pull/78
+2026-12-07T22:23:37Z,browse-awesome,203,Link evergreen /best/ guides from the list and repository pages they draw on,9,235,0,yes,1.8,https://github.com/LVTD-LLC/browse-awesome/pull/203
+2026-12-08T00:22:00Z,citeguild,130,Keep the bare MCP resource redirect on HTTPS,3,71,1,yes,1.9,https://github.com/LVTD-LLC/citeguild/pull/130
+2026-12-08T02:04:39Z,pgsandbox,174,Link the Postgres MCP server chooser from the homepage and MCP tool docs,4,10,1,no,2.3,https://github.com/LVTD-LLC/pgsandbox/pull/174
+2026-12-08T04:17:54Z,rowset,483,content: feedback triage intake mapping and priority rule,2,65,5,no,0.1,https://github.com/LVTD-LLC/rowset/pull/483
+2026-12-08T07:38:46Z,staleaway,73,Compare built-in documentation review reminders,6,47,6,yes,5.4,https://github.com/LVTD-LLC/staleaway/pull/73
+2026-12-08T08:53:04Z,builtwithdjango,191,Add tested Cookiecutter Django generation section to Django Cookiecutter guide,3,45,9,no,1.3,https://github.com/LVTD-LLC/builtwithdjango/pull/191
+2026-12-08T08:58:57Z,builtwithdjango,192,Keep Django Cookiecutter guide title within the 70-character title tag,3,9,1,yes,1.1,https://github.com/LVTD-LLC/builtwithdjango/pull/192
+2026-12-08T11:09:39Z,tastefulkit,97,Find UI libraries by exact name and both sides of a comparison,3,105,4,yes,4.3,https://github.com/LVTD-LLC/tastefulkit/pull/97
+2026-12-08T15:39:49Z,built-with-bend,77,Link formal-verification listings to the guide that reruns their proofs,8,116,2,yes,2.6,https://github.com/LVTD-LLC/built-with-bend/pull/77
+2026-12-08T17:54:34Z,builtwithrust,80,Explain which shadowsocks-rust binary to run and test it locally first,9,140,3,yes,2.5,https://github.com/LVTD-LLC/builtwithrust/pull/80
+2026-12-08T22:25:36Z,browse-awesome,204,Link the /best/ guides from the site navigation and homepage,10,121,1,yes,3.6,https://github.com/LVTD-LLC/browse-awesome/pull/204
+2026-12-09T00:29:15Z,citeguild,131,Show Claude Code writers where member-source search fits in a blog workflow,4,231,3,yes,4.4,https://github.com/LVTD-LLC/citeguild/pull/131
+2026-12-09T02:04:48Z,pgsandbox,175,Link the PGSandbox MCP listing on Glama from the README,3,20,0,no,2.3,https://github.com/LVTD-LLC/pgsandbox/pull/175
+2026-12-09T04:17:28Z,rowset,484,content: link agent access docs and auth guide to AI agent inventory,2,9,1,no,0.1,https://github.com/LVTD-LLC/rowset/pull/484
+2026-12-09T09:25:43Z,builtwithdjango,193,Retarget GitHub login guide to django-allauth; re-test on 65.23.1,2,11,7,no,1.3,https://github.com/LVTD-LLC/builtwithdjango/pull/193
+2026-12-09T11:08:48Z,tastefulkit,98,Add an Angular UI library guide with a dated version-compatibility table,3,177,0,no,2.4,https://github.com/LVTD-LLC/tastefulkit/pull/98
+2026-12-09T15:36:48Z,built-with-bend,79,"Correct JavaScript guide's module, patch and source claims",3,6,4,no,3.1,https://github.com/LVTD-LLC/built-with-bend/pull/79
+2026-12-09T17:54:54Z,builtwithrust,81,Explain how Tauri uses Rust on its listing,7,152,0,yes,1.9,https://github.com/LVTD-LLC/builtwithrust/pull/81
+2026-12-09T18:07:50Z,builtwithrust,82,Keep Tauri listing code blocks inside the page on phones,3,5,2,yes,3.1,https://github.com/LVTD-LLC/builtwithrust/pull/82
+2026-12-09T22:27:38Z,browse-awesome,205,Publish the open-source MCP servers /best/ guide,3,327,0,yes,2.0,https://github.com/LVTD-LLC/browse-awesome/pull/205
+2026-12-09T22:33:53Z,browse-awesome,206,Wrap long inline code in blog prose on small screens,3,9,0,yes,1.8,https://github.com/LVTD-LLC/browse-awesome/pull/206
+2026-12-10T02:06:43Z,pgsandbox,176,Retitle the blog index as Postgres sandbox guides,3,16,3,no,2.6,https://github.com/LVTD-LLC/pgsandbox/pull/176
+2026-12-10T04:18:06Z,rowset,486,content: retitle crosswalk table guide for definition intent,3,8,4,no,0.1,https://github.com/LVTD-LLC/rowset/pull/486
+2026-12-10T07:39:17Z,staleaway,74,Add free sitemap finder tool,15,1064,8,yes,1443.5,https://github.com/LVTD-LLC/staleaway/pull/74
+2026-12-10T07:49:31Z,staleaway,75,Explain sitemap finder results and next steps,4,32,7,yes,5.9,https://github.com/LVTD-LLC/staleaway/pull/75
+2026-12-10T08:52:21Z,builtwithdjango,194,Add tested email-only login section to the Django user authentication guide,3,39,8,no,1.6,https://github.com/LVTD-LLC/builtwithdjango/pull/194
+2026-12-10T11:10:56Z,tastefulkit,99,Add Material UI alternatives guide matched to reasons for switching,4,175,2,no,2.6,https://github.com/LVTD-LLC/tastefulkit/pull/99
+2026-12-10T15:41:45Z,built-with-bend,80,Link JavaScript-output listings to the Bend 2 JavaScript guide,8,103,2,yes,4.2,https://github.com/LVTD-LLC/built-with-bend/pull/80
+2026-12-10T17:59:04Z,builtwithrust,83,Explain how Zed uses Rust on its listing and correct its license summary,11,185,3,yes,2.6,https://github.com/LVTD-LLC/builtwithrust/pull/83
+2026-12-10T22:25:49Z,browse-awesome,214,Add a free similar GitHub repository finder tool,13,583,12,yes,1.9,https://github.com/LVTD-LLC/browse-awesome/pull/214
+2026-12-11T00:29:03Z,citeguild,134,Show Codex writers how to add member-source search to a writing workflow,5,257,4,yes,2.4,https://github.com/LVTD-LLC/citeguild/pull/134
+2026-12-11T02:07:44Z,pgsandbox,177,"Add a guide comparing embedded Postgres, PGlite, and disposable sandboxes for tests",5,141,2,no,2.8,https://github.com/LVTD-LLC/pgsandbox/pull/177
+2026-12-11T04:18:42Z,rowset,487,content: add AI data-entry tool-type decision table,2,38,2,no,0.1,https://github.com/LVTD-LLC/rowset/pull/487
+2026-12-11T07:34:37Z,staleaway,76,Point sitemap guide readers to the free sitemap finder,4,9,2,yes,2.5,https://github.com/LVTD-LLC/staleaway/pull/76
+2026-12-11T08:51:43Z,builtwithdjango,195,Retarget basic Django setup guide to starting a Django project,2,51,8,no,1.2,https://github.com/LVTD-LLC/builtwithdjango/pull/195
+2026-12-11T11:09:43Z,tastefulkit,100,Add Vuetify vs PrimeVue vs Nuxt UI comparison with PrimeVue 5 license change,4,127,1,no,1.8,https://github.com/LVTD-LLC/tastefulkit/pull/100
+2026-12-11T15:41:28Z,built-with-bend,81,Archive the Bend Trace Context listing after its source repository disappeared,3,131,0,yes,2.7,https://github.com/LVTD-LLC/built-with-bend/pull/81
+2026-12-11T17:55:31Z,builtwithrust,91,Add a compiled Winit 0.30 example and 0.31 beta changes to the Winit listing,8,208,2,yes,2.6,https://github.com/LVTD-LLC/builtwithrust/pull/91
+2026-12-11T22:25:26Z,browse-awesome,215,Publish the Claude Code skills /best/ guide,4,275,2,yes,1.7,https://github.com/LVTD-LLC/browse-awesome/pull/215
+2026-12-12T00:22:48Z,citeguild,135,Tighten the Codex source-search guide after its fact-check,3,25,7,yes,3.3,https://github.com/LVTD-LLC/citeguild/pull/135
+2026-12-12T02:07:21Z,pgsandbox,178,Show a minimal Testcontainers Postgres setup in the Testcontainers comparison,3,45,1,no,2.6,https://github.com/LVTD-LLC/pgsandbox/pull/178
+2026-12-12T04:20:25Z,rowset,488,content: add point-in-time query comparison to AI agent database guide,2,27,1,no,2.3,https://github.com/LVTD-LLC/rowset/pull/488
+2026-12-12T07:38:49Z,staleaway,77,Measure sitemap finder result classes without the entered domain,9,200,11,yes,6.2,https://github.com/LVTD-LLC/staleaway/pull/77
+2026-12-12T08:52:48Z,builtwithdjango,198,Retitle project directory around websites and apps built with Django,4,23,6,yes,1.3,https://github.com/LVTD-LLC/builtwithdjango/pull/198
+2026-12-12T11:11:17Z,tastefulkit,101,"Add PrimeNG, PrimeReact and PrimeVue license guide with last MIT versions and alternatives",4,170,2,no,2.2,https://github.com/LVTD-LLC/tastefulkit/pull/101
+2026-12-12T15:38:57Z,built-with-bend,82,Archive repurposed Lattice listing and follow two renamed source repositories,5,284,0,yes,2.9,https://github.com/LVTD-LLC/built-with-bend/pull/82
+2026-12-12T18:01:23Z,builtwithrust,92,Explain rustup's files and toolchain order on the rustup listing; correct its license,10,216,2,yes,2.6,https://github.com/LVTD-LLC/builtwithrust/pull/92
+2026-12-12T22:29:02Z,browse-awesome,216,Explain awesome lists and use live catalog totals in the /lists/ snippet and schema,5,156,6,yes,1.9,https://github.com/LVTD-LLC/browse-awesome/pull/216
+2026-12-13T00:26:14Z,citeguild,136,Mark CiteGuild MCP tools read-only so Codex can search without approval prompts,7,50,7,yes,5.1,https://github.com/LVTD-LLC/citeguild/pull/136
+2026-12-13T02:05:02Z,pgsandbox,179,Correct TTL cleanup wording in README and two guides,6,16,7,no,2.6,https://github.com/LVTD-LLC/pgsandbox/pull/179
+2026-12-13T04:28:38Z,rowset,489,content: add MCP server options by database to the MCP database guide,5,155,29,yes,5.0,https://github.com/LVTD-LLC/rowset/pull/489
+2026-12-13T07:45:16Z,staleaway,78,Build a content inventory from a sitemap (free tool),18,794,15,yes,9.5,https://github.com/LVTD-LLC/staleaway/pull/78
+2026-12-13T08:50:38Z,builtwithdjango,199,Retarget developer directory at hiring intent and link it from the jobs board,5,51,5,yes,1.2,https://github.com/LVTD-LLC/builtwithdjango/pull/199
+2026-12-13T11:08:38Z,tastefulkit,102,Name frameworks and pricing in UI library search titles and descriptions,4,166,5,yes,2.3,https://github.com/LVTD-LLC/tastefulkit/pull/102
+2026-12-13T15:39:38Z,built-with-bend,83,Archive eight listings whose source repositories disappeared,3,170,0,yes,2.7,https://github.com/LVTD-LLC/built-with-bend/pull/83
+2026-12-13T18:05:38Z,builtwithrust,94,"Add download, SoundFont and tested MP4 export help to the Neothesia listing",8,180,2,yes,2.5,https://github.com/LVTD-LLC/builtwithrust/pull/94
+2026-12-13T22:25:56Z,browse-awesome,217,Publish the Claude Code plugins /best/ guide,4,239,2,yes,1.7,https://github.com/LVTD-LLC/browse-awesome/pull/217
+2026-12-14T00:29:52Z,citeguild,137,Show writers how to stop AI agents from inventing citations,4,493,2,yes,2.2,https://github.com/LVTD-LLC/citeguild/pull/137
+2026-12-14T02:05:11Z,pgsandbox,180,Link the integration-testing guide to the Testcontainers and PGlite comparisons,3,11,1,no,1.8,https://github.com/LVTD-LLC/pgsandbox/pull/180
+2026-12-14T04:18:02Z,rowset,490,content: link MCP database server options guide from related docs and guides,6,16,9,no,0.2,https://github.com/LVTD-LLC/rowset/pull/490
+2026-12-14T07:36:27Z,staleaway,79,Point sitemap and checklist guide readers to the content inventory tool,7,22,6,yes,4.0,https://github.com/LVTD-LLC/staleaway/pull/79
+2026-12-14T08:51:52Z,builtwithdjango,200,Retitle Django environment variables guide around django-environ and .env,2,8,4,no,1.3,https://github.com/LVTD-LLC/builtwithdjango/pull/200
+2026-12-14T11:13:45Z,tastefulkit,103,Add Claude design skills guide comparing skills by job with dated install counts,5,167,1,no,4.5,https://github.com/LVTD-LLC/tastefulkit/pull/103
+2026-12-14T15:46:48Z,built-with-bend,84,Add bend-orm's Bend 2.0.41 proof check to the formal-verification guide,6,50,5,yes,3.1,https://github.com/LVTD-LLC/built-with-bend/pull/84
+2026-12-14T18:02:21Z,builtwithrust,95,Explain Typst's Rust scope and add a tested PDF-from-Rust example to the Typst listing,12,232,3,yes,2.4,https://github.com/LVTD-LLC/builtwithrust/pull/95
+2026-12-14T22:24:19Z,browse-awesome,218,Publish the Zsh plugins /best/ guide,3,281,0,yes,1.7,https://github.com/LVTD-LLC/browse-awesome/pull/218
+2026-12-15T00:28:04Z,citeguild,138,Give AI writing agents an outbound link policy and a draft link check,5,431,3,yes,2.2,https://github.com/LVTD-LLC/citeguild/pull/138
+2026-12-15T02:08:06Z,pgsandbox,181,"Separate pg-mem, PGlite, and non-durable Postgres in the embedded Postgres guide",3,23,1,no,2.8,https://github.com/LVTD-LLC/pgsandbox/pull/181
+2026-12-15T04:19:29Z,rowset,491,content: retitle data provenance guide for definition intent,2,11,3,no,0.1,https://github.com/LVTD-LLC/rowset/pull/491
+2026-12-15T07:38:34Z,staleaway,80,Sitemap guide: other ways to find a sitemap address,6,36,5,yes,5.2,https://github.com/LVTD-LLC/staleaway/pull/80
+2026-12-15T08:53:26Z,builtwithdjango,201,Make the empty Django jobs board useful for job seekers,4,78,4,yes,3.4,https://github.com/LVTD-LLC/builtwithdjango/pull/201
+2026-12-15T11:06:44Z,tastefulkit,104,List similar AI skills by shared tags on each skill page,4,103,0,yes,2.0,https://github.com/LVTD-LLC/tastefulkit/pull/104
+2026-12-15T15:41:28Z,built-with-bend,85,Recheck the HTTP server guide on Bend 2.0.41,3,74,16,yes,2.8,https://github.com/LVTD-LLC/built-with-bend/pull/85
+2026-12-15T18:15:29Z,builtwithrust,97,Explain Pingora as a library and add a tested 0.9.1 load balancer to its listing; correct its stack,12,221,3,yes,2.2,https://github.com/LVTD-LLC/builtwithrust/pull/97
+2026-12-16T00:29:05Z,citeguild,139,Retry one vector-index timeout so an agent's first search doesn't fail,3,108,14,yes,2.6,https://github.com/LVTD-LLC/citeguild/pull/139
+2026-12-16T02:09:16Z,pgsandbox,182,Add an install next step to the end of every blog post,4,52,2,no,2.6,https://github.com/LVTD-LLC/pgsandbox/pull/182
+2026-12-16T04:17:46Z,rowset,492,content: add multi-agent delegation and rollback sections to AI agent audit trail guide,2,60,2,no,0.1,https://github.com/LVTD-LLC/rowset/pull/492
+2026-12-16T07:38:30Z,staleaway,81,Answer 'What is my sitemap URL?' on the sitemap finder,4,25,9,yes,5.4,https://github.com/LVTD-LLC/staleaway/pull/81
+2026-12-16T08:57:48Z,builtwithdjango,202,Rename MCP guide example app to avoid django-mcp-server collision,4,67,19,no,1.2,https://github.com/LVTD-LLC/builtwithdjango/pull/202
+2026-12-16T09:09:10Z,browse-awesome,220,Block repository detail crawling and noindex filtered catalog URLs,6,66,5,yes,2.1,https://github.com/LVTD-LLC/browse-awesome/pull/220
+2026-12-16T09:23:17Z,browse-awesome,221,Add editor-reviewed intros to ten high-value awesome list pages,18,547,0,yes,2.4,https://github.com/LVTD-LLC/browse-awesome/pull/221
+2026-12-16T09:50:37Z,browse-awesome,222,"Serve one flat sitemap with only static pages, guides, blog posts and best pages",6,45,82,yes,3.8,https://github.com/LVTD-LLC/browse-awesome/pull/222
+2026-12-16T11:09:32Z,tastefulkit,105,"Add Taste Skill guide covering version 2.5, install routes and alternatives",4,155,2,no,1.9,https://github.com/LVTD-LLC/tastefulkit/pull/105
+2026-12-16T15:40:23Z,built-with-bend,88,"Check ezhttp, bend-net and BWF HTTP servers on Bend 2.0.41 in the HTTP guide",3,82,2,yes,3.0,https://github.com/LVTD-LLC/built-with-bend/pull/88
+2026-12-16T17:53:58Z,builtwithrust,99,"Add tested install, size and -X sections to the Dust listing",8,217,2,yes,2.0,https://github.com/LVTD-LLC/builtwithrust/pull/99
+2026-12-16T22:20:10Z,browse-awesome,223,Noindex repository update pages that have no published updates,4,60,1,yes,1.9,https://github.com/LVTD-LLC/browse-awesome/pull/223
+2026-12-17T00:28:30Z,citeguild,142,Tell publishers what happens when a page leaves their sitemap,7,58,9,yes,4.4,https://github.com/LVTD-LLC/citeguild/pull/142
+2026-12-17T02:10:58Z,pgsandbox,184,"Add a Postgres MCP Pro setup guide (pglast install failure, restricted mode)",4,153,2,no,2.3,https://github.com/LVTD-LLC/pgsandbox/pull/184
+2026-12-17T07:39:14Z,staleaway,83,Guide: how to find outdated content on your website,8,236,1,yes,4.3,https://github.com/LVTD-LLC/staleaway/pull/83
+2026-12-17T08:52:33Z,builtwithdjango,204,Explain Django SECRET_KEY uses and add Django's own generator and deploy check,5,54,9,yes,1.4,https://github.com/LVTD-LLC/builtwithdjango/pull/204
+2026-12-17T11:08:26Z,tastefulkit,106,"Add Impeccable skill guide covering 4.13 commands, install routes, detector and Pro",4,171,2,no,2.2,https://github.com/LVTD-LLC/tastefulkit/pull/106
+2026-12-17T15:44:33Z,built-with-bend,89,Compare Bend 1 and Bend 2 by porting the Bend 1 README's parallel sum,6,256,4,yes,3.6,https://github.com/LVTD-LLC/built-with-bend/pull/89
+2026-12-17T17:53:18Z,builtwithrust,100,Explain Discord Phoenix and Discord's dated Rust use on the Discord listing,7,150,0,yes,2.3,https://github.com/LVTD-LLC/builtwithrust/pull/100
+2026-12-17T22:28:04Z,browse-awesome,224,Publish the Claude Code memory /best/ guide,5,237,10,yes,4.0,https://github.com/LVTD-LLC/browse-awesome/pull/224
+2026-12-18T00:29:38Z,citeguild,143,Publish an RSS feed of the blog so readers can follow new guides,7,173,1,yes,3.2,https://github.com/LVTD-LLC/citeguild/pull/143
+2026-12-18T04:20:48Z,rowset,493,content: correct Google Sheets MCP status and agent-access terms on Rowset vs Google Sheets,5,82,34,no,0.1,https://github.com/LVTD-LLC/rowset/pull/493
+2026-12-18T07:37:00Z,staleaway,85,Link the outdated-content guide from related pages,13,44,13,yes,4.2,https://github.com/LVTD-LLC/staleaway/pull/85
+2026-12-18T08:56:01Z,builtwithdjango,206,Publish a tested Django Unfold admin setup guide,3,134,1,no,1.5,https://github.com/LVTD-LLC/builtwithdjango/pull/206
+2026-12-18T11:09:16Z,tastefulkit,195,"Add DESIGN.md format guide covering 0.5.0, lint and export",4,237,1,no,2.4,https://github.com/LVTD-LLC/tastefulkit/pull/195
+2026-12-18T17:57:02Z,builtwithrust,104,Add a tested Git workflow section to the Jujutsu listing,7,255,0,yes,2.3,https://github.com/LVTD-LLC/builtwithrust/pull/104
+2026-12-18T18:08:38Z,builtwithrust,105,Keep Jujutsu listing command examples inside the page on phones,2,3,2,no,2.7,https://github.com/LVTD-LLC/builtwithrust/pull/105
+2026-12-18T22:25:22Z,browse-awesome,225,Publish the modern CLI tools /best/ guide,4,272,2,yes,2.7,https://github.com/LVTD-LLC/browse-awesome/pull/225
+2026-12-19T00:35:20Z,citeguild,144,Publish a guide to restricting an AI agent's web search to trusted domains,5,603,5,yes,7.0,https://github.com/LVTD-LLC/citeguild/pull/144
+2026-12-19T08:56:11Z,builtwithdjango,209,Publish a source-checked comparison of Django SaaS boilerplates,3,140,2,no,1.6,https://github.com/LVTD-LLC/builtwithdjango/pull/209
+2026-12-19T11:12:23Z,tastefulkit,198,Add a public DESIGN.md examples page with screenshots and downloads,10,172,3,yes,2.6,https://github.com/LVTD-LLC/tastefulkit/pull/198
+2026-12-19T11:24:12Z,tastefulkit,199,List full landing pages first on the DESIGN.md examples page,4,42,5,yes,3.1,https://github.com/LVTD-LLC/tastefulkit/pull/199
+2026-12-19T15:37:44Z,built-with-bend,90,Link the Bend 1 vs Bend 2 port from six Bend 2 guides' version notes,9,24,11,yes,3.1,https://github.com/LVTD-LLC/built-with-bend/pull/90
+2026-12-19T18:00:49Z,builtwithrust,106,Answer Starship vs Oh My Zsh on the Starship listing with a tested setup and prompt timings,9,217,6,yes,5.7,https://github.com/LVTD-LLC/builtwithrust/pull/106
+2026-12-19T22:23:53Z,browse-awesome,226,Keep crawlers off filtered catalog and tool-result URLs in robots.txt,3,65,0,yes,2.5,https://github.com/LVTD-LLC/browse-awesome/pull/226
+2026-12-20T00:32:52Z,citeguild,145,Publish a guide to adding source search to an OpenClaw writing agent,6,315,5,yes,6.4,https://github.com/LVTD-LLC/citeguild/pull/145
+2026-12-20T07:37:37Z,staleaway,86,Point the comparison tool to the content inventory tool,6,24,8,yes,4.7,https://github.com/LVTD-LLC/staleaway/pull/86
+2026-12-20T08:55:05Z,builtwithdjango,211,Hide exam-dump and off-topic business profiles from the Django developers directory,9,172,7,yes,3.0,https://github.com/LVTD-LLC/builtwithdjango/pull/211
+2026-12-20T11:13:05Z,tastefulkit,200,Add a public login and sign-up page examples page,10,202,3,yes,3.0,https://github.com/LVTD-LLC/tastefulkit/pull/200
+2026-12-20T15:56:19Z,built-with-bend,91,Archive three listings whose source repositories disappeared,3,167,0,yes,19.0,https://github.com/LVTD-LLC/built-with-bend/pull/91
+2026-12-20T17:59:24Z,builtwithrust,107,Answer which games are written in Rust on the Games category,8,389,3,yes,3.9,https://github.com/LVTD-LLC/builtwithrust/pull/107
+2026-12-20T18:12:51Z,builtwithrust,108,Cover A/B Street and Citybound in the Games category Rust list,3,20,0,yes,3.7,https://github.com/LVTD-LLC/builtwithrust/pull/108
+2026-12-20T22:26:06Z,browse-awesome,227,Publish the self-hosted Google Photos alternatives /best/ guide,3,200,0,yes,2.4,https://github.com/LVTD-LLC/browse-awesome/pull/227
+2026-12-21T00:40:08Z,citeguild,146,Publish a guide to adding source search to a Hermes Agent writing workflow,7,336,9,yes,7.2,https://github.com/LVTD-LLC/citeguild/pull/146
+2026-12-21T07:39:22Z,staleaway,87,Link the homepage to the content inventory tool and outdated-content guide,9,56,3,yes,5.4,https://github.com/LVTD-LLC/staleaway/pull/87
+2026-12-21T08:51:02Z,builtwithdjango,212,Link project pages to the guides that feature them,6,113,2,yes,1.2,https://github.com/LVTD-LLC/builtwithdjango/pull/212
+2026-12-21T11:18:07Z,tastefulkit,201,Add a public website footer examples page,10,201,14,yes,2.2,https://github.com/LVTD-LLC/tastefulkit/pull/201
+2026-12-21T15:39:33Z,built-with-bend,92,Retitle the Bend 2 introduction for the bend2 / bend 2 / bend lang searches it gets,3,22,4,yes,3.5,https://github.com/LVTD-LLC/built-with-bend/pull/92
+2026-12-21T17:56:58Z,builtwithrust,110,Answer which Rust framework to use on the Frameworks category,7,331,4,yes,3.0,https://github.com/LVTD-LLC/builtwithrust/pull/110
+2026-12-21T22:46:46Z,browse-awesome,228,Publish an audit of repositories linked from 218 awesome lists,5,307,3,yes,4.5,https://github.com/LVTD-LLC/browse-awesome/pull/228

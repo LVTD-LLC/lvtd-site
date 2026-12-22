@@ -1,0 +1,24 @@
+[
+  {
+    "claim": "No deposit or checkout links on public pages",
+    "paths": [
+      "website/templates/website/**/*.html"
+    ],
+    "must_not_match": [
+      "buy\\.stripe\\.com"
+    ],
+    "must_match": []
+  },
+  {
+    "claim": "The SEO agent case study counts changes, not traffic results",
+    "paths": [
+      "website/templates/website/articles/seo_ai_agent_case_study.html"
+    ],
+    "must_not_match": [
+      "(increased|grew|doubled) (our |the )?(traffic|clicks|rankings)"
+    ],
+    "must_match": [
+      "we aren't claiming a number"
+    ]
+  }
+]
