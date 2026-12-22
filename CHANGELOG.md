@@ -4,6 +4,7 @@
 
 - Publish the build timelines of six LVTD products, with dates and evidence links from their public repositories and a downloadable table.
 - Link the article from the Services page.
+- Correct its summary: the first versions were ready, not all live, within two days.
 
 ## 2026-12-22 - SEO agent case study
 
