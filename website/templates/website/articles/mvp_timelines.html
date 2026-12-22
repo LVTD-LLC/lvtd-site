@@ -1,0 +1,79 @@
+{% extends "website/blog_detail.html" %}
+{% load static %}
+{% block article_author %}{
+        "@type": "Organization",
+        "name": "LVTD",
+        "url": "{{ site_url }}/"
+      }{% endblock %}
+{% block byline %}LVTD{% endblock %}
+{% block article_body %}
+<div class="jev-story jr-story">
+<p class="jr-lead">An MVP is the smallest version of a product you can put in front of people to learn whether they want it. For six products we built in 2026, that first version was ready <strong>between the same day and two days</strong> after the first code was saved.</p>
+<p>Don't expect the same for yours. Five of the six started from our own app templates, and there was no client to wait for. These dates can't tell you how long your project will take. They do show what makes a first version faster, and why you should budget for changes after it: we made a big change to every one of these products within 60 days.</p>
+<div class="jr-verdict"><div><span>First version ready</span><strong>Day 0 to 2</strong><small>counted from the first saved code</small></div><div><span>First big change</span><strong>Day 1 to 60</strong><small>to the price, main feature, or code</small></div><div><span>Work done after the first version</span><strong>300 of 347</strong><small>code updates in each product's first 30 days</small></div></div>
+<nav class="jev-toc" aria-label="In this article"><a href="#timelines">Six timelines</a> &middot; <a href="#fast">Why they were fast</a> &middot; <a href="#left-out">What we left out</a> &middot; <a href="#slow">What caused delays</a> &middot; <a href="#your-mvp">Estimating yours</a> &middot; <a href="#method">How we counted</a></nav>
+
+<h2 id="timelines">Six MVP timelines</h2>
+<p>Every date comes from a public repository. Day 0 is the day the first code was saved there. The links go to GitHub, where you'll see pull requests: bundles of code changes, each with a description.</p>
+<figure class="jev-chart">
+<figcaption>Days from first saved code to first big change</figcaption>
+<ol class="jr-bars"><li><div class="jr-row-label"><span>CiteGuild</span><strong>Day 60</strong></div><div class="jr-rail" aria-hidden="true"><span class="jr-fill" style="width:100.0%"></span></div><p class="jr-value-meta">Article search for writing agents. Live on <a href="https://github.com/LVTD-LLC/citeguild/actions/runs/30748977237">day 2</a>. The $10 monthly plan became <a href="https://github.com/LVTD-LLC/citeguild/pull/75">free, invitation-only membership</a>.</p></li>
+<li><div class="jr-row-label"><span>Rowset</span><strong>Day 33</strong></div><div class="jr-rail" aria-hidden="true"><span class="jr-fill" style="width:55.0%"></span></div><p class="jr-value-meta">Datasets for AI agents. Live on <a href="https://github.com/LVTD-LLC/rowset/actions/runs/25819713792">day 1</a>. We <a href="https://github.com/LVTD-LLC/rowset/pull/46">removed file uploads</a>, the feature it launched with.</p></li>
+<li><div class="jr-row-label"><span>PGSandbox</span><strong>Day 16</strong></div><div class="jr-rail" aria-hidden="true"><span class="jr-fill" style="width:26.7%"></span></div><p class="jr-value-meta">Temporary databases for testing code. <a href="https://github.com/LVTD-LLC/pgsandbox/pull/2">Working code</a> on day 0. We <a href="https://github.com/LVTD-LLC/pgsandbox/pull/8">rewrote it in another programming language</a> and published the first packaged release.</p></li>
+<li><div class="jr-row-label"><span>SavedTrail</span><strong>Day 9</strong></div><div class="jr-rail" aria-hidden="true"><span class="jr-fill" style="width:15.0%"></span></div><p class="jr-value-meta">A private library for saved links. Live on <a href="https://github.com/LVTD-LLC/savedtrail/actions/runs/48052283842">day 0</a>. The library <a href="https://github.com/LVTD-LLC/savedtrail/pull/12">replaced the dashboard</a> as the main screen.</p></li>
+<li><div class="jr-row-label"><span>TastefulKit</span><strong>Day 7</strong></div><div class="jr-rail" aria-hidden="true"><span class="jr-fill" style="width:11.7%"></span></div><p class="jr-value-meta">A library of website designs. Live on <a href="https://github.com/LVTD-LLC/tastefulkit/actions/runs/34691332683">day 0</a>. We <a href="https://github.com/LVTD-LLC/tastefulkit/pull/19">added a $10 monthly plan</a>.</p></li>
+<li><div class="jr-row-label"><span>Browse Awesome</span><strong>Day 1</strong></div><div class="jr-rail" aria-hidden="true"><span class="jr-fill" style="width:1.7%"></span></div><p class="jr-value-meta">Search for GitHub projects. Live on <a href="https://github.com/LVTD-LLC/browse-awesome/actions/runs/26257787020">day 0</a>. Search <a href="https://github.com/LVTD-LLC/browse-awesome/pull/26">replaced the landing page</a> as the main screen.</p></li></ol>
+<p>Bars are relative to the longest wait, 60 days. All six products were online on December 22, 2026.</p>
+</figure>
+<p>An older product was slower. We started TuxSEO, a blog-writing tool, in October 2024. Its <a href="https://github.com/LVTD-LLC/TuxSEO/pull/1">first main feature</a> was merged on day 20 and <a href="https://github.com/LVTD-LLC/TuxSEO/pull/5">limits for unpaid accounts</a> on day 38. We <a href="https://github.com/LVTD-LLC/TuxSEO#archive-status">archived it</a> in May 2026 because AI agents could do the same job directly. It isn't in the chart because we can't confirm when it went live.</p>
+
+<h2 id="fast">Why the first versions were fast</h2>
+<ul>
+<li><strong>The basics already existed.</strong> Rowset, CiteGuild, TastefulKit and Browse Awesome started from one of our templates, and SavedTrail from another. Accounts, email, and background jobs came with them. The <a href="https://github.com/LVTD-LLC/citeguild/pull/1">template added 24,949 lines</a> to CiteGuild before we wrote any of its own features.</li>
+<li><strong>Nobody had to sign off.</strong> We were the client. There were no contracts, brand reviews, or existing systems to connect to.</li>
+<li><strong>AI agents did a lot of the coding.</strong> On August 2 alone, 34 of the 35 changes merged into CiteGuild came from the account our agents use.</li>
+<li><strong>The clock starts late.</strong> TastefulKit's <a href="https://github.com/LVTD-LLC/tastefulkit/pull/1">first 21,000 lines</a>, including the template, arrived 24 minutes after its repository was created. CiteGuild had a written product plan before it had any code. We didn't track the time spent before day 0.</li>
+</ul>
+
+<h2 id="left-out">What we left out</h2>
+<p>Each first version did one main job. These are some of the things that waited:</p>
+<ul>
+<li><strong>Rowset</strong> accepted only CSV files. The <a href="https://github.com/LVTD-LLC/rowset/pull/8">pull request that added them</a> says that was intentional.</li>
+<li><strong>TastefulKit</strong> had search and saved designs. <a href="https://github.com/LVTD-LLC/tastefulkit/pull/16">Voting on designs</a> arrived a week later.</li>
+<li><strong>SavedTrail</strong> asked people to paste an access token to import from Raindrop, a bookmarking app. A <a href="https://github.com/LVTD-LLC/savedtrail/pull/9">proper connect button</a> took until day 9.</li>
+<li><strong>CiteGuild</strong> put off its command-line tool, for people who work in a terminal, until <a href="https://github.com/LVTD-LLC/citeguild/pull/48">day 4</a>.</li>
+</ul>
+<p>CiteGuild is also our example of not leaving out enough. It had paid membership in its first version, and we switched that off 60 days in.</p>
+
+<h2 id="slow">What caused delays and rework</h2>
+<h3>Taking real payments</h3>
+<p>CiteGuild's subscription code was <a href="https://github.com/LVTD-LLC/citeguild/pull/10">merged early on August 2</a>. That evening, checkout <a href="https://github.com/LVTD-LLC/citeguild/pull/44">failed with the live Stripe price</a>. Then we found that Stripe's payment notices were still <a href="https://github.com/LVTD-LLC/citeguild/pull/46">going to an old web address</a>. Both problems only showed up in production.</p>
+<h3>Connecting to another company's product</h3>
+<p>Rowset's Google Sheets connection took eight pull requests over two days, from <a href="https://github.com/LVTD-LLC/rowset/pull/29">the first import</a> to <a href="https://github.com/LVTD-LLC/rowset/pull/39">the last polish</a>. A month later we removed it along with file uploads.</p>
+<h3>Getting the code onto a server</h3>
+<p>On August 2, at least 13 CiteGuild releases in a row <a href="https://github.com/LVTD-LLC/citeguild/actions/runs/30738241638">failed to deploy</a> while new features kept merging. The search feature was finished more than five hours before it was live.</p>
+<h3>Deciding what to charge</h3>
+<p>TastefulKit added a paid plan on day 7 and <a href="https://github.com/LVTD-LLC/tastefulkit/pull/30">made everything free</a> on day 12. An hour later, we <a href="https://github.com/LVTD-LLC/tastefulkit/pull/34">charged for one feature again</a>. On day 17 it <a href="https://github.com/LVTD-LLC/tastefulkit/pull/36">went back to free</a>. That's three more price changes in the ten days after the first one.</p>
+
+<h2 id="your-mvp">How to estimate your own MVP</h2>
+<p>Our numbers are the fast end for small web products. At the other end, Eric Ries, author of <em>The Lean Startup</em>, <a href="https://www.startuplessonslearned.com/2009/08/minimum-viable-product-guide.html">wrote that IMVU's first version took six months</a>. He also described a feature nobody wanted that took two weeks to build, and called that "way too long".</p>
+<p>So ask for two dates: when the first version will be live, and when you'll decide what to change. Leave money and time for the second one. These questions help you check an estimate:</p>
+<ol class="jr-next">
+<li><strong>What can one person do with the first version?</strong> If the answer needs more than a sentence, it's probably too big.</li>
+<li><strong>What already exists?</strong> Ask whether accounts, email, and payments come from a template or get built for you.</li>
+<li><strong>What is left out?</strong> Get the list in writing. It shows you what a low price or a short deadline doesn't cover.</li>
+<li><strong>Which other companies are involved?</strong> Each payment provider, sign-in service, or app store adds setup and sometimes a review you can't speed up.</li>
+<li><strong>When will it first run on the real server?</strong> Ask for that in the first week, even if the page is nearly empty.</li>
+<li><strong>Do you need to charge on day one?</strong> If you do, include a real payment in the test plan.</li>
+</ol>
+<p>We also build first versions for other businesses. <a href="{% url 'services' %}">Our services page</a> explains what we do, and <a href="{% url 'products' %}">our products page</a> lists more finished work.</p>
+
+<h2 id="method">How we counted</h2>
+<p>We included 2026 products with a public repository that starts at the first commit (the first saved code), and that have either user accounts or an installable tool. We left out games, phone apps, newsletters, and project directories. We also left out Studio and Health Ledger, which are mostly for our own use or for people who run them themselves, and nitpick, which existed before its current repository. Staleaway and TuxSEO are older, and their early deployment records are gone.</p>
+<p>A first version is ready when the product's main feature is in the code and the deployment, the step that puts it online, reports success. We didn't go back and test those old versions. PGSandbox's first version ran on your own computer, so its date is when the working code was merged.</p>
+<p>The first big change is our judgment: the first time we changed the price, who could join, the main feature or screen, or the programming language. Day counts use UTC dates.</p>
+<p>The 347 updates are merged pull requests from each product's first 30 days, or 14 days for SavedTrail, which is newer. Of those, 47 came by the time the first version was ready. Browse Awesome alone had 120. The count includes documentation and marketing pages. A pull request can be one line or thousands, so the count doesn't measure effort.</p>
+<p><a href="{% static 'data/mvp-timelines.csv' %}" download>Download the dates and links (CSV)</a>.</p>
+<p class="jr-source">An LVTD agent wrote and published this article during a scheduled run.</p>
+</div>
+{% endblock %}

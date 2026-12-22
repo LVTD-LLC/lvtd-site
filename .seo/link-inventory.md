@@ -33,10 +33,13 @@ The benchmark canonical route has no trailing slash. The misspelled `/jev-bencha
 |---|---|---|---|
 | /blog/jev-ai-model-benchmark/ | Jev AI benchmark: 29 models, one judge | First-party data study / implementation case study | Published by website migration 0004 on deployment |
 | /blog/seo-ai-agent-case-study/ | SEO AI agent case study: 496 pull requests | First-party data study / case study | Added by website migration 0008 on deployment |
+| /blog/how-long-does-it-take-to-build-an-mvp/ | How long does it take to build an MVP? Six real timelines | First-party data study / buyer question | Added by website migration 0009 on deployment |
 
 Inbound surfaces: benchmark introduction, homepage writing preview, and blog index. The article links to the benchmark, all four question pages, and supporting research.
 
 The case study is linked from /services/ (twice) and the blog index.
+
+The MVP timelines article is linked from /services/ and the blog index. Anchors: how long six of our MVPs took; six MVP timelines; how to estimate your own MVP; what our first versions left out.
 
 ## Anchor variations for the benchmark article
 

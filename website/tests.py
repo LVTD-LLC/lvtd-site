@@ -2,6 +2,7 @@ import csv
 import json
 import re
 from collections import Counter
+from datetime import datetime, timedelta
 from types import SimpleNamespace
 from unittest.mock import Mock, patch
 
@@ -663,6 +664,54 @@ class SeoAgentArticleTests(TestCase):
         self.assertEqual(
             list(map(int, published)), sorted(counts.values(), reverse=True)
         )
+
+
+class MvpTimelineArticleTests(TestCase):
+    url = "/blog/how-long-does-it-take-to-build-an-mvp/"
+
+    def test_article_is_discoverable_and_credited_to_the_studio(self):
+        response = self.client.get(self.url)
+        self.assertTemplateUsed(response, "website/articles/mvp_timelines.html")
+        self.assertContains(response, "&middot; LVTD</p>")
+        for source in ("blog-list", "sitemap", "services"):
+            self.assertContains(self.client.get(reverse(source)), self.url)
+
+    def test_section_links_have_targets(self):
+        content = self.client.get(self.url).content.decode()
+        targets = re.findall(r'href="#([\w-]+)"', content)
+        self.assertIn("timelines", targets)
+        for target in targets:
+            self.assertIn(f'id="{target}"', content)
+
+    def test_published_figures_match_the_downloadable_data(self):
+        path = settings.BASE_DIR / "static/data/mvp-timelines.csv"
+        with path.open(newline="") as source:
+            rows = list(csv.DictReader(source))
+        content = self.client.get(self.url).content.decode()
+
+        def day(row, column):
+            start, end = (
+                datetime.fromisoformat(row[name]).date()
+                for name in ("first_commit_utc", column)
+            )
+            return (end - start) // timedelta(days=1)
+
+        changes = [
+            (row["product"], str(day(row, "first_big_change_utc"))) for row in rows
+        ]
+        published = re.findall(
+            r'<div class="jr-row-label"><span>(.*?)</span><strong>Day (\d+)<', content
+        )
+        self.assertEqual(published, changes)
+        live = [day(row, "first_version_utc") for row in rows]
+        self.assertIn(f"Day {min(live)} to {max(live)}<", content)
+        self.assertIn(f"Day {changes[-1][1]} to {changes[0][1]}<", content)
+        before = sum(int(row["merged_prs_by_first_version"]) for row in rows)
+        total = sum(int(row["merged_prs_first_30_days"]) for row in rows)
+        self.assertIn(f"<strong>{total - before} of {total}</strong>", content)
+        for row in rows:
+            self.assertIn(row["first_version_evidence"], content)
+            self.assertIn(row["first_big_change_evidence"], content)
 
 
 class JevArticleTests(TestCase):
