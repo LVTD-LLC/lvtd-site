@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-22 - SEO agent case study
+
+- Publish a case study of 496 public pull requests from our SEO agent, with a downloadable list and the problems it caused.
+- Link each service to examples of finished work.
+- Set up the shared SEO foundation in `.seo/`.
+
 ## 2026-12-22 - IndexNow
 
 - Notify IndexNow about sitemap pages after each deploy, and hourly for published, edited, or removed posts.

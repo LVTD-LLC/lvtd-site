@@ -47,7 +47,7 @@ def sitemap_xml(request: HttpRequest) -> HttpResponse:
     static_urls = [
         (reverse("home"), settings.SITE_LASTMOD, "weekly", "1.0"),
         (reverse("products"), settings.SITE_LASTMOD, "weekly", "0.9"),
-        (reverse("services"), settings.SITE_LASTMOD, "monthly", "0.9"),
+        (reverse("services"), "2026-12-22", "monthly", "0.9"),
         (reverse("games"), settings.SITE_LASTMOD, "weekly", "0.8"),
         (reverse("projects"), settings.SITE_LASTMOD, "monthly", "0.8"),
         (reverse("research"), settings.SITE_LASTMOD, "monthly", "0.7"),
@@ -152,14 +152,20 @@ class BlogListView(ListView):
         return BlogPost.objects.filter(is_published=True)
 
 
+# Only repository-owned templates can provide rich article markup.
+REPOSITORY_ARTICLES = {
+    "jev-ai-model-benchmark": "website/articles/jev_ai_model_benchmark.html",
+    "seo-ai-agent-case-study": "website/articles/seo_ai_agent_case_study.html",
+}
+
+
 class BlogDetailView(DetailView):
     template_name = "website/blog_detail.html"
     context_object_name = "post"
 
     def get_template_names(self):
-        # Only repository-owned templates can provide rich article markup.
-        if self.object.slug == "jev-ai-model-benchmark":
-            return ["website/articles/jev_ai_model_benchmark.html"]
+        if self.object.slug in REPOSITORY_ARTICLES:
+            return [REPOSITORY_ARTICLES[self.object.slug]]
         return super().get_template_names()
 
     def get_queryset(self):

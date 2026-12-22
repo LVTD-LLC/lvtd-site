@@ -1,0 +1,16 @@
+# Truth ledger
+
+Claims the public site may make, with their source. Recheck a dated claim before repeating it.
+
+| Claim | Source | Checked |
+|---|---|---|
+| LVTD offers autonomous AI systems, MVPs, apps and websites, and SEO/AEO | PRODUCT.md, /services/ | 2026-12-22 |
+| Inquiries go to rasul@lvtd.dev; there are no deposit links | PRODUCT.md | 2026-12-22 |
+| Meliora Advisory is client work, website build only | website/data/portfolio.json | 2026-12-22 |
+| The SEO agent merged 496 pull requests on nine sites, September 12 to December 21, 2026 | static/data/seo-agent-pull-requests.csv, counted again through the GitHub API | 2026-12-22 |
+
+## Do not claim
+
+- Traffic, ranking, or revenue results from the SEO agent. The case study counts changes, not outcomes.
+- That a person reviewed each SEO change. Most were merged without one.
+- Client names, details, or metrics that are not already public.

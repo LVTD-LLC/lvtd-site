@@ -1,13 +1,19 @@
+import csv
 import json
+import re
+from collections import Counter
 from types import SimpleNamespace
 from unittest.mock import Mock, patch
 
 import stripe
+from django.conf import settings
 from django.test import Client, TestCase, override_settings
 from django.urls import reverse
 from django.utils.html import escape
 
 from website.models import BlogPost
+
+JEV_URL = "/blog/jev-ai-model-benchmark/"
 
 
 class HomePageTests(TestCase):
@@ -613,6 +619,49 @@ class AISteeringTests(TestCase):
         self.assertContains(
             self.client.get(reverse("sitemap")),
             "<loc>https://lvtd.test/ai-steering</loc>",
+        )
+
+
+class SeoAgentArticleTests(TestCase):
+    url = "/blog/seo-ai-agent-case-study/"
+
+    def test_article_is_discoverable_and_credited_to_the_studio(self):
+        response = self.client.get(self.url)
+        self.assertTemplateUsed(
+            response, "website/articles/seo_ai_agent_case_study.html"
+        )
+        self.assertContains(response, "&middot; LVTD</p>")
+        self.assertNotContains(response, "&middot; Rasul Kireev")
+        for source in ("blog-list", "sitemap", "services"):
+            self.assertContains(self.client.get(reverse(source)), self.url)
+
+    def test_structured_data_is_valid_and_names_the_studio_as_author(self):
+        for url, author in ((self.url, "LVTD"), (JEV_URL, "Rasul Kireev")):
+            blocks = re.findall(
+                r'<script type="application/ld\+json">(.*?)</script>',
+                self.client.get(url).content.decode(),
+                re.S,
+            )
+            article = next(
+                data for data in map(json.loads, blocks) if data["@type"] == "Article"
+            )
+            self.assertEqual(article["author"]["name"], author)
+
+    def test_published_counts_match_the_downloadable_data(self):
+        path = settings.BASE_DIR / "static/data/seo-agent-pull-requests.csv"
+        with path.open(newline="") as source:
+            rows = list(csv.DictReader(source))
+        content = self.client.get(self.url).content.decode()
+        tested = sum(row["test_file_changed"] == "yes" for row in rows)
+        self.assertEqual(len({row["url"] for row in rows}), len(rows))
+        self.assertIn(f"<strong>{len(rows)}</strong>", content)
+        self.assertIn(f"<strong>{tested}</strong>", content)
+        published = re.findall(
+            r"<div class=\"jr-row-label\"><span>.*?</span><strong>(\d+)<", content
+        )
+        counts = Counter(row["repository"] for row in rows)
+        self.assertEqual(
+            list(map(int, published)), sorted(counts.values(), reverse=True)
         )
 
 
