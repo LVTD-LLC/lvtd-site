@@ -302,6 +302,18 @@ class CrawlEndpointTests(TestCase):
         self.assertNotIn("api/stripe", content)
 
 
+class IndexNowEndpointTests(TestCase):
+    def test_key_and_revision_are_public_plain_text(self) -> None:
+        key = self.client.get("/indexnow-key.txt")
+        revision = self.client.get("/deployment.txt")
+
+        self.assertRegex(key.content.decode().strip(), r"^[a-zA-Z0-9-]{8,128}$")
+        self.assertEqual(revision.content.decode().strip(), "development")
+        for response in (key, revision):
+            self.assertEqual(response["Content-Type"], "text/plain; charset=utf-8")
+            self.assertIn("no-store", response["Cache-Control"])
+
+
 class LegalPagesTests(TestCase):
     @override_settings(SITE_URL="https://lvtd.test")
     def test_terms_of_service_page_loads(self) -> None:

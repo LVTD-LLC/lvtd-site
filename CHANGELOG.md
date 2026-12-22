@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-22 - IndexNow
+
+- Notify IndexNow about sitemap pages after each deploy, and hourly for published, edited, or removed posts.
+
 ## 2026-12-22 - Analytics and error reporting
 
 - Add optional PostHog pageviews and Sentry error reporting, and describe both in the privacy policy.

@@ -34,7 +34,7 @@ jobs:
 
       - name: Build and push image
         run: |
-          docker build --tag "$IMAGE_NAME:$GITHUB_SHA" .
+          docker build --build-arg BUILD_REVISION="$GITHUB_SHA" --tag "$IMAGE_NAME:$GITHUB_SHA" .
           docker push "$IMAGE_NAME:$GITHUB_SHA"
 
       - name: Deploy web and workers and wait for CapRover
