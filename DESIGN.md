@@ -13,3 +13,12 @@ Use soft peach, lavender, and mint backgrounds for the three illustrated links.
 Keep drawings decorative and lightweight. Use short hover transitions and
 honor reduced motion. Layout and color tokens live in assets/css/app.css.
 Keep collection links legible as compact rows on phones.
+
+## Media kit
+
+The master logo is `static/images/brand/lvtd.svg`. Keep the fire heart in
+the group named `fire-heart` and the lettering in ink (`#191a1d`). Run
+`uv run scripts/media_kit.py` to rebuild the alternate logo, icons, cards,
+headers and ZIP after changing the master, geometric prints, or kit README.
+The script uses the local Geist font and isolated build dependencies. Commit
+the exports alongside their source. Preview them at `/media-kit/`.

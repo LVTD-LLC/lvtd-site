@@ -3,8 +3,10 @@ import json
 import re
 from collections import Counter
 from datetime import datetime, timedelta
+from struct import unpack
 from types import SimpleNamespace
 from unittest.mock import Mock, patch
+from zipfile import ZipFile
 
 import stripe
 from django.conf import settings
@@ -98,6 +100,64 @@ class HomePageTests(TestCase):
         self.assertContains(response, 'name="twitter:card"')
         self.assertContains(response, 'type="application/ld+json"')
         self.assertContains(response, '"logo": "https://lvtd.test/static/')
+
+
+class MediaKitTests(TestCase):
+    @override_settings(SITE_URL="https://lvtd.test")
+    @patch("website.views.catalogue", return_value={})
+    def test_share_cards(self, catalogue):
+        for route, image in (
+            ("home", "social"),
+            ("products", "products"),
+            ("services", "services"),
+            ("blog-list", "blog"),
+        ):
+            with self.subTest(route=route):
+                response = self.client.get(reverse(route))
+                url = f"https://lvtd.test/static/images/brand/lvtd-{image}.png"
+                self.assertContains(response, f'property="og:image" content="{url}"')
+                self.assertContains(response, f'name="twitter:image" content="{url}"')
+                self.assertContains(
+                    response, 'property="og:image:width" content="1200"'
+                )
+                self.assertContains(
+                    response, 'property="og:image:height" content="630"'
+                )
+                self.assertContains(
+                    response, 'name="twitter:card" content="summary_large_image"'
+                )
+
+    def test_brand_and_downloads(self):
+        home = self.client.get("/")
+        for name in ("lvtd.svg", "lvtd-fire-heart.svg", "apple-touch-icon.png"):
+            self.assertContains(home, f"/static/images/brand/{name}")
+        self.assertRedirects(
+            self.client.get("/favicon.ico"),
+            "/static/images/brand/favicon.ico",
+            fetch_redirect_response=False,
+        )
+        url = reverse("media-kit")
+        self.assertContains(home, f'href="{url}"')
+        self.assertContains(self.client.get(reverse("sitemap")), url + "</loc>")
+        page = self.client.get(url)
+        self.assertContains(page, 'download="lvtd-media-kit.zip"')
+        brand = settings.BASE_DIR / "static/images/brand"
+        with ZipFile(brand / "lvtd-media-kit.zip") as kit:
+            for name in kit.namelist():
+                self.assertEqual(kit.read(name), (brand / name).read_bytes())
+            for name, dimensions in (
+                ("social", (1200, 630)),
+                ("products", (1200, 630)),
+                ("services", (1200, 630)),
+                ("blog", (1200, 630)),
+                ("avatar", (1024, 1024)),
+                ("square", (1080, 1080)),
+                ("x-header", (1500, 500)),
+                ("linkedin-header", (1584, 396)),
+            ):
+                file = f"lvtd-{name}.png"
+                self.assertContains(page, f'download="{file}"')
+                self.assertEqual(unpack(">II", kit.read(file)[16:24]), dimensions)
 
 
 class ProjectsPageTests(TestCase):
@@ -790,9 +850,6 @@ class JevArticleTests(TestCase):
         self.assertContains(response, 'property="og:image"', count=1)
         self.assertContains(response, 'name="twitter:image"', count=1)
         self.assertContains(response, "18:59 UTC")
-        self.assertContains(
-            self.client.get("/"), 'name="twitter:card" content="summary"'
-        )
         self.assertNotContains(self.client.get("/"), "jev-ai-model-benchmark-og.png")
 
     def test_reader_rewrite_metadata_preserves_independent_edits(self):

@@ -8,6 +8,8 @@ import requests
 import stripe
 from django.conf import settings
 from django.http import Http404, HttpRequest, HttpResponse, JsonResponse
+from django.shortcuts import redirect
+from django.templatetags.static import static
 from django.urls import reverse
 from django.utils.decorators import method_decorator
 from django.views.decorators.csrf import csrf_exempt
@@ -54,6 +56,7 @@ def sitemap_xml(request: HttpRequest) -> HttpResponse:
         (reverse("blog-list"), settings.SITE_LASTMOD, "weekly", "0.7"),
         (reverse("ai-steering"), settings.SITE_LASTMOD, "monthly", "0.7"),
         (reverse("jev-benchmark"), settings.SITE_LASTMOD, "weekly", "0.7"),
+        (reverse("media-kit"), settings.SITE_LASTMOD, "yearly", "0.3"),
         (reverse("terms-of-service"), settings.SITE_LASTMOD, "yearly", "0.3"),
         (reverse("privacy-policy"), settings.SITE_LASTMOD, "yearly", "0.3"),
     ]
@@ -98,6 +101,14 @@ class PortfolioView(TemplateView):
 
 class HomePageView(TemplateView):
     template_name = "website/home.html"
+
+
+def favicon(request: HttpRequest) -> HttpResponse:
+    return redirect(static("images/brand/favicon.ico"))
+
+
+class MediaKitView(TemplateView):
+    template_name = "website/media_kit.html"
 
 
 class ProductsView(PortfolioView):

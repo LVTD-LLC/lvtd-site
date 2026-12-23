@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 384 112">
+  <g id="fire-heart" fill="#ff5024">
+    <path d="M14 44C13 30 39 29 38 11C48 16 48 25 46 32C59 25 52 11 72 1C64 17 81 19 77 35C85 32 87 27 86 21C96 29 99 39 96 44C84 34 68 35 56 45C44 34 26 33 14 44Z"/>
+    <path d="M56 110L16 76A16 16 0 0 1 36.73 51.62L56 68L75.27 51.62A16 16 0 0 1 96 76Z"/>
+  </g>
+  <g id="wordmark" fill="#ffffff" transform="translate(119 22) scale(1.1)">
+    <path d="M0 0H17V49H47L53 64H0Z"/>
+    <path d="M37 0H56L72 46L88 0H107L82 64H62Z"/>
+    <path d="M111 0H170V15H149V64H132V15H111Z"/>
+    <path fill-rule="evenodd" d="M177 0H204C250 0 250 64 204 64H177ZM194 15V49H203C226 49 226 15 203 15Z"/>
+  </g>
+</svg>
