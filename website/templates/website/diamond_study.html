@@ -1,0 +1,161 @@
+{% extends "website/base.html" %}
+{% load static %}
+{% block title %}Which diamond cut returns the most light? | LVTD Research{% endblock %}
+{% block description %}We simulated 31,075 diamond designs. Tilt eight finalists, compare brightness and sparkle, and reproduce the ray tracing with open code and data.{% endblock %}
+{% block og_type %}article{% endblock %}
+{% block og_title %}Which diamond cut returns the most light?{% endblock %}
+{% block og_description %}A round brilliant won for brightness. A hexagon kept the strongest flashes when we blended fine details. Explore the simulations and source code.{% endblock %}
+{% block twitter_title %}Which diamond cut returns the most light?{% endblock %}
+{% block twitter_description %}Explore eight ray-traced diamonds from a search across 31,075 designs.{% endblock %}
+{% block structured_data %}
+{{ block.super }}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "ScholarlyArticle",
+  "headline": "Which diamond cut returns the most light?",
+  "datePublished": "2026-12-23",
+  "url": "{{ canonical_url }}",
+  "image": "{{ site_url }}{% static share_image %}",
+  "author": {"@type": "Organization", "name": "LVTD", "url": "{{ site_url }}/"},
+  "isBasedOn": "https://github.com/LVTD-LLC/diamond-optics"
+}
+</script>
+{% endblock %}
+{% block content %}
+{% with source="https://github.com/LVTD-LLC/diamond-optics" revision="f8d8f71c279a3add0dd9e6a596cf4f0beb456f12" %}
+<article class="diamond">
+  <header>
+    <p class="diamond-meta"><a href="{% url 'blog-list' %}#research">LVTD Research</a> &nbsp; / &nbsp; <time datetime="2026-12-23">December 23, 2026</time></p>
+    <h1>Which diamond cut returns the most light?</h1>
+    <p>We traced light through 31,075 simulated diamond designs. A round cut with 13 repeating sectors returned the most light in our final test. A hexagon kept the strongest flashes when we blurred the fine detail.</p>
+  </header>
+
+  <figure id="diamond-viewer">
+    <div class="diamond-stage">
+      <div class="diamond-pair">
+        {% for cut in cuts %}
+          {% if cut.id == "thirteen" or cut.id == "hexagon" %}
+          <div class="diamond-stone">
+            <div class="diamond-window">
+              <img src="{% static cut.still %}" width="600" height="600" alt="{{ cut.label }} under studio lighting">
+            </div>
+            <label>
+              <span class="sr-only">{% if cut.id == "thirteen" %}Left{% else %}Right{% endif %} diamond</span>
+              <select disabled>
+                {% for option in cuts %}
+                  <option value="{{ option.id }}" data-still="{% static option.still %}" data-studio="{% static option.studio %}" data-dome="{% static option.dome %}" {% if option.id == cut.id %}selected{% endif %}>{{ option.label }}</option>
+                {% endfor %}
+              </select>
+            </label>
+          </div>
+          {% endif %}
+        {% endfor %}
+      </div>
+      <div class="diamond-controls" hidden>
+        <button type="button" id="diamond-play">Play tilt</button>
+        <input aria-label="Tilt in degrees" type="range" min="-5" max="5" step="0.5" value="0" id="diamond-tilt">
+        <output for="diamond-tilt">0.0&deg;</output>
+        <select id="diamond-light" aria-label="Lighting">
+          <option value="studio">Studio lights</option>
+          <option value="dome">Diffuse dome</option>
+        </select>
+      </div>
+    </div>
+    <figcaption>Both stones share the same lights, exposure and tilt. Each image fits its frame. Try the diffuse dome to see where the center goes dark. The numbers after &ldquo;Round&rdquo; count repeating sectors.</figcaption>
+  </figure>
+
+  <div class="diamond-copy">
+    <h2>Where the light goes</h2>
+    <p>Imagine looking down at a diamond under a white dome. Your head blocks some of the dome. Below the stone, everything is dark. For each point across the diamond, we traced light backward from the eye to see which part of that scene it came from.</p>
+    <p>Our reference was a conventional 57-facet round brilliant, labeled Round 8. It returned <strong>78.96%</strong> of the dome's radiance toward the viewer. Round 13 returned <strong>92.41%</strong>. These percentages measure how bright the stone looks from the viewing direction. They don't measure the fraction of all incoming light that escapes through the top.</p>
+  </div>
+
+  <figure class="diamond-graph">
+    <h3>Brightness under two observer shadows</h3>
+    <div class="diamond-key"><span>12&deg; half-angle</span><span>20&deg; half-angle</span></div>
+    <table>
+      <thead><tr><th>Design</th><th aria-label="Bar chart from zero to 100 percent"></th><th>12&deg;</th><th>20&deg;</th></tr></thead>
+      <tbody>{% for cut in cuts %}
+        <tr><th scope="row"><img class="diamond-thumb" src="{% static cut.still %}" width="36" height="36" alt="" loading="lazy">{{ cut.label }}</th>
+          <td aria-hidden="true"><i style="width:{{ cut.light }}%"></i><i style="width:{{ cut.shadow }}%"></i></td>
+          <td>{{ cut.light|floatformat:2 }}%</td><td>{{ cut.shadow|floatformat:2 }}%</td></tr>
+      {% endfor %}</tbody>
+    </table>
+    <figcaption>Bars start at zero and span 100% of the dome's radiance. Each standard result averages 655,360 tilt pairs. The larger-shadow test uses 131,072 pairs per stone.</figcaption>
+  </figure>
+
+  <div class="diamond-copy">
+    <p>Two changes explain nearly all of Round 13's 13.45 percentage point advantage. The share of light paths reaching the dark lower hemisphere fell from 8.83% to 2.24%. The share reaching the observer's shadow fell from 12.17% to 5.34%. We weight each path by the light it carries.</p>
+    <p>Then we enlarged the shadow. Round 13 dropped to 73.00%, and <strong>Round 15 took the lead at 78.06%</strong>. A small change in how a person views the stone can change which cut wins.</p>
+    <h2>What happens to the flashes?</h2>
+    <p>Watch the hexagon as it tilts. A whole band can light up at once. The oval breaks the light into much smaller pieces. We wanted to know which changes would survive if several nearby reflections blended together.</p>
+    <p>We measured the change in light over a two-degree tilt under a soft spotlight, averaging over possible lamp positions. First we scored individual points and colors. Then we combined three colors at 31 points across a 0.13 mm circle before measuring the change. Neighboring flashes that move in opposite directions can cancel out.</p>
+  </div>
+  <figure class="diamond-graph">
+    <h3>Sparkle before and after averaging</h3>
+    <div class="diamond-key"><span>Fine detail</span><span>0.13 mm patch</span></div>
+    <table>
+      <thead><tr><th>Design</th><th aria-label="Bar chart from zero to 0.5"></th><th>Fine</th><th>Patch</th></tr></thead>
+      <tbody>{% for cut in cuts %}
+        <tr><th scope="row">{{ cut.label }}</th>
+          <td aria-hidden="true"><i style="width:{{ cut.point_width }}%"></i><i style="width:{{ cut.patch_width }}%"></i></td>
+          <td>{{ cut.fine|floatformat:4 }}</td><td>{{ cut.patch|floatformat:4 }}</td></tr>
+      {% endfor %}</tbody>
+    </table>
+    <figcaption>Higher scores mean stronger fluctuations. The bars run from 0 to 0.5 on a common scale. This is a measure of motion contrast. We didn't ask people to rate beauty or visibility.</figcaption>
+  </figure>
+  <div class="diamond-copy">
+    <p>Round 16 produced the strongest fine flashes. The hexagon finished first in the patch test, about <strong>6.6% above the reference</strong>. Round 13's advantage shrank from 13.5% to 0.8%. We would prototype Round 13 for brightness and the hexagon for broader flashes.</p>
+    <h2>How we built the cuts</h2>
+    <p>We began with <a href="{{ source }}/tree/{{ revision }}/round">23,950 round designs</a>. Then we tested 2,400 ovals and 1,575 designs each for a regular hexagon, a clipped square and a clipped rectangle. We screened on brightness, fine sparkle and their geometric mean. After reranking 99 new finalists, we picked the brightest in each new family and retested them alongside four rounds using fresh rays.</p>
+    <p>All eight models have a nominal short span of 6.50 mm. The oval stretches a brilliant by 25% along one axis. The other three new shapes use two rows of sloping facets above and below the rim. They differ in volume, face area and facet arrangement, so these results compare complete designs. They cannot isolate the effect of outline alone.</p>
+  </div>
+  <figure class="diamond-geometry">
+    <h3>Cut specifications</h3>
+    <div tabindex="0" role="region" aria-label="Scrollable diamond dimensions">
+      <table>
+        <thead><tr><th>Model</th><th>Facets</th><th>Table</th><th>Crown</th><th>Pavilion</th><th>Depth</th><th>Planes</th></tr></thead>
+        <tbody>{% for cut in cuts %}
+          <tr><th scope="row"><a href="{{ source }}/blob/{{ revision }}/results/{{ cut.id }}.obj">{{ cut.label }}</a></th>
+            <td>{{ cut.facets }}</td><td>{{ cut.table }}%</td><td>{{ cut.crown|floatformat:"-2" }}&deg;</td><td>{{ cut.pavilion|floatformat:"-2" }}&deg;</td><td>{{ cut.depth|floatformat:2 }}%</td>
+            <td><a href="{{ source }}/blob/{{ revision }}/results/{{ cut.id }}-facets.csv" aria-label="{{ cut.label }} facet angles">CSV</a></td></tr>
+        {% endfor %}</tbody>
+      </table>
+    </div>
+    <figcaption>Model links open the 3D geometry. Facet counts exclude the vertical rim. Angles are design inputs. For the oval they apply before stretching. The step cuts use crown slopes of &plusmn;5&deg; and pavilion slopes of &plusmn;2&deg; around those inputs along the short axis. Each CSV gives the actual facet angles.</figcaption>
+  </figure>
+  <div class="diamond-copy">
+    <p>Round 13 has a 58% table, a 25&deg; crown, a 43.2&deg; pavilion, 46% star length and 76% lower halves. The table is the flat top and the pavilion is the pointed underside. Varying the table by one percentage point, the crown by 0.5&deg; and the pavilion by 0.2&deg; in both directions gave <a href="{{ source }}/blob/{{ revision }}/results/thirteen-tolerance.csv">27 settings</a>. Brightness ranged from 89.81% to 92.42%.</p>
+    <h2>What the math can prove</h2>
+    <p>At 589.3 nm, diamond's <a href="https://refractiveindex.info/?shelf=main&amp;book=C&amp;page=Peter">refractive index</a> is about 2.417. Snell's law gives a critical angle of 24.44&deg; from the surface normal. Above that angle a ray inside diamond reflects entirely at the boundary with air. Below it some light escapes, and the rest keeps bouncing.</p>
+    <details>
+      <summary>Trace a ray and bound its remaining light</summary>
+      <p>At each internal hit, let <em>w</em> be the ray's weight and <em>F</em> the Fresnel reflectance. The ray releases <em>w</em>(1 &minus; <em>F</em>) and continues with <em>wF</em>. Their sum is <em>w</em>. Repeating this step preserves the initial weight of one, including direct reflection at entry.</p>
+      <p>Call the traced bright contribution <em>b</em> and the untraced share <em>R</em>. Even if every remaining path ends in the bright dome, the true contribution cannot exceed <em>b + R</em>.</p>
+      <p class="diamond-eq">b &le; final brightness &le; b + R &le; 1</p>
+      <p>The first oval ranking was too close to resolve this way. We increased the limit from 100 to 700 internal hits on identical rays. The leader's lower bound reached 83.253%, above the best rival's upper bound of 83.159%. The main comparison uses the same 120-hit limit for all eight designs.</p>
+    </details>
+    <details>
+      <summary>Integrate a spotlight over all directions</summary>
+      <p>For a unit light direction <em>q</em> and ray direction <em>d</em>, we use a beam of intensity L = exp[365(d &middot; q &minus; 1)]. We sum the active rays to get the signal Y at each pose. The sparkle score S is a normalized root mean square change.</p>
+      <p class="diamond-eq">S&sup2; = E[(Y&#8321; &minus; Y&#8322;)&sup2;] / (2 E[L&sup2;])</p>
+      <p>The denominator uses one unmasked direction. We integrated products of beams over a uniformly distributed lamp direction using the spherical average of exp(<em>a</em> &middot; <em>q</em>), which equals sinh(|<em>a</em>|) / |<em>a</em>|. The <a href="{{ source }}/blob/{{ revision }}/PROOFS.md">derivation</a> and <a href="{{ source }}/blob/{{ revision }}/replay.py">numerical integration check</a> cover both spot widths.</p>
+    </details>
+    <details>
+      <summary>Check the ranking against sampling error</summary>
+      <p>The paired 95% sampling interval for Round 13's advantage over Round 8 was 13.45 &plusmn; 0.06 percentage points. For a separate, conservative check, we applied Hoeffding's inequality to the eight fresh brightness estimates, allowing for all eight comparisons and the untraced weight.</p>
+      <p>With 655,360 independent sample pairs per model, the simultaneous 95% margin is about 0.21 percentage points. Round 13's lower bound still exceeds Round 15's upper bound. That conclusion covers these eight designs under the standard dome, assuming independent draws and correct arithmetic.</p>
+    </details>
+    <p>All 160,000 random first hits agreed with a separate triangle intersection test. The maximum energy accounting error including untraced light was below 10<sup>&minus;14</sup>. These checks test the code. We haven't cut these stones or measured them in a lab.</p>
+    <h2>Where the result stops</h2>
+    <p>Every winning step cut used the smallest table and largest pavilion input we tried. The search could have missed better settings beyond those limits. We also assumed clean, unmounted diamonds with perfectly flat facets. A setting, polishing errors, real room lighting or a different viewing distance could change the ranking.</p>
+    <p>We used the distinction between diffuse brightness and moving flashes described in <a href="https://www.gia.edu/gia-news-research/virtual-facet-patterns-and-diamond-design">GIA's work on virtual facets</a>. Our scores are specific to this experiment. They don't predict a cut grade, colored fire or what someone would choose to wear.</p>
+    <h2>Reproduce the study</h2>
+    <p>The <a href="{{ source }}/tree/{{ revision }}">source snapshot</a> includes the C++ ray tracer, Python experiments, all screening and validation tables, and the original round study. After installing the dependencies and compiling, run <code>python verify.py</code> to check the meshes and replay a batch for each design.</p>
+    <nav aria-label="Research files"><a href="{{ source }}/blob/{{ revision }}/PROOFS.md">Proofs and bounds</a><a href="{{ source }}/tree/{{ revision }}/results">Raw data</a><a href="{{ source }}/blob/{{ revision }}/results/summary.json">Summary</a><a href="{{ source }}/archive/{{ revision }}.zip">Download ZIP</a></nav>
+  </div>
+</article>
+<script defer src="{% static 'js/diamond-study.js' %}"></script>
+{% endwith %}
+{% endblock %}

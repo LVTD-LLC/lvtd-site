@@ -76,7 +76,7 @@
           {% with route=request.resolver_match.url_name %}
           <a href="{% url 'products' %}" {% if route == 'products' %}aria-current="page"{% elif route == 'project-detail' or route == 'games' %}aria-current="location"{% endif %}>Products</a>
           <a href="{% url 'services' %}" {% if route == 'services' %}aria-current="page"{% endif %}>Services</a>
-          <a href="{% url 'blog-list' %}" {% if route == 'blog-list' %}aria-current="page"{% elif route == 'blog-detail' or route == 'research' or route == 'ai-steering' or route == 'jev-benchmark' or route == 'jev-question' %}aria-current="location"{% endif %}>Blog</a>
+          <a href="{% url 'blog-list' %}" {% if route == 'blog-list' %}aria-current="page"{% elif route == 'blog-detail' or route == 'diamond-study' or route == 'research' or route == 'ai-steering' or route == 'jev-benchmark' or route == 'jev-question' %}aria-current="location"{% endif %}>Blog</a>
           {% endwith %}
         </nav>
       </header>

@@ -663,3 +663,64 @@
   .footer-links { gap:10px; }
   .footer-links a { font-size:13px; }
 }
+
+/* Diamond optics study */
+.diamond { max-width: 880px; margin: clamp(32px,5vw,62px) auto 0; }
+.diamond header, .diamond-copy { max-width: 710px; margin-inline: auto; }
+.diamond h1 { font-size:clamp(38px,5.5vw,68px); font-weight:550; letter-spacing:-.052em; line-height:1.04; margin:18px 0; }
+.diamond h2 { font-size:clamp(28px,4vw,36px); line-height:1.16; margin-top:52px; font-weight:550; }
+.diamond h3 { font-weight:600; font-size:21px; line-height:1.25; }
+.diamond p { font-size:17px; line-height:1.7; margin-block:18px; color:#36383f; }
+.diamond header p:last-child { font-size:clamp(18px,2.4vw,21px); line-height:1.5; }
+.diamond .diamond-meta, .diamond figcaption { color:var(--lvtd-muted); font-size:14px; line-height:1.52; }
+.diamond a { text-decoration:underline; text-underline-offset:.2em; }
+.diamond a:hover { color:var(--lvtd-accent-strong); }
+.diamond figure { margin-block:32px; }
+.diamond figcaption { margin-top:14px; }
+.diamond-stage { background:#151922; color:white; padding:24px; }
+.diamond-pair { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:20px; text-align:center; }
+.diamond-window { position:relative; overflow:hidden; width:min(100%,302px); aspect-ratio:1; margin:6px auto 16px; }
+.diamond-window img { position:absolute; top:0; width:100%; max-width:none; height:100%; }
+.diamond-window .diamond-strip { width:2100%; }
+.diamond-stage select, .diamond-stage button { font:500 15px Geist,sans-serif; cursor:pointer; padding:7px 10px; border-radius:4px; background:#242b36; color:white; border:1px solid #546173; }
+.diamond-stage :focus-visible { outline:2px solid #ffbc92; outline-offset:3px; }
+.diamond-controls:not([hidden]) { display:flex; align-items:center; gap:18px; border-top:1px solid #424856; padding-top:18px; margin-top:22px; }
+.diamond-controls button { background:white; color:#191a1d; min-width:90px; }
+.diamond-controls input { flex:1; min-width:40px; accent-color:#ffab76; cursor:pointer; }
+.diamond-controls output { font:14px "Geist Mono",monospace; min-width:5ch; text-align:right; }
+.diamond-graph,.diamond-geometry { border-block:1px solid var(--lvtd-border); padding:22px 0; }
+.diamond-key, .diamond-copy nav { display:flex; flex-wrap:wrap; gap:8px 26px; font-size:14px; margin-top:14px; }
+.diamond-key span::before { content:""; display:inline-block; width:16px; height:9px; margin-right:6px; background:#255d69; }
+.diamond-key span + span::before { background:#c75324; }
+.diamond table { font-size:15px; font-variant-numeric:tabular-nums; width:100%; margin-top:16px; }
+.diamond th, .diamond td { text-align:right; padding:9px 5px; border-bottom:1px solid var(--lvtd-border); white-space:nowrap; }
+.diamond th:first-child { text-align:left; font-weight:550; padding-left:0; }
+.diamond thead th { font-size:13px; font-weight:500; color:var(--lvtd-muted); }
+.diamond-graph td:nth-child(2) { width:100%; padding-inline:16px; }
+.diamond-graph td:nth-last-child(-n+2) { min-width:78px; }
+.diamond-thumb { display:inline-block; width:36px; margin-right:12px; vertical-align:middle; }
+.diamond-graph i { display:block; height:8px; background:#255d69; }
+.diamond-graph i + i { background:#c75324; margin-top:3px; }
+.diamond-geometry > div { overflow-x:auto; }
+.diamond details { border-top:1px solid var(--lvtd-border); padding:16px 0; }
+.diamond details:last-of-type { border-bottom:1px solid var(--lvtd-border); }
+.diamond summary { cursor:pointer; font-weight:550; }
+.diamond details p { font-size:16px; }
+.diamond .diamond-eq { padding:14px 12px; text-align:center; font-family:"Geist Mono",monospace; background:#f4f6f7; }
+@media (max-width:620px) {
+  .diamond p { font-size:16px; }
+  .diamond-stage { padding:12px; }
+  .diamond-pair { gap:8px; }
+  .diamond-stage select, .diamond-stage button { font-size:14px; padding:7px 5px; max-width:100%; }
+  .diamond-controls:not([hidden]) { display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-top:14px; padding-top:12px; }
+  .diamond-controls input { grid-column:1 / -1; grid-row:1; width:100%; }
+  .diamond-controls button { grid-column:1; grid-row:2; justify-self:start; min-width:68px; }
+  .diamond-controls output { grid-column:1; grid-row:2; justify-self:end; font-size:12px; }
+  .diamond-controls select { justify-self:end; }
+  .diamond table { font-size:13px; }
+  .diamond-key { gap:10px; font-size:12px; }
+  .diamond-graph td:nth-last-child(-n+2) { min-width:0; padding-inline:3px; }
+  .diamond-graph td:nth-child(2) { padding-inline:5px; }
+  .diamond-graph i { height:6px; }
+  .diamond-thumb { display:none; }
+}
