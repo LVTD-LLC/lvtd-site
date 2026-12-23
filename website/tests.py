@@ -162,8 +162,7 @@ class MediaKitTests(TestCase):
 
 class ProjectsPageTests(TestCase):
     def test_projects_catalog(self):
-        response = self.client.get(reverse("projects"))
-        self.assertContains(response, "Projects &amp; apps")
+        response = self.client.get(reverse("products"))
         self.assertNotContains(response, "archive")
         self.assertNotContains(response, "ReviewGate")
         self.assertNotContains(response, "Jev Benchmark")
@@ -174,9 +173,14 @@ class ProjectsPageTests(TestCase):
         self.assertNotContains(response, "https://meliora-advisory.com/")
         self.assertNotContains(response, "https://github.com/LVTD-LLC/pgsandbox")
 
+    def test_old_projects_page_moves_to_products(self):
+        response = self.client.get("/projects/?ref=old")
+        self.assertRedirects(response, "/products/?ref=old", status_code=301)
+        self.assertNotContains(self.client.get(reverse("sitemap")), "/projects/</loc>")
+
     @override_settings(SITE_URL="https://lvtd.test")
     def test_each_listed_project_has_a_unique_profile_and_outbound_links(self):
-        index = self.client.get(reverse("projects"))
+        index = self.client.get(reverse("products"))
         entries = index.context["active_entries"] + index.context["client_entries"]
         self.assertEqual(len(entries), len({entry["slug"] for entry in entries}))
         sitemap = self.client.get(reverse("sitemap"))
@@ -330,7 +334,7 @@ class CrawlEndpointTests(TestCase):
         self.assertIn("Disallow: /api/", content)
         self.assertIn("Sitemap: https://lvtd.test/sitemap.xml", content)
 
-    @override_settings(SITE_URL="https://lvtd.test", SITE_LASTMOD="2026-06-12")
+    @override_settings(SITE_URL="https://lvtd.test")
     def test_sitemap_includes_public_indexable_urls_only(self) -> None:
         published_post = BlogPost.objects.create(
             title="Shipping with confidence",
@@ -354,9 +358,8 @@ class CrawlEndpointTests(TestCase):
         content = response.content.decode()
         self.assertTrue(content.startswith("<?xml version='1.0' encoding='utf-8'?>"))
         self.assertIn("<loc>https://lvtd.test/</loc>", content)
-        self.assertIn("<lastmod>2026-06-12</lastmod>", content)
         self.assertIn("<loc>https://lvtd.test/blog/</loc>", content)
-        self.assertIn("<loc>https://lvtd.test/projects/</loc>", content)
+        self.assertIn("<loc>https://lvtd.test/products/</loc>", content)
         self.assertNotIn("hosted-openclaw", content)
         self.assertIn("<loc>https://lvtd.test/tos/</loc>", content)
         self.assertIn("<loc>https://lvtd.test/privacy/</loc>", content)
@@ -367,6 +370,36 @@ class CrawlEndpointTests(TestCase):
         self.assertNotIn("draft-post", content)
         self.assertNotIn("checkout", content)
         self.assertNotIn("api/stripe", content)
+
+
+class PageDateTests(TestCase):
+    def lastmod(self, path):
+        content = self.client.get(reverse("sitemap")).content.decode()
+        return re.search(
+            rf"<loc>[^<]*{re.escape(path)}</loc><lastmod>([^<]+)<", content
+        )[1]
+
+    def test_legal_pages_show_the_date_in_the_sitemap(self):
+        for route in ("terms-of-service", "privacy-policy"):
+            path = reverse(route)
+            day = datetime.fromisoformat(self.lastmod(path))
+            self.assertContains(
+                self.client.get(path), f"Last updated {day:%B} {day.day}, {day.year}."
+            )
+
+    def test_blog_index_date_follows_the_newest_post(self):
+        post = BlogPost.objects.create(title="New", slug="new", summary="S", body="B")
+        self.assertEqual(self.lastmod("/blog/"), post.updated_at.date().isoformat())
+
+
+class StudioIdentityTests(TestCase):
+    def test_key_pages_name_the_studio_and_its_founder(self):
+        home = self.client.get(reverse("home"))
+        self.assertContains(home, "LVTD builds apps, websites")
+        self.assertContains(home, '"url": "https://www.rasulkireev.com/"')
+        services = self.client.get(reverse("services"))
+        self.assertContains(services, "LVTD is an independent software studio run by")
+        self.assertContains(services, 'href="https://www.rasulkireev.com/"')
 
 
 class IndexNowEndpointTests(TestCase):

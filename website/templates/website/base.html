@@ -49,7 +49,7 @@
           "founder": {
             "@type": "Person",
             "name": "Rasul Kireev",
-            "url": "{{ site_url }}/"
+            "url": "https://www.rasulkireev.com/"
           }
         }
       </script>
@@ -74,7 +74,7 @@
         <a class="wordmark" href="{% url 'home' %}" aria-label="LVTD home"><img src="{% static 'images/brand/lvtd.svg' %}" alt="LVTD" width="108" height="32"></a>
         <nav aria-label="Primary navigation">
           {% with route=request.resolver_match.url_name %}
-          <a href="{% url 'products' %}" {% if route == 'products' %}aria-current="page"{% elif route == 'project-detail' or route == 'projects' or route == 'games' %}aria-current="location"{% endif %}>Products</a>
+          <a href="{% url 'products' %}" {% if route == 'products' %}aria-current="page"{% elif route == 'project-detail' or route == 'games' %}aria-current="location"{% endif %}>Products</a>
           <a href="{% url 'services' %}" {% if route == 'services' %}aria-current="page"{% endif %}>Services</a>
           <a href="{% url 'blog-list' %}" {% if route == 'blog-list' %}aria-current="page"{% elif route == 'blog-detail' or route == 'research' or route == 'ai-steering' or route == 'jev-benchmark' or route == 'jev-question' %}aria-current="location"{% endif %}>Blog</a>
           {% endwith %}

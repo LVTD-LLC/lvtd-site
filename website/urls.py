@@ -18,7 +18,12 @@ urlpatterns = [
     path("products/", views.ProductsView.as_view(), name="products"),
     path("services/", views.ServicesView.as_view(), name="services"),
     path("games/", games.games_index, name="games"),
-    path("projects/", views.ProjectsView.as_view(), name="projects"),
+    path(
+        "projects/",
+        RedirectView.as_view(
+            pattern_name="products", permanent=True, query_string=True
+        ),
+    ),
     path(
         "projects/<slug:slug>/",
         views.ProjectDetailView.as_view(),

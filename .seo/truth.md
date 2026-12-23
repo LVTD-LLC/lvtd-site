@@ -9,6 +9,7 @@ Claims the public site may make, with their source. Recheck a dated claim before
 | Meliora Advisory is client work, website build only | website/data/portfolio.json | 2026-12-22 |
 | The SEO agent merged 496 pull requests on nine sites, September 12 to December 21, 2026 | static/data/seo-agent-pull-requests.csv, counted again through the GitHub API | 2026-12-22 |
 | First versions of CiteGuild, Rowset, PGSandbox, Browse Awesome, SavedTrail, and TastefulKit were ready within two days of the first commit; the first big change came on day 1 to 60 | static/data/mvp-timelines.csv, from public commits, pull requests, and deployment runs | 2026-12-23 |
+| Rasul Kireev founded and runs LVTD | Organization data in website/templates/website/base.html, /services/ | 2026-12-23 |
 
 ## Do not claim
 

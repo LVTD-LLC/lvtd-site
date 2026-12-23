@@ -50,7 +50,7 @@ No competitor set established for this user-selected launch article. Research co
 - https://lvtd.dev/blog/
 - https://lvtd.dev/jev-benchmark
 - https://lvtd.dev/ai-steering
-- https://lvtd.dev/projects/
+- https://lvtd.dev/products/
 - https://lvtd.dev/games/
 - https://lvtd.dev/research/
 

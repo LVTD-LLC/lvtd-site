@@ -1,5 +1,14 @@
 # Changelog
 
+## 2026-12-23 - Site audit fixes
+
+- Give each sitemap entry the date its page last changed. Remove the shared `SITE_LASTMOD` setting.
+- Redirect `/projects/` to `/products/`, which lists the same projects. Project profiles keep their URLs.
+- Load the Jev benchmark pages without fetching every answer's text for each comparison, and round costs in the chart labels.
+- Keep the Jev article within the screen on phones.
+- Name LVTD and its founder on the Services page, and LVTD in the homepage introduction.
+- Correct the last-updated dates on the terms and privacy pages.
+
 ## 2026-12-23 - MVP timelines article
 
 - Publish the build timelines of six LVTD products, with dates and evidence links from their public repositories and a downloadable table.

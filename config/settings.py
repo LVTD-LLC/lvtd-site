@@ -140,7 +140,6 @@ CANONICAL_HOST_REDIRECT_ENABLED = (
 GAMES_MANIFEST_URL = os.getenv(
     "GAMES_MANIFEST_URL", "http://srv-captain--games/games/manifest.json"
 )
-SITE_LASTMOD = os.getenv("SITE_LASTMOD", "2026-06-12")
 
 Q_CLUSTER = {
     "name": "lvtd",
