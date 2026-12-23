@@ -13,6 +13,8 @@ urlpatterns = [
         name="deployment-revision",
     ),
     path("", views.HomePageView.as_view(), name="home"),
+    path("favicon.ico", views.favicon, name="favicon"),
+    path("media-kit/", views.MediaKitView.as_view(), name="media-kit"),
     path("products/", views.ProductsView.as_view(), name="products"),
     path("services/", views.ServicesView.as_view(), name="services"),
     path("games/", games.games_index, name="games"),

@@ -1,0 +1,47 @@
+{% extends "website/base.html" %}
+{% load static %}
+{% block title %}Media kit - LVTD{% endblock %}
+{% block og_title %}Media kit - LVTD{% endblock %}
+{% block twitter_title %}Media kit - LVTD{% endblock %}
+{% block description %}Download LVTD logos, icons, social images, and profile headers.{% endblock %}
+{% block og_description %}Download LVTD logos, icons, social images, and profile headers.{% endblock %}
+{% block twitter_description %}Download LVTD logos, icons, social images, and profile headers.{% endblock %}
+{% block content %}
+<header class="index-intro kit-intro">
+  <h1>Media kit</h1>
+  <a class="contact" href="{% static 'images/brand/lvtd-media-kit.zip' %}" download="lvtd-media-kit.zip">
+    Download all (ZIP)
+    <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></svg>
+  </a>
+</header>
+<section class="shelf">
+  <h2>Logos and icons</h2>
+  <div class="kit-logos">
+    {% include "website/includes/brand_asset.html" with name="Logo" file="lvtd" vector=True %}
+    {% include "website/includes/brand_asset.html" with name="Logo on dark" file="lvtd-reverse" vector=True style="kit-dark" %}
+    {% include "website/includes/brand_asset.html" with name="Fire heart" file="lvtd-fire-heart" vector=True style="kit-mark" %}
+  </div>
+  <p class="kit-links"><span>Browser and home screen icons</span>
+    <a href="{% static 'images/brand/favicon.ico' %}" download="favicon.ico">ICO</a>
+    <a href="{% static 'images/brand/favicon-32.png' %}" download="favicon-32.png">32 &times; 32 PNG</a>
+    <a href="{% static 'images/brand/apple-touch-icon.png' %}" download="apple-touch-icon.png">Apple touch icon</a>
+  </p>
+</section>
+<section class="shelf">
+  <h2>Social images</h2>
+  <div class="kit-social">
+    {% include "website/includes/brand_asset.html" with name="Link preview" file="lvtd-social" size="1200 x 630" %}
+    {% include "website/includes/brand_asset.html" with name="Avatar" file="lvtd-avatar" size="1024 x 1024" %}
+    {% include "website/includes/brand_asset.html" with name="Square post" file="lvtd-square" size="1080 x 1080" %}
+  </div>
+  <div class="kit-headers">
+    {% include "website/includes/brand_asset.html" with name="X header" file="lvtd-x-header" size="1500 x 500" %}
+    {% include "website/includes/brand_asset.html" with name="LinkedIn header" file="lvtd-linkedin-header" size="1584 x 396" %}
+  </div>
+  <p class="kit-links"><span>More link previews</span>
+    <a href="{% static 'images/brand/lvtd-products.png' %}" download="lvtd-products.png">Products</a>
+    <a href="{% static 'images/brand/lvtd-services.png' %}" download="lvtd-services.png">Services</a>
+    <a href="{% static 'images/brand/lvtd-blog.png' %}" download="lvtd-blog.png">Blog</a>
+  </p>
+</section>
+{% endblock %}

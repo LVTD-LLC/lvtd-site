@@ -18,20 +18,21 @@
     <meta property="og:description" content="{% block og_description %}LVTD is an independent software studio building apps, websites, games, and autonomous AI systems.{% endblock %}" />
     <meta property="og:url" content="{{ canonical_url }}" />
     {% block og_image_meta %}
-    <meta property="og:image" content="{{ site_url }}{% static 'images/brand/lvtd-fire-heart.png' %}" />
+    <meta property="og:image" content="{{ site_url }}{% static share_image %}" />
     <meta property="og:image:type" content="image/png" />
-    <meta property="og:image:width" content="512" />
-    <meta property="og:image:height" content="512" />
-    <meta property="og:image:alt" content="LVTD fire heart logo" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="{{ share_image_alt }}" />
     {% endblock %}
-    <meta name="twitter:card" content="{% block twitter_card %}summary{% endblock %}" />
+    <meta name="twitter:card" content="{% block twitter_card %}summary_large_image{% endblock %}" />
     <meta name="twitter:title" content="{% block twitter_title %}LVTD - Independent software studio{% endblock %}" />
     <meta name="twitter:description" content="{% block twitter_description %}LVTD is an independent software studio building apps, websites, games, and autonomous AI systems.{% endblock %}" />
     {% block twitter_image_meta %}
-    <meta name="twitter:image" content="{{ site_url }}{% static 'images/brand/lvtd-fire-heart.png' %}" />
-    <meta name="twitter:image:alt" content="LVTD fire heart logo" />
+    <meta name="twitter:image" content="{{ site_url }}{% static share_image %}" />
+    <meta name="twitter:image:alt" content="{{ share_image_alt }}" />
     {% endblock %}
     <link rel="icon" type="image/png" sizes="32x32" href="{% static 'images/brand/favicon-32.png' %}" />
+    <link rel="icon" type="image/svg+xml" sizes="any" href="{% static 'images/brand/lvtd-fire-heart.svg' %}" />
     <link rel="apple-touch-icon" sizes="180x180" href="{% static 'images/brand/apple-touch-icon.png' %}" />
     {% block structured_data %}
       <script type="application/ld+json">
@@ -70,7 +71,7 @@
     <a class="skip-link" href="#main-content">Skip to content</a>
     <div class="site-container">
       <header class="masthead">
-        <a class="wordmark" href="{% url 'home' %}" aria-label="LVTD home"><img src="{% static 'images/brand/favicon-32.png' %}" alt="" width="28" height="28"> LVTD</a>
+        <a class="wordmark" href="{% url 'home' %}" aria-label="LVTD home"><img src="{% static 'images/brand/lvtd.svg' %}" alt="LVTD" width="108" height="32"></a>
         <nav aria-label="Primary navigation">
           {% with route=request.resolver_match.url_name %}
           <a href="{% url 'products' %}" {% if route == 'products' %}aria-current="page"{% elif route == 'project-detail' or route == 'projects' or route == 'games' %}aria-current="location"{% endif %}>Products</a>
@@ -85,6 +86,7 @@
       <footer class="footer-inner">
         <p>&copy; {% now "Y" %} LVTD, LLC</p>
         <div class="footer-links">
+          <a href="{% url 'media-kit' %}">Media kit</a>
           <a href="https://github.com/LVTD-LLC">GitHub</a>
           <a href="mailto:rasul@lvtd.dev">Email</a>
           <a href="{% url 'terms-of-service' %}">Terms</a>

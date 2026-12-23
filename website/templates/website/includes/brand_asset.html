@@ -1,0 +1,13 @@
+{% load static %}
+{% with path="images/brand/"|add:file %}
+<figure>
+  <div class="kit-preview {{ style }}">
+    <img src="{% if vector %}{% static path|add:'.svg' %}{% else %}{% static path|add:'.png' %}{% endif %}" alt="" loading="lazy">
+  </div>
+  <figcaption>
+    <span>{{ name }}{% if size %}<small>{{ size }}</small>{% endif %}</span>
+    {% if vector %}<a href="{% static path|add:'.svg' %}" download="{{ file }}.svg" aria-label="Download {{ name }} SVG">SVG</a>{% endif %}
+    <a href="{% static path|add:'.png' %}" download="{{ file }}.png" aria-label="Download {{ name }} PNG">PNG</a>
+  </figcaption>
+</figure>
+{% endwith %}
