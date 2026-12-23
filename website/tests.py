@@ -840,7 +840,9 @@ class AeoAuditArticleTests(TestCase):
         self.assertEqual(
             section.split("<h3>Still open</h3>")[0].count("<li>"), len(fixed)
         )
-        self.assertFalse(any(row["your_result"] for row in rows))
+        for row in rows:
+            self.assertNotIn(None, row)  # An unquoted comma adds a column.
+            self.assertEqual(row["your_result"], "")
 
 
 class JevArticleTests(TestCase):
