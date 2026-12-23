@@ -1,0 +1,85 @@
+{% extends "website/blog_detail.html" %}
+{% load static %}
+{% block article_author %}{
+        "@type": "Organization",
+        "name": "LVTD",
+        "url": "{{ site_url }}/"
+      }{% endblock %}
+{% block byline %}LVTD{% endblock %}
+{% block article_body %}
+<div class="jev-story jr-story">
+<p class="jr-lead">An AEO audit checks whether AI assistants such as ChatGPT can open your site, read it, and find correct answers about your business. AEO stands for answer engine optimization. We ran one on this site, lvtd.dev, on December 23, 2026. It turned up <strong>nine problems</strong>. We fixed seven the same day.</p>
+<p>Most of them would hurt an ordinary visitor too: a slow page, old dates, and a Services page that never said who we are.</p>
+<div class="jr-verdict"><div><span>Pages checked</span><strong>33</strong><small>every page in our sitemap</small></div><div><span>Problems found</span><strong>9</strong><small>seven fixed, two still open</small></div><div><span>Pages blocking AI crawlers</span><strong>0</strong><small>in the rules we publish for them</small></div></div>
+<nav class="jev-toc" aria-label="In this article"><a href="#passed">What passed</a> &middot; <a href="#problems">What we found</a> &middot; <a href="#questions">Buyer questions</a> &middot; <a href="#skipped">What we skipped</a> &middot; <a href="#your-site">Audit your site</a> &middot; <a href="#limits">Limits</a></nav>
+
+<h2 id="passed">What passed</h2>
+<p>We started with the problems that can hide a whole site. We found none of these:</p>
+<ul>
+<li><strong>Blocked crawlers.</strong> Our <a href="https://lvtd.dev/robots.txt">robots.txt</a>, the file that tells crawlers where they can go, allows the ones used by ChatGPT, Claude, Perplexity, Google, and Bing. We also requested three pages using seven of their names, and got the full page each time.</li>
+<li><strong>Text that needs JavaScript.</strong> Some crawlers read only the first response from the server. On all 33 pages, the main text was already in it.</li>
+<li><strong>Dead ends.</strong> Every page loaded, and no link between our own pages was broken.</li>
+</ul>
+<p>Check crawler names one at a time. OpenAI, for example, uses <a href="https://developers.openai.com/api/docs/bots">OAI-SearchBot for ChatGPT search and GPTBot for model training</a>. A site can block training and still appear in search answers, but blocking the wrong one takes it out of them.</p>
+
+<h2 id="problems">The nine problems</h2>
+<h3>Fixed</h3>
+<ol class="jr-next">
+<li><strong>Wrong dates on 28 pages.</strong> Our sitemap said they last changed on June 12, 2026, but we'd redesigned the site since then. Google <a href="https://developers.google.com/search/docs/crawling-indexing/sitemaps/build-sitemap">uses these dates only if they're consistently accurate</a>. Each page now has its own.</li>
+<li><strong>Two pages with the same list.</strong> Our old Projects page repeated what was on Products, and no other page in the sitemap linked to it. It now redirects to Products.</li>
+<li><strong>A slow page.</strong> <a href="{% url 'jev-benchmark' %}">Our AI model benchmark</a> took about 2.5 seconds to start responding. It was loading around 28 MB of text that it never used. It now takes about half a second.</li>
+<li><strong>A page too wide for phones.</strong> One long button pushed an article past the edge of the screen.</li>
+<li><strong>No name on the Services page.</strong> The main text said "we" throughout and never named LVTD or the person who runs it. Now the first sentence does.</li>
+<li><strong>Old dates on two legal pages.</strong> We'd changed the terms in November and the privacy policy in December. Both still said June.</li>
+<li><strong>Unreadable numbers in a chart.</strong> Some labels gave prices to more than 20 decimal places, which is what a screen reader would read out. They now stop at six.</li>
+</ol>
+<h3>Still open</h3>
+<ol class="jr-next" start="8">
+<li><strong>The wrong kind of redirect.</strong> Addresses starting with http:// or www. do reach the right page, but the server calls the move temporary. It should say permanent. That setting sits outside the website's code, so we left it for a separate change.</li>
+<li><strong>No prices.</strong> We don't publish any, so an assistant can't answer "how much does LVTD charge?" from our site. That's a business decision. An audit should point it out and leave the choice to the owner.</li>
+</ol>
+<p>The <a href="https://github.com/LVTD-LLC/lvtd-site/pull/56">code for all seven fixes</a> is public.</p>
+
+<h2 id="questions">Can the site answer a buyer's questions?</h2>
+<p>We wrote down what someone might ask an assistant before hiring us, then looked for each answer in the text of the site.</p>
+<div class="jev-table-wrap" tabindex="0" role="region" aria-label="Buyer questions and answers"><table>
+<thead><tr><th scope="col">Question</th><th scope="col">Before</th><th scope="col">Now</th></tr></thead>
+<tbody>
+<tr><td>What does LVTD do?</td><td>Yes, on <a href="{% url 'services' %}">Services</a></td><td>Yes</td></tr>
+<tr><td>Who runs it?</td><td>Only in blog posts</td><td>Yes</td></tr>
+<tr><td>What has it built?</td><td>Yes, on <a href="{% url 'products' %}">Products</a></td><td>Yes</td></tr>
+<tr><td>How long does a first version take?</td><td>Yes, in <a href="{% url 'blog-detail' 'how-long-does-it-take-to-build-an-mvp' %}">six timelines</a></td><td>Yes</td></tr>
+<tr><td>How do I get in touch?</td><td>Yes, on every page</td><td>Yes</td></tr>
+<tr><td>What does it cost?</td><td>No</td><td>No</td></tr>
+</tbody></table></div>
+<p>This was the quickest part of the audit, and it needs no special tools. If a person can't find the answer on your site, an assistant has to get it somewhere else or guess.</p>
+
+<h2 id="skipped">What we left out on purpose</h2>
+<p>Some AEO checklists would mark us down for these. <a href="https://developers.google.com/search/docs/fundamentals/ai-optimization-guide">Google's guide to AI search</a> says its search doesn't need them:</p>
+<ul>
+<li><strong>An llms.txt file.</strong> This is a summary of a site written for AI tools. We don't have one. Google Search ignores it, though other services may use it.</li>
+<li><strong>Special markup for AI.</strong> We use standard structured data to label articles and our organization. Google says AI answers need nothing extra.</li>
+<li><strong>Pages chopped into tiny sections.</strong> We split a page up when it helps someone read it.</li>
+</ul>
+<p>Google also says it considers this work part of SEO. We agree that most of it overlaps. The buyer questions are the part a standard SEO audit can miss.</p>
+
+<h2 id="your-site">How to audit your own site</h2>
+<ol class="jr-next">
+<li><strong>List your pages.</strong> Start with your sitemap, usually at yoursite.com/sitemap.xml. Add any important page that's missing.</li>
+<li><strong>Check access.</strong> Read robots.txt for each crawler you care about. If you use a firewall, look there too, because it can block crawlers that robots.txt allows.</li>
+<li><strong>Turn off JavaScript</strong> in your browser and reload your main pages. Is the important text still there?</li>
+<li><strong>Write ten questions</strong> a customer would ask, including the price. Find the sentence on your site that answers each one. Would it make sense if you read it alone?</li>
+<li><strong>Look for old facts.</strong> Check dates, prices, names, and any page that repeats another.</li>
+<li><strong>Ask the assistants.</strong> Use questions that don't mention your business, such as "who can build a booking app for a small clinic?" Ask each one several times and save the answers, because they change.</li>
+<li><strong>Fix wrong information first</strong>, then blocked or broken pages, then everything else.</li>
+</ol>
+<p><a href="{% static 'data/aeo-audit-example.csv' %}" download>Download our audit report (CSV)</a>. It has all 15 checks with our results, and an empty column for yours. It opens in any spreadsheet app.</p>
+
+<h2 id="limits">What this audit can't tell you</h2>
+<p>We didn't do step 6 this time, so we can't say how often assistants mention LVTD. We also haven't measured whether these fixes bring in more visitors, and it's too soon to know.</p>
+<p>Requesting a page under a crawler's name has a limit as well. Our requests came from our own server, and a firewall could treat the real crawler differently. Server logs are the way to confirm its visits.</p>
+<p>We check Search Console, Google's report on how a site appears in search, as part of this work. Those numbers are private, so they aren't in the example.</p>
+<p>We do SEO and AEO work for other businesses too. <a href="{% url 'services' %}">Our services page</a> explains what's included, and <a href="{% url 'blog-detail' 'seo-ai-agent-case-study' %}">this case study</a> shows how our SEO agent works on our own sites every day.</p>
+<p class="jr-source">An LVTD agent ran this audit, made the fixes, and wrote the article during a scheduled SEO run.</p>
+</div>
+{% endblock %}

@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-23 - AEO audit example
+
+- Publish the audit behind today's site fixes: nine problems, buyer questions, steps for auditing another site, and a downloadable report.
+- Link it from the Services page.
+
 ## 2026-12-23 - Site audit fixes
 
 - Give each sitemap entry the date its page last changed. Remove the shared `SITE_LASTMOD` setting.

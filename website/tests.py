@@ -808,6 +808,41 @@ class MvpTimelineArticleTests(TestCase):
             self.assertIn(row["first_big_change_evidence"], content)
 
 
+class AeoAuditArticleTests(TestCase):
+    url = "/blog/aeo-audit-example/"
+
+    def test_article_is_discoverable_and_credited_to_the_studio(self):
+        response = self.client.get(self.url)
+        self.assertTemplateUsed(response, "website/articles/aeo_audit_example.html")
+        self.assertContains(response, "&middot; LVTD</p>")
+        for source in ("blog-list", "sitemap", "services"):
+            self.assertContains(self.client.get(reverse(source)), self.url)
+
+    def test_section_links_have_targets(self):
+        content = self.client.get(self.url).content.decode()
+        targets = re.findall(r'href="#([\w-]+)"', content)
+        self.assertIn("problems", targets)
+        for target in targets:
+            self.assertIn(f'id="{target}"', content)
+
+    def test_published_counts_match_the_downloadable_report(self):
+        path = settings.BASE_DIR / "static/data/aeo-audit-example.csv"
+        with path.open(newline="") as source:
+            rows = list(csv.DictReader(source))
+        problems = [row for row in rows if row["result"] == "Problem"]
+        fixed = [row for row in problems if row["what_we_did"].startswith("Fixed")]
+        self.assertEqual((len(rows), len(problems), len(fixed)), (15, 9, 7))
+        content = self.client.get(self.url).content.decode()
+        self.assertIn("It has all 15 checks", content)
+        self.assertIn("<strong>nine problems</strong>", content)
+        section = content.split('id="problems"')[1].split('id="questions"')[0]
+        self.assertEqual(section.count("<li>"), len(problems))
+        self.assertEqual(
+            section.split("<h3>Still open</h3>")[0].count("<li>"), len(fixed)
+        )
+        self.assertFalse(any(row["your_result"] for row in rows))
+
+
 class JevArticleTests(TestCase):
     def test_seeded_article_is_discoverable_and_uses_trusted_markup(self):
         post = BlogPost.objects.get(slug="jev-ai-model-benchmark")

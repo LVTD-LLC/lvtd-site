@@ -192,6 +192,7 @@ REPOSITORY_ARTICLES = {
     "jev-ai-model-benchmark": "website/articles/jev_ai_model_benchmark.html",
     "seo-ai-agent-case-study": "website/articles/seo_ai_agent_case_study.html",
     "how-long-does-it-take-to-build-an-mvp": "website/articles/mvp_timelines.html",
+    "aeo-audit-example": "website/articles/aeo_audit_example.html",
 }
 
 

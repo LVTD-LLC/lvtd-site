@@ -356,6 +356,7 @@
 .jev-flow ol { list-style: decimal; padding-left: 1.4rem; margin-top: 1rem; }
 .jev-flow li span { display: block; }
 .jev-table-wrap { overflow-x: auto; }
+.jr-next + h3 { margin-top: 2rem; }
 .jev-story table { width: 100%; border-collapse: collapse; font-size: .95rem; }
 .jev-story caption { text-align: left; font-weight: 700; margin-bottom: .5rem; }
 .jev-story th, .jev-story td { padding: .65rem; text-align: left; border-bottom: 1px solid var(--lvtd-border); }
