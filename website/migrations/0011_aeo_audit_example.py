@@ -6,8 +6,8 @@ SLUG = "aeo-audit-example"
 DEFAULTS = {
     "title": "AEO audit example: what we found on our own site",
     "summary": (
-        "We checked all 33 pages of lvtd.dev for AI search. See the nine problems "
-        "we found, what we fixed, and a report you can copy."
+        "We checked the 33 pages in lvtd.dev's sitemap for AI search. See the nine "
+        "problems we found, what we fixed, and a report you can copy."
     ),
     "body": (
         "This article is maintained in the repository at "
