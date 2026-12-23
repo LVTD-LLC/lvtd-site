@@ -1001,3 +1001,24 @@ class DiamondStudyTests(TestCase):
             self.assertContains(response, f"/results/{cut['id']}.obj")
             for key in ("still", "studio", "dome"):
                 self.assertTrue((settings.BASE_DIR / "static" / cut[key]).is_file())
+
+    def test_optics_examples_and_collapsed_methods(self):
+        html = self.client.get(reverse("diamond-study")).content.decode()
+        notes = html.split('<details class="diamond-notes">')[1].split("</details>")[0]
+        self.assertIn("Methods, formulas and verification", notes)
+        self.assertIn("Cut specifications", notes)
+        self.assertIn("PROOFS.md", notes)
+        self.assertEqual(
+            html.count('class="diamond-eq"'), notes.count('class="diamond-eq"')
+        )
+        self.assertIn('id="pavilion"', html)
+        self.assertIn('data-mesh="/static/images/blog/diamonds/round13.json"', html)
+        self.assertEqual(html.count('<col class="cut-label">'), 2)
+        for name in ("reference", "thirteen", "fifteen"):
+            for shadow in (12, 20):
+                self.assertIn(f"/{name}-{shadow}.webp", html)
+        for name in ("sixteen", "hexagon"):
+            for frame in ("before", "after", "change"):
+                self.assertIn(f"/{name}-{frame}.webp", html)
+        for asset in set(re.findall(r'/static/(images/blog/diamonds/[^"]+)', html)):
+            self.assertTrue((settings.BASE_DIR / "static" / asset).is_file(), asset)
