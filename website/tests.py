@@ -961,3 +961,43 @@ class AnalyticsTests(TestCase):
         response = self.client.get(reverse("home"))
         self.assertContains(response, "js/analytics.js")
         self.assertContains(response, 'data-token="phc_test"')
+
+
+@override_settings(SITE_URL="https://lvtd.test")
+class DiamondStudyTests(TestCase):
+    def test_blog_research_and_sitemap_link_to_the_same_study(self):
+        path = reverse("diamond-study")
+        self.assertEqual(path, "/blog/diamond-cut-study/")
+        for route in ("blog-list", "research"):
+            index = self.client.get(reverse(route))
+            self.assertContains(index, f'href="{path}"', count=1)
+            self.assertContains(index, "https://github.com/LVTD-LLC/diamond-optics")
+        self.assertContains(
+            self.client.get(reverse("sitemap")),
+            f"<loc>https://lvtd.test{path}</loc>",
+            count=1,
+        )
+
+    def test_study_includes_data_without_javascript_and_links_to_evidence(self):
+        url = reverse("diamond-study")
+        response = self.client.get(url)
+        self.assertContains(response, f'rel="canonical" href="https://lvtd.test{url}"')
+        self.assertContains(response, "images/blog/diamonds/cover.png", count=3)
+        self.assertContains(response, 'aria-current="location">Blog')
+        self.assertContains(response, "92.41%")
+        self.assertContains(response, "0.3172")
+        self.assertContains(response, "PROOFS.md")
+        self.assertContains(response, "diamond-study.js")
+        scripts = re.findall(
+            r'<script type="application/ld\+json">(.*?)</script>',
+            response.content.decode(),
+            re.S,
+        )
+        self.assertEqual(json.loads(scripts[-1])["url"], f"https://lvtd.test{url}")
+        cuts = response.context["cuts"]
+        self.assertEqual(len(cuts), 8)
+        for cut in cuts:
+            self.assertContains(response, f"/results/{cut['id']}-facets.csv")
+            self.assertContains(response, f"/results/{cut['id']}.obj")
+            for key in ("still", "studio", "dome"):
+                self.assertTrue((settings.BASE_DIR / "static" / cut[key]).is_file())

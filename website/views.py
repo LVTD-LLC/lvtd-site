@@ -32,8 +32,9 @@ PAGE_LASTMOD = {
     "products": "2026-12-12",
     "services": "2026-12-23",
     "games": "2026-12-12",
-    "research": "2026-11-18",
-    "blog-list": "2026-12-12",
+    "research": "2026-12-23",
+    "blog-list": "2026-12-23",
+    "diamond-study": "2026-12-23",
     "ai-steering": "2026-11-18",
     "jev-benchmark": "2026-09-29",
     "media-kit": "2026-12-23",
@@ -80,6 +81,7 @@ def sitemap_xml(request: HttpRequest) -> HttpResponse:
             ("services", "monthly", "0.9"),
             ("games", "weekly", "0.8"),
             ("research", "monthly", "0.7"),
+            ("diamond-study", "monthly", "0.7"),
             ("blog-list", "weekly", "0.7"),
             ("ai-steering", "monthly", "0.7"),
             ("jev-benchmark", "weekly", "0.7"),
@@ -162,6 +164,17 @@ class ProjectDetailView(TemplateView):
 
 class ResearchView(PortfolioView):
     template_name = "website/research.html"
+
+
+class DiamondStudyView(TemplateView):
+    template_name = "website/diamond_study.html"
+    extra_context = {
+        "cuts": json.loads(
+            (Path(__file__).parent / "data" / "diamond_study.json").read_text()
+        ),
+        "share_image": "images/blog/diamonds/cover.png",
+        "share_image_alt": "Simulated round, hexagonal and oval diamond cuts",
+    }
 
 
 class AISteeringView(TemplateView):

@@ -128,6 +128,22 @@
     "overview": "The arcade includes a Russian five-letter word puzzle, a two-player city race, chess against Jev, and a playable version of Conway's Game of Life. Each game opens directly in the browser and has its own controls. The collection and the games are developed together in a public repository."
   },
   {
+    "name": "Which diamond cut returns the most light?",
+    "description": "Tilt eight simulated diamonds and compare brightness and sparkle across five shapes.",
+    "category": "Optics",
+    "links": [
+      {
+        "label": "Study",
+        "route": "diamond-study"
+      },
+      {
+        "label": "Repository",
+        "url": "https://github.com/LVTD-LLC/diamond-optics"
+      }
+    ],
+    "section": "research"
+  },
+  {
     "name": "Jev Benchmark",
     "description": "Compare AI answers head to head and inspect what each answer cost.",
     "category": "AI model benchmark",
