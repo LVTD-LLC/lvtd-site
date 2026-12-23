@@ -346,6 +346,7 @@
 .jev-story ul { list-style: disc; padding-left: 1.4rem; }
 .jev-story li + li { margin-top: .75rem; }
 .jev-story code { overflow-wrap: anywhere; }
+.jev-story .btn { white-space: normal; line-height: 1.35; text-align: center; }
 .jev-snapshot, .jev-chart, .jev-flow { border: 1px solid var(--lvtd-border); border-radius: .75rem; padding: 1.25rem; background: var(--lvtd-panel); }
 .jev-label, .jev-story figcaption { font-weight: 700; }
 .jev-snapshot dl { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 1rem; margin: 1rem 0; }
@@ -457,6 +458,8 @@
 .index-intro { position:relative; display:flex; align-items:center; min-height:clamp(150px,20vw,230px); overflow:hidden; isolation:isolate; }
 .index-intro h1 { font-size:clamp(48px,7.3vw,88px); letter-spacing:-.057em; }
 .index-intro::after { content:""; position:absolute; inset:0 0 0 auto; width:36%; background:var(--motif) center / contain no-repeat; opacity:.22; z-index:-1; mask-image:linear-gradient(100deg,transparent,#000 38%,#000 78%,transparent); }
+.index-lead { max-width:62ch; margin-bottom:28px; color:var(--lvtd-muted); font-size:17px; line-height:1.6; }
+.index-lead a { text-decoration:underline; text-underline-offset:3px; }
 .motif-tiles { --motif:url("../images/prints/tiles.svg"); }
 .motif-checks { --motif:url("../images/prints/checks.svg"); }
 .motif-orbits { --motif:url("../images/prints/orbits.svg"); }

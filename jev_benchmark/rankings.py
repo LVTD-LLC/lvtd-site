@@ -23,7 +23,19 @@ def leaderboard():
             left__model__in=models,
             right__model__in=models,
             status="complete",
-        ).select_related("left__model", "right__model")
+        )
+        .select_related("left__model", "right__model")
+        # Every answer appears in dozens of pairs. Its text and raw payloads are
+        # megabytes that no ranking or page reads from here.
+        .defer(
+            "request",
+            "left__text",
+            "left__request",
+            "left__response",
+            "right__text",
+            "right__request",
+            "right__response",
+        )
     )
     sections = []
     for question in questions:

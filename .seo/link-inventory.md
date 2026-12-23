@@ -7,7 +7,7 @@ Repository routes and content seeds inspected 2026-09-28. Verify public response
 | URL | Title / anchor candidate |
 |---|---|
 | / | LVTD product engineering and projects |
-| /projects/ | Projects and apps |
+| /products/ | Products, games, and client work (/projects/ redirects here) |
 | /games/ | Browser games |
 | /research/ | Studies and references |
 | /blog/ | LVTD working notes |

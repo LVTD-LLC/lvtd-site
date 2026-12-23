@@ -25,6 +25,23 @@ PROJECTS = {
     if entry["section"] in ("active", "client")
 }
 
+# The day a page's own content last changed. Update the date with the content;
+# search engines ignore dates that don't match what they find on the page.
+PAGE_LASTMOD = {
+    "home": "2026-12-23",
+    "products": "2026-12-12",
+    "services": "2026-12-23",
+    "games": "2026-12-12",
+    "research": "2026-11-18",
+    "blog-list": "2026-12-12",
+    "ai-steering": "2026-11-18",
+    "jev-benchmark": "2026-09-29",
+    "media-kit": "2026-12-23",
+    "terms-of-service": "2026-11-18",
+    "privacy-policy": "2026-12-22",
+    "project-detail": "2026-11-18",
+}
+
 
 def _absolute_url(path: str) -> str:
     return f"{settings.SITE_URL}{path}"
@@ -46,24 +63,35 @@ def sitemap_xml(request: HttpRequest) -> HttpResponse:
         "urlset", xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
     )
 
+    posts = list(BlogPost.objects.filter(is_published=True))
+    latest_post = max((post.updated_at for post in posts), default=None)
     static_urls = [
-        (reverse("home"), settings.SITE_LASTMOD, "weekly", "1.0"),
-        (reverse("products"), settings.SITE_LASTMOD, "weekly", "0.9"),
-        (reverse("services"), "2026-12-23", "monthly", "0.9"),
-        (reverse("games"), settings.SITE_LASTMOD, "weekly", "0.8"),
-        (reverse("projects"), settings.SITE_LASTMOD, "monthly", "0.8"),
-        (reverse("research"), settings.SITE_LASTMOD, "monthly", "0.7"),
-        (reverse("blog-list"), settings.SITE_LASTMOD, "weekly", "0.7"),
-        (reverse("ai-steering"), settings.SITE_LASTMOD, "monthly", "0.7"),
-        (reverse("jev-benchmark"), settings.SITE_LASTMOD, "weekly", "0.7"),
-        (reverse("media-kit"), settings.SITE_LASTMOD, "yearly", "0.3"),
-        (reverse("terms-of-service"), settings.SITE_LASTMOD, "yearly", "0.3"),
-        (reverse("privacy-policy"), settings.SITE_LASTMOD, "yearly", "0.3"),
+        (
+            reverse(name),
+            latest_post.date().isoformat()
+            if name == "blog-list" and latest_post
+            else PAGE_LASTMOD[name],
+            changefreq,
+            priority,
+        )
+        for name, changefreq, priority in (
+            ("home", "weekly", "1.0"),
+            ("products", "weekly", "0.9"),
+            ("services", "monthly", "0.9"),
+            ("games", "weekly", "0.8"),
+            ("research", "monthly", "0.7"),
+            ("blog-list", "weekly", "0.7"),
+            ("ai-steering", "monthly", "0.7"),
+            ("jev-benchmark", "weekly", "0.7"),
+            ("media-kit", "yearly", "0.3"),
+            ("terms-of-service", "yearly", "0.3"),
+            ("privacy-policy", "yearly", "0.3"),
+        )
     ]
     static_urls.extend(
         (
             reverse("project-detail", args=[slug]),
-            settings.SITE_LASTMOD,
+            PAGE_LASTMOD["project-detail"],
             "monthly",
             "0.6",
         )
@@ -76,7 +104,7 @@ def sitemap_xml(request: HttpRequest) -> HttpResponse:
         ElementTree.SubElement(url, "changefreq").text = changefreq
         ElementTree.SubElement(url, "priority").text = priority
 
-    for post in BlogPost.objects.filter(is_published=True):
+    for post in posts:
         url = ElementTree.SubElement(urlset, "url")
         ElementTree.SubElement(url, "loc").text = _absolute_url(
             reverse("blog-detail", kwargs={"slug": post.slug})
@@ -120,10 +148,6 @@ class ProductsView(PortfolioView):
 
 class ServicesView(TemplateView):
     template_name = "website/services.html"
-
-
-class ProjectsView(PortfolioView):
-    template_name = "website/projects.html"
 
 
 class ProjectDetailView(TemplateView):
