@@ -224,10 +224,6 @@
       {
         "label": "Website",
         "route": "ai-steering"
-      },
-      {
-        "label": "Repository",
-        "url": "https://github.com/LVTD-LLC/ai-steering"
       }
     ],
     "section": "research"

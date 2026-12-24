@@ -17,7 +17,7 @@ Repository routes and content seeds inspected 2026-09-28. Verify public response
 | URL | Title / anchor candidate |
 |---|---|
 | /jev-benchmark | Jev benchmark; live model results; compare the answers |
-| /ai-steering | AI steering catalog; reusable agent instructions |
+| /ai-steering | AI steering files; which files each coding agent reads; how we write instructions for coding agents. Linked from /services/ and /research/ |
 
 The benchmark canonical route has no trailing slash. The misspelled `/jev-benchamrk` is only a legacy redirect; never use it as the preferred link.
 

@@ -11,6 +11,8 @@ Claims the public site may make, with their source. Recheck a dated claim before
 | First versions of CiteGuild, Rowset, PGSandbox, Browse Awesome, SavedTrail, and TastefulKit were ready within two days of the first commit; the first big change came on day 1 to 60 | static/data/mvp-timelines.csv, from public commits, pull requests, and deployment runs | 2026-12-23 |
 | Rasul Kireev founded and runs LVTD | Organization data in website/templates/website/base.html, /services/ | 2026-12-23 |
 | The December 23, 2026 audit of lvtd.dev covered 33 pages and found nine problems; seven were fixed that day | static/data/aeo-audit-example.csv, pull request 56 | 2026-12-23 |
+| On December 24, 2026, 30 active public LVTD repositories (no archives or forks) had 19 AGENTS.md, 12 DESIGN.md, 9 PRODUCT.md, 9 CLAUDE.md, and 8 TECH.md files in the root; 9 AGENTS.md files were over 200 lines and 6 over 32 KiB; 8 CLAUDE.md files only mentioned AGENTS.md and one was a symlink | GitHub API survey of default branches | 2026-12-24 |
+| Which files each coding agent reads | The documentation linked in each row of the /ai-steering table | 2026-12-24 |
 
 ## Do not claim
 

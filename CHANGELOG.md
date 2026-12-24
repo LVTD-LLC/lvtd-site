@@ -1,5 +1,13 @@
 # Changelog
 
+## 2026-12-24 - AI steering guide
+
+- Show which steering files Claude Code, Codex, Kiro, Copilot, Cursor, and Gemini CLI read, and answer common questions about Claude Code, skills, and which files to write first.
+- Replace or remove six dead links in the catalog and update ones that moved.
+- Remove the skill install commands and repository links: that repository is private, so they no longer worked.
+- Link the guide from the Services page.
+- Import `AGENTS.md` from this repository's `CLAUDE.md`, so Claude Code always loads it.
+
 ## 2026-12-23 - AEO audit example
 
 - Publish the audit behind today's site fixes: nine problems, buyer questions, steps for auditing another site, and a downloadable report.

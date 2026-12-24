@@ -1,25 +1,56 @@
 {% extends "website/base.html" %}
 {% load static %}
-{% block title %}AI Steering Files - Repository Context for Coding Agents | LVTD{% endblock %}
-{% block description %}Choose the right repository context for coding agents. Explore 11 steering file patterns, practical guidance, references, examples, and an installable skill.{% endblock %}
-{% block og_title %}AI Steering Files | LVTD{% endblock %}
-{% block og_description %}A practical catalog of repository context files for coding agents, with references, examples, and an installable skill.{% endblock %}
-{% block twitter_title %}AI Steering Files | LVTD{% endblock %}
-{% block twitter_description %}A practical catalog of repository context files for coding agents, with references, examples, and an installable skill.{% endblock %}
+{% block title %}AI Steering Files: What Each Coding Agent Reads | LVTD{% endblock %}
+{% block description %}Which steering files Claude Code, Codex, Kiro, Copilot, Cursor, and Gemini CLI load, and what to put in each. Checked against their docs in December 2026.{% endblock %}
+{% block og_title %}AI Steering Files: What Each Coding Agent Reads{% endblock %}
+{% block og_description %}Which steering files each coding agent loads, what to put in them, and examples to copy from.{% endblock %}
+{% block twitter_title %}AI Steering Files: What Each Coding Agent Reads{% endblock %}
+{% block twitter_description %}Which steering files each coding agent loads, what to put in them, and examples to copy from.{% endblock %}
 {% block structured_data %}
   {{ block.super }}
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"CollectionPage","name":"AI Steering Files","url":"{{ canonical_url }}","description":"Repository context guidance for AI coding agents."}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"CollectionPage","name":"AI Steering Files","url":"{{ canonical_url }}","description":"Which steering files each AI coding agent loads, and what to put in them.","dateModified":"2026-12-24","publisher":{"@type":"Organization","name":"LVTD","url":"{{ site_url }}/"}}</script>
 {% endblock %}
 {% block content %}
   <section class="py-12 sm:py-16">
     <a class="text-sm muted underline" href="{% url 'research' %}">Research</a>
-    <h1 class="mt-4 max-w-4xl text-4xl font-bold tracking-tight sm:text-5xl">AI Steering</h1>
-    <p class="hero-text mt-5">Choose the right files for your repository. Explore what belongs in each one, when to use it, and examples worth studying.</p>
+    <h1 class="mt-4 max-w-4xl text-4xl font-bold tracking-tight sm:text-5xl">AI steering files</h1>
+    <p class="hero-text mt-5">Steering files are Markdown files that tell a coding agent how to work in your repository: what the product does, which commands to run, and what needs your approval. Each agent looks for different file names.</p>
     <div class="hero-actions">
-      <a class="btn btn-primary" href="#catalog">Browse the catalog</a>
-      <a class="btn btn-secondary" href="#install">Install the skill</a>
-      <a class="btn btn-secondary" href="{{ catalog.links.repo }}">GitHub repository</a>
+      <a class="btn btn-primary" href="#agents">See what each agent reads</a>
+      <a class="btn btn-secondary" href="#catalog">Browse the catalog</a>
     </div>
+  </section>
+  <section id="agents" class="steering-guide" aria-labelledby="agents-title">
+    <h2 id="agents-title">Which steering files each agent reads</h2>
+    <p>For most repositories, start with one <code>AGENTS.md</code> in the root. Claude Code, Codex, Kiro, Cursor, and Copilot's cloud agent can all read it. Gemini CLI needs one setting.</p>
+    <div class="steering-table" tabindex="0" role="region" aria-labelledby="agents-title">
+      <table>
+        <thead><tr><th scope="col">Agent</th><th scope="col">Reads by default</th><th scope="col">For part of the repository</th></tr></thead>
+        <tbody>
+          <tr><th scope="row"><a href="https://code.claude.com/docs/en/memory">Claude Code</a></th><td><code>CLAUDE.md</code>. It reads <code>AGENTS.md</code> instead when there is no project <code>CLAUDE.md</code> or <code>CLAUDE.local.md</code> in the working directory or above it (version 2.1.277 or later).</td><td><code>.claude/rules/*.md</code> with a <code>paths</code> field</td></tr>
+          <tr><th scope="row"><a href="https://learn.chatgpt.com/docs/agent-configuration/agents-md">Codex</a></th><td><code>AGENTS.md</code>, from the project root down to the working directory. By default it stops adding files at 32 KiB in total.</td><td>An <code>AGENTS.md</code> or <code>AGENTS.override.md</code> in a subdirectory, when you start Codex in or below it</td></tr>
+          <tr><th scope="row"><a href="https://kiro.dev/docs/steering/">Kiro</a></th><td><code>.kiro/steering/*.md</code> and <code>AGENTS.md</code></td><td>A steering file with <code>inclusion: fileMatch</code> and a <code>fileMatchPattern</code>, or an <code>AGENTS.md</code> in a subdirectory</td></tr>
+          <tr><th scope="row"><a href="https://docs.github.com/en/copilot/reference/custom-instructions-support">GitHub Copilot cloud agent</a></th><td><code>.github/copilot-instructions.md</code>, plus <code>AGENTS.md</code>, <code>CLAUDE.md</code>, or <code>GEMINI.md</code>. Support varies across other Copilot features.</td><td><code>.github/instructions/*.instructions.md</code> with an <a href="https://docs.github.com/en/copilot/how-tos/copilot-on-github/customize-copilot/add-custom-instructions/add-repository-instructions"><code>applyTo</code> field</a></td></tr>
+          <tr><th scope="row"><a href="https://docs.grok.com/build/agents-window/rules">Cursor</a></th><td><code>.cursor/rules/*.mdc</code> and <code>AGENTS.md</code>. Cursor's rules page now redirects to the Grok Build docs, which describe both.</td><td>A rule with a <code>globs</code> field, or an <code>AGENTS.md</code> in a subdirectory</td></tr>
+          <tr><th scope="row"><a href="https://github.com/google-gemini/gemini-cli/blob/main/docs/cli/gemini-md.md">Gemini CLI</a></th><td><code>GEMINI.md</code>. To use <code>AGENTS.md</code>, add it to <code>context.fileName</code> in <code>settings.json</code>.</td><td>A <code>GEMINI.md</code> in a subdirectory</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="steering-note">Checked against each tool's documentation on December 24, 2026.</p>
+
+    <h2 id="claude-code">Does Claude Code have steering files?</h2>
+    <p>Yes, under other names. "Steering files" is Kiro's term. In Claude Code, the same job is done by <code>CLAUDE.md</code> and the files in <code>.claude/rules/</code>.</p>
+    <p>If you keep both <code>CLAUDE.md</code> and <code>AGENTS.md</code>, connect them. By default Claude Code loads only <code>CLAUDE.md</code>, so a sentence such as "Read AGENTS.md" works only if Claude decides to open the file. If <code>CLAUDE.md</code> has nothing else in it, delete it. Otherwise, import the file so it always loads:</p>
+    <pre class="steering-command"><code>@AGENTS.md</code></pre>
+    <p>We got this wrong ourselves. On December 24, 2026, nine of LVTD's 30 public repositories (not counting archives and forks) had a <code>CLAUDE.md</code>. Eight only mentioned <code>AGENTS.md</code> in words, and one was a symlink to it, which also works. We have switched <a href="https://github.com/LVTD-LLC/lvtd-site/blob/main/CLAUDE.md">this site's file</a> to the import.</p>
+
+    <h2 id="skills">Steering files or skills?</h2>
+    <p>Use a steering file for facts and rules the agent needs in most sessions, such as the test command or a folder it must not touch. Use a <a href="https://code.claude.com/docs/en/skills">skill</a> for a procedure it needs now and then, such as a release checklist. A steering file usually loads at the start of every session. A skill's full text loads only when it is used.</p>
+
+    <h2 id="start">Which files to write first</h2>
+    <p>Write <code>AGENTS.md</code> first, and add another file when one topic outgrows it. In our 30 repositories, 19 have an <code>AGENTS.md</code>, 12 a <code>DESIGN.md</code>, nine a <code>PRODUCT.md</code>, and eight a <code>TECH.md</code>. No agent in the table loads those extra files from the repository root on its own, so list them in <code>AGENTS.md</code> and say when to read each one. Kiro loads them if you put them in <code>.kiro/steering/</code>.</p>
+    <p>Keep the main file short. Claude Code's documentation suggests fewer than 200 lines per <code>CLAUDE.md</code>, because longer files use more context and are followed less reliably. Nine of our 19 <code>AGENTS.md</code> files are longer than that. Six are also over Codex's 32 KiB default, so Codex would not read them in full without a settings change. We have trimming to do.</p>
+    <p>For what these files look like in use, read about <a href="{% url 'blog-detail' 'seo-ai-agent-case-study' %}">the SEO agent that works across our sites</a>.</p>
   </section>
   <section id="catalog" class="steering-catalog pb-16" aria-label="Steering file catalog">
     <aside class="steering-index">
@@ -33,7 +64,6 @@
           </ul>
         {% endfor %}
       </nav>
-      <a class="mt-6 inline-block text-sm underline muted" href="{{ catalog.links.readme }}">Text version on GitHub</a>
     </aside>
     <div class="min-w-0">
       <div class="mb-8" id="steering-filter" hidden>
@@ -63,15 +93,6 @@
       </div>
       <p id="steering-empty" class="surface-muted p-6" hidden>No matching files. Try commands, product, structure, or an assistant name.</p>
     </div>
-  </section>
-  <section id="install" class="surface-muted p-6 sm:p-10 mb-16">
-    <h2 class="mt-3 text-3xl font-bold">Install the catalog as an agent skill.</h2>
-    <p class="mt-4 max-w-3xl muted">The skill helps an agent choose, write, and audit steering files without copying this catalog into every repository.</p>
-    <h3 class="mt-6 font-semibold">Skills CLI</h3>
-    <pre class="steering-command"><code>{{ catalog.install.skillsCliCommand }}</code></pre>
-    <h3 class="mt-6 font-semibold">GitHub CLI</h3>
-    <pre class="steering-command"><code>{{ catalog.install.githubCliCommand }}</code></pre>
-    <a class="mt-6 inline-block underline" href="{{ catalog.links.skill }}">Read the skill source</a>
   </section>
   <script src="{% static 'js/ai-steering.js' %}" defer></script>
 {% endblock %}

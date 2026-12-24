@@ -266,6 +266,17 @@
 }
 
 @layer components {
+  .steering-guide { max-width: 56rem; padding-bottom: 3rem; }
+  .steering-guide h2 { margin-top: 3rem; font-size: 1.5rem; line-height: 1.3; font-weight: 700; scroll-margin-top: 2rem; }
+  .steering-guide h2:first-child { margin-top: 0; }
+  .steering-guide p { margin-top: 1rem; max-width: 44rem; line-height: 1.7; }
+  .steering-guide a { text-decoration: underline; text-underline-offset: 3px; }
+  .steering-guide code { overflow-wrap: anywhere; font-size: .9em; }
+  .steering-guide .steering-note { color: var(--lvtd-muted); font-size: .875rem; }
+  .steering-table { margin-top: 1.5rem; overflow-x: auto; }
+  .steering-table table { width: 100%; min-width: 42rem; border-collapse: collapse; font-size: .95rem; line-height: 1.6; }
+  .steering-table th, .steering-table td { padding: .75rem 1rem .75rem 0; text-align: left; vertical-align: top; border-bottom: 1px solid var(--lvtd-border); }
+  .steering-table tbody th { width: 9rem; font-weight: 600; }
   .steering-catalog { display: grid; grid-template-columns: 16rem minmax(0, 1fr); gap: 3rem; align-items: start; }
   .steering-index { position: sticky; top: 2rem; }
   .steering-entry { border-top: 1px solid var(--lvtd-border); padding-block: 2rem; scroll-margin-top: 2rem; }

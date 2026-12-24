@@ -123,10 +123,11 @@ For a new public service or product page:
 
 ## AI Steering Catalog
 
-`website/data/ai_steering.json` is the checked-in catalog snapshot used by
-`ai_steering.html`. The source remains `LVTD-LLC/ai-steering` at
-`src/data/steering-data.js`; its `npm run export:catalog` command emits this JSON.
-After catalog edits, export a fresh snapshot here and run the page tests.
+`website/data/ai_steering.json` is the catalog shown by `ai_steering.html`. Edit it
+here: its old source, `LVTD-LLC/ai-steering`, is archived and private.
+The guide above the catalog lives in the template. When either changes, recheck the
+linked tool documentation, then update the "Checked" date, the page's `dateModified`,
+and `PAGE_LASTMOD`.
 The LVTD page has no runtime dependency on GitHub or the old standalone site.
 
 ## Jev Benchmark experiment
