@@ -1,8 +1,9 @@
 # Claude Instructions
 
+@AGENTS.md
+
 Read these shared steering files before making substantial changes:
 
-- `AGENTS.md`
 - `PRODUCT.md`
 - `VISION.md`
 - `TECH.md`

@@ -31,11 +31,11 @@
             },
             {
               "label": "OpenAI Codex guide",
-              "href": "https://developers.openai.com/codex/guides/agents-md"
+              "href": "https://learn.chatgpt.com/docs/agent-configuration/agents-md"
             },
             {
               "label": "How to write a great AGENTS.md",
-              "href": "https://github.blog/ai-and-ml/github-copilot/how-to-write-a-great-agents-md-lessons-from-over-2500-repositories/"
+              "href": "https://blog.github.com/ai-and-ml/github-copilot/how-to-write-a-great-agents-md-lessons-from-over-2500-repositories/"
             },
             {
               "label": "How to write good AGENTS.md files",
@@ -65,7 +65,7 @@
             }
           ],
           "slug": "agents-md",
-          "moreExamples": "https://awesome.lvtd.dev/?has_file=AGENTS.md"
+          "moreExamples": "https://browseawesome.com/repos/?has_file=AGENTS.md"
         },
         {
           "name": "PRODUCT.md",
@@ -104,12 +104,8 @@
           ],
           "greatExamples": [
             {
-              "label": "Rybbit PRODUCT.md",
-              "href": "https://github.com/rybbit-io/rybbit/blob/master/PRODUCT.md"
-            },
-            {
-              "label": "Twenty PRODUCT.md",
-              "href": "https://github.com/twentyhq/twenty/blob/main/PRODUCT.md"
+              "label": "Rowset PRODUCT.md",
+              "href": "https://github.com/LVTD-LLC/rowset/blob/main/PRODUCT.md"
             },
             {
               "label": "paperclip PRODUCT.md",
@@ -125,7 +121,7 @@
             }
           ],
           "slug": "product-md",
-          "moreExamples": "https://awesome.lvtd.dev/?has_file=PRODUCT.md"
+          "moreExamples": "https://browseawesome.com/repos/?has_file=PRODUCT.md"
         },
         {
           "name": "ANALYTICS.md",
@@ -167,11 +163,11 @@
             },
             {
               "label": "Hook0 ANALYTICS.md",
-              "href": "https://github.com/hook0/hook0/blob/main/ANALYTICS.md"
+              "href": "https://github.com/hook0/hook0/blob/master/ANALYTICS.md"
             }
           ],
           "slug": "analytics-md",
-          "moreExamples": "https://awesome.lvtd.dev/?has_file=ANALYTICS.md"
+          "moreExamples": "https://browseawesome.com/repos/?has_file=ANALYTICS.md"
         },
         {
           "name": "TECH.md",
@@ -210,8 +206,8 @@
           ],
           "greatExamples": [
             {
-              "label": "sample-kiro-cli sdk verification steering",
-              "href": "https://github.com/aws-samples/sample-kiro-cli-multiagent-development/blob/main/steering/sdk-verification.md"
+              "label": "sample-kiro-cli dependency versions steering",
+              "href": "https://github.com/aws-samples/sample-kiro-cli-multiagent-development/blob/main/steering/dependency-versions.md"
             },
             {
               "label": "moai-adk",
@@ -223,7 +219,7 @@
             }
           ],
           "slug": "tech-md",
-          "moreExamples": "https://awesome.lvtd.dev/?has_file=TECH.md"
+          "moreExamples": "https://browseawesome.com/repos/?has_file=TECH.md"
         },
         {
           "name": "STRUCTURE.md",
@@ -275,7 +271,7 @@
             }
           ],
           "slug": "structure-md",
-          "moreExamples": "https://awesome.lvtd.dev/?has_file=STRUCTURE.md"
+          "moreExamples": "https://browseawesome.com/repos/?has_file=STRUCTURE.md"
         },
         {
           "name": "VISION.md",
@@ -325,8 +321,8 @@
               "href": "https://github.com/openclaw/clawhub/blob/main/VISION.md"
             },
             {
-              "label": "sprout VISION.md",
-              "href": "https://github.com/block/sprout/blob/main/VISION.md"
+              "label": "buzz VISION.md",
+              "href": "https://github.com/block/buzz/blob/main/VISION.md"
             },
             {
               "label": "gsd-2 VISION.md",
@@ -334,7 +330,7 @@
             }
           ],
           "slug": "vision-md",
-          "moreExamples": "https://awesome.lvtd.dev/?has_file=VISION.md"
+          "moreExamples": "https://browseawesome.com/repos/?has_file=VISION.md"
         },
         {
           "name": "DESIGN.md",
@@ -395,7 +391,7 @@
             }
           ],
           "slug": "design-md",
-          "moreExamples": "https://awesome.lvtd.dev/?has_file=DESIGN.md"
+          "moreExamples": "https://browseawesome.com/repos/?has_file=DESIGN.md"
         }
       ]
     },
@@ -425,15 +421,15 @@
           "usefulResources": [
             {
               "label": "Claude Code overview",
-              "href": "https://docs.anthropic.com/en/docs/claude-code/overview"
+              "href": "https://code.claude.com/docs/en/overview"
             },
             {
               "label": "Claude Code memory",
-              "href": "https://docs.anthropic.com/en/docs/claude-code/memory"
+              "href": "https://code.claude.com/docs/en/memory"
             },
             {
               "label": "Claude Code GitHub Actions",
-              "href": "https://docs.anthropic.com/en/docs/claude-code/github-actions"
+              "href": "https://code.claude.com/docs/en/github-actions"
             },
             {
               "label": "Anthropic issue #10286",
@@ -459,7 +455,7 @@
             }
           ],
           "slug": "claude-md",
-          "moreExamples": "https://awesome.lvtd.dev/?has_file=CLAUDE.md"
+          "moreExamples": "https://browseawesome.com/repos/?has_file=CLAUDE.md"
         },
         {
           "name": "GEMINI.md",
@@ -506,7 +502,7 @@
             }
           ],
           "slug": "gemini-md",
-          "moreExamples": "https://awesome.lvtd.dev/?has_file=GEMINI.md"
+          "moreExamples": "https://browseawesome.com/repos/?has_file=GEMINI.md"
         },
         {
           "name": ".github/copilot-instructions.md",
@@ -527,7 +523,7 @@
           "usefulResources": [
             {
               "label": "GitHub Copilot custom instructions",
-              "href": "https://docs.github.com/copilot/customizing-copilot/adding-custom-instructions-for-github-copilot"
+              "href": "https://docs.github.com/en/copilot/how-tos/copilot-on-github/customize-copilot/add-custom-instructions/add-repository-instructions"
             },
             {
               "label": "Copilot CLI custom instructions",
@@ -535,7 +531,7 @@
             },
             {
               "label": "Copilot reference",
-              "href": "https://docs.github.com/copilot/reference/custom-instructions-support"
+              "href": "https://docs.github.com/en/copilot/reference/custom-instructions-support"
             },
             {
               "label": "Awesome Copilot",
@@ -546,10 +542,6 @@
             {
               "label": "VS Code Copilot instructions",
               "href": "https://github.com/microsoft/vscode/blob/main/.github/copilot-instructions.md"
-            },
-            {
-              "label": "GitHub Copilot SDK instructions",
-              "href": "https://github.com/github/copilot-sdk/blob/main/.github/copilot-instructions.md"
             },
             {
               "label": "github/awesome-copilot",
@@ -565,7 +557,7 @@
             }
           ],
           "slug": "github-copilot-instructions-md",
-          "moreExamples": "https://awesome.lvtd.dev/?has_file=.github%2Fcopilot-instructions.md"
+          "moreExamples": "https://browseawesome.com/repos/?has_file=.github%2Fcopilot-instructions.md"
         },
         {
           "name": ".cursor/rules/*.mdc",
@@ -585,8 +577,8 @@
           ],
           "usefulResources": [
             {
-              "label": "Cursor rules docs",
-              "href": "https://cursor.com/docs/rules"
+              "label": "Cursor rules docs (now under Grok Build)",
+              "href": "https://docs.grok.com/build/agents-window/rules"
             },
             {
               "label": "Deep dive into Cursor rules",
@@ -611,30 +603,14 @@
               "href": "https://github.com/PatrickJS/awesome-cursorrules/blob/main/rules/java-springboot-jpa-cursorrules-prompt-file.mdc"
             },
             {
-              "label": "myAgentic-IT-Project-team README",
-              "href": "https://github.com/RobertAgterhuis/myAgentic-IT-Project-team/blob/main/.github/docs/README.md"
+              "label": "PGSandbox database rule",
+              "href": "https://github.com/LVTD-LLC/pgsandbox/blob/main/.cursor/rules/database.mdc"
             }
           ],
           "slug": "cursor-rules-mdc",
-          "moreExamples": "https://awesome.lvtd.dev/?q=.cursor%2Frules%2F*.mdc"
+          "moreExamples": "https://browseawesome.com/repos/?q=.cursor%2Frules%2F*.mdc"
         }
       ]
     }
-  ],
-  "links": {
-    "repo": "https://github.com/LVTD-LLC/ai-steering",
-    "awesomeRepoSearch": "https://awesome.lvtd.dev",
-    "readme": "https://github.com/LVTD-LLC/ai-steering/blob/main/README.md",
-    "site": "https://lvtd.dev/ai-steering",
-    "source": "https://github.com/LVTD-LLC/ai-steering/blob/main/src/data/steering-data.js",
-    "skill": "https://github.com/LVTD-LLC/ai-steering/blob/main/skills/ai-steering-files/SKILL.md",
-    "skillsCli": "https://www.skills.sh/docs/cli",
-    "ghSkill": "https://cli.github.com/manual/gh_skill_install"
-  },
-  "install": {
-    "name": "ai-steering-files",
-    "sourcePath": "skills/ai-steering-files/SKILL.md",
-    "skillsCliCommand": "npx skills add LVTD-LLC/ai-steering",
-    "githubCliCommand": "gh skill install LVTD-LLC/ai-steering ai-steering-files --agent codex --scope user"
-  }
+  ]
 }

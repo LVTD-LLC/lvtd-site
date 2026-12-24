@@ -224,7 +224,7 @@ class ResearchPageTests(TestCase):
         self.assertContains(response, ">AI Steering</a>")
         self.assertContains(response, f'href="{reverse("jev-benchmark")}"')
         self.assertContains(response, f'href="{reverse("ai-steering")}"')
-        self.assertContains(response, "https://github.com/LVTD-LLC/ai-steering")
+        self.assertNotContains(response, "LVTD-LLC/ai-steering")
         self.assertContains(response, "https://github.com/LVTD-LLC/lvtd-site")
         self.assertContains(response, "https://lvtd.test/research/")
         blog = self.client.get(reverse("blog-list"))
@@ -683,7 +683,7 @@ class StripeWebhookTests(TestCase):
 
 class AISteeringTests(TestCase):
     @override_settings(SITE_URL="https://lvtd.test")
-    def test_catalog_preserves_guides_links_and_installation(self):
+    def test_catalog_preserves_guides_and_links(self):
         response = self.client.get(reverse("ai-steering"))
         self.assertEqual(response.status_code, 200)
         self.assertContains(response, 'href="https://lvtd.test/ai-steering"')
@@ -696,9 +696,25 @@ class AISteeringTests(TestCase):
                 self.assertContains(response, resource["name"])
                 for link in resource["usefulResources"] + resource["greatExamples"]:
                     self.assertContains(response, link["href"])
-        self.assertContains(response, "npx skills add LVTD-LLC/ai-steering")
-        self.assertContains(response, "gh skill install LVTD-LLC/ai-steering")
+        self.assertNotContains(response, "LVTD-LLC/ai-steering")
         self.assertNotContains(response, "https://ai-steering.lvtd.dev")
+
+    def test_guide_lists_what_each_agent_reads(self):
+        response = self.client.get(reverse("ai-steering"))
+        self.assertContains(
+            response, "<title>AI Steering Files: What Each Coding Agent Reads | LVTD"
+        )
+        for agent in (
+            "Claude Code",
+            "Codex",
+            "Kiro",
+            "GitHub Copilot cloud agent",
+            "Cursor",
+            "Gemini CLI",
+        ):
+            self.assertContains(response, f">{agent}</a></th>")
+        self.assertContains(response, '"dateModified":"2026-12-24"')
+        self.assertContains(self.client.get(reverse("services")), 'href="/ai-steering"')
 
     def test_slash_variant_redirects_to_canonical_path(self):
         self.assertRedirects(
