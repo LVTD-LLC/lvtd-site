@@ -214,7 +214,8 @@
     "logo": "images/projects/citeguild.svg",
     "section": "active",
     "slug": "citeguild",
-    "overview": "Publishers make their articles discoverable to writing agents. An agent working on a draft can search by subject, read a matching excerpt, and follow the original link to check whether it supports the passage. The search is available through MCP, a command-line tool, and an API."
+    "overview": "Publishers make their articles discoverable to writing agents. An agent working on a draft can search by subject, read a matching excerpt, and follow the original link to check whether it supports the passage. The search is available through MCP and an API.",
+    "updated": "2026-12-25"
   },
   {
     "name": "AI Steering",

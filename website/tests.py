@@ -824,6 +824,46 @@ class MvpTimelineArticleTests(TestCase):
             self.assertIn(row["first_big_change_evidence"], content)
 
 
+class MvpScopeArticleTests(TestCase):
+    url = "/blog/mvp-scope-example/"
+
+    def test_article_is_discoverable_and_credited_to_the_studio(self):
+        response = self.client.get(self.url)
+        self.assertTemplateUsed(response, "website/articles/mvp_scope_example.html")
+        self.assertContains(response, "&middot; LVTD</p>")
+        for source in ("blog-list", "sitemap", "services"):
+            self.assertContains(self.client.get(reverse(source)), self.url)
+        self.assertContains(self.client.get(MvpTimelineArticleTests.url), self.url)
+
+    def test_section_links_have_targets(self):
+        content = self.client.get(self.url).content.decode()
+        targets = re.findall(r'href="#([\w-]+)"', content)
+        self.assertIn("template", targets)
+        for target in targets:
+            self.assertIn(f'id="{target}"', content)
+
+    def test_published_counts_match_the_lists(self):
+        content = self.client.get(self.url).content.decode()
+        items = content.split('id="scope-items"')[1].split("</ul>")[0]
+        labels = re.findall(r'<span class="jr-task-name">(.*?)</span>', items)
+        kept = labels.count("Kept")
+        self.assertEqual((len(labels), kept), (10, 6))
+        self.assertIn(f"<strong>{kept} of {len(labels)}</strong>", content)
+        self.assertIn(
+            f"<strong>{len(labels) - kept} of {len(labels)}</strong>", content
+        )
+        deferred = content.split('id="deferred-items"')[1].split("</ul>")[0]
+        self.assertEqual(deferred.count("<li>"), 6)
+
+    def test_download_asks_the_same_questions(self):
+        path = settings.BASE_DIR / "static/data/mvp-scope-template.txt"
+        questions = re.findall(r"^\d\. (.+)$", path.read_text(), re.MULTILINE)
+        content = self.client.get(self.url).content.decode()
+        section = content.split('id="template"')[1].split("</ol>")[0]
+        published = re.findall(r"<li><strong>(.*?)</strong>", section)
+        self.assertEqual([title.upper() for title in published], questions)
+
+
 class AeoAuditArticleTests(TestCase):
     url = "/blog/aeo-audit-example/"
 

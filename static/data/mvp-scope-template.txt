@@ -1,0 +1,74 @@
+MVP SCOPE
+
+Product:
+Written by:
+Date:
+
+Try to keep this to one page.
+
+
+1. WHO IS IT FOR, AND WHAT WILL THEY DO WITH IT?
+One sentence.
+
+
+
+
+2. WHAT DO YOU NEED TO LEARN?
+Pick one question the first version should answer.
+
+
+
+
+3. WHICH RESULT WOULD CHANGE YOUR PLAN, AND WHEN WILL YOU CHECK?
+Write these before you build.
+
+Continue if:
+Change course or stop if:
+Check on (date):
+
+
+4. WHAT'S IN?
+Up to ten things a person can do. If a line doesn't help answer
+question 2, move it to question 5.
+
+-
+-
+-
+
+
+5. WHAT'S NOT IN YET?
+Things people are likely to ask for.
+
+-
+-
+-
+
+
+6. WHAT WILL IT NEVER DO?
+Promises to your customers.
+
+-
+-
+
+
+7. WHICH OTHER COMPANIES DOES IT DEPEND ON?
+Payments, email, sign-in, app stores. Say who owns each account.
+
+-
+-
+
+
+8. WHO CAN CHANGE THIS DOCUMENT?
+Name one person. Update the scope in the same change as the product.
+
+
+
+
+FOR A CLIENT PROJECT, ALSO AGREE ON
+
+Budget:
+Deadline:
+Who signs off:
+
+
+Template from LVTD: https://lvtd.dev/blog/mvp-scope-example/
