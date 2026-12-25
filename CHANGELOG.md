@@ -1,5 +1,12 @@
 # Changelog
 
+## 2026-12-25 - MVP scope example
+
+- Publish the scope we wrote for CiteGuild, what happened to its 16 items by December, and a template to download.
+- Link it from the Services page and the MVP timelines article.
+- Remove the command-line tool from CiteGuild's project page: it was retired on December 24.
+- Let a project profile carry its own sitemap date.
+
 ## 2026-12-24 - AI steering guide
 
 - Show which steering files Claude Code, Codex, Kiro, Copilot, Cursor, and Gemini CLI read, and answer common questions about Claude Code, skills, and which files to write first.

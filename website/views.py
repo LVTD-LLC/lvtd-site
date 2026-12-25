@@ -30,10 +30,10 @@ PROJECTS = {
 PAGE_LASTMOD = {
     "home": "2026-12-23",
     "products": "2026-12-12",
-    "services": "2026-12-24",
+    "services": "2026-12-25",
     "games": "2026-12-12",
     "research": "2026-12-24",
-    "blog-list": "2026-12-23",
+    "blog-list": "2026-12-25",
     "diamond-study": "2026-12-23",
     "ai-steering": "2026-12-24",
     "jev-benchmark": "2026-09-29",
@@ -93,11 +93,11 @@ def sitemap_xml(request: HttpRequest) -> HttpResponse:
     static_urls.extend(
         (
             reverse("project-detail", args=[slug]),
-            PAGE_LASTMOD["project-detail"],
+            project.get("updated", PAGE_LASTMOD["project-detail"]),
             "monthly",
             "0.6",
         )
-        for slug in PROJECTS
+        for slug, project in PROJECTS.items()
     )
     for path, lastmod, changefreq, priority in static_urls:
         url = ElementTree.SubElement(urlset, "url")
@@ -206,6 +206,7 @@ REPOSITORY_ARTICLES = {
     "seo-ai-agent-case-study": "website/articles/seo_ai_agent_case_study.html",
     "how-long-does-it-take-to-build-an-mvp": "website/articles/mvp_timelines.html",
     "aeo-audit-example": "website/articles/aeo_audit_example.html",
+    "mvp-scope-example": "website/articles/mvp_scope_example.html",
 }
 
 

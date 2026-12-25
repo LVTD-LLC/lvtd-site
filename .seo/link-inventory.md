@@ -35,6 +35,7 @@ The benchmark canonical route has no trailing slash. The misspelled `/jev-bencha
 | /blog/seo-ai-agent-case-study/ | SEO AI agent case study: 496 pull requests | First-party data study / case study | Added by website migration 0008 on deployment |
 | /blog/how-long-does-it-take-to-build-an-mvp/ | How long does it take to build an MVP? Six real timelines | First-party data study / buyer question | Added by website migration 0009 on deployment |
 | /blog/aeo-audit-example/ | AEO audit example: what we found on our own site | First-party audit / how-to | Added by website migration 0011 on deployment |
+| /blog/mvp-scope-example/ | MVP scope example: a real document and a template | Case study / template | Added by website migration 0012 on deployment |
 
 Inbound surfaces: benchmark introduction, homepage writing preview, and blog index. The article links to the benchmark, all four question pages, and supporting research.
 
@@ -43,6 +44,8 @@ The case study is linked from /services/ (twice) and the blog index.
 The MVP timelines article is linked from /services/ and the blog index. Anchors: how long six of our MVPs took; six MVP timelines; how to estimate your own MVP; what our first versions left out.
 
 The AEO audit example is linked from /services/ and the blog index. Anchors: an AEO audit of this site; our AEO audit example; the audit report.
+
+The MVP scope example is linked from /services/, the MVP timelines article, and the blog index. Anchors: the scope we wrote for one of them; CiteGuild's full scope; an MVP scope template.
 
 ## Anchor variations for the benchmark article
 

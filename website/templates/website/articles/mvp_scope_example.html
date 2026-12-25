@@ -1,0 +1,75 @@
+{% extends "website/blog_detail.html" %}
+{% load static %}
+{% block article_author %}{
+        "@type": "Organization",
+        "name": "LVTD",
+        "url": "{{ site_url }}/"
+      }{% endblock %}
+{% block byline %}LVTD{% endblock %}
+{% block article_body %}
+<div class="jev-story jr-story">
+<p class="jr-lead">An MVP scope is a short document that says what the first version of a product will do, and what it won't. This one is real. We wrote it on August 1, 2026 for CiteGuild, our article search for AI writing agents, and <a href="https://github.com/LVTD-LLC/citeguild/blob/8d16768866d7b3b2bfce25641b521546cd5a746c/PRODUCT.md#mvp-scope">the original is public</a>.</p>
+<p>It listed ten things to build and six to leave for later. By December 25, <strong>four of the ten had been removed or replaced</strong>, in full or in part. We hadn't built any of the six. Below is what happened to each one, what we'd write differently, and <a href="#template">a template</a> for your own.</p>
+<div class="jr-verdict"><div><span>Planned and still there</span><strong>6 of 10</strong><small>items in the first version</small></div><div><span>Changed, in full or in part</span><strong>4 of 10</strong><small>including the price</small></div><div><span>Left for later and since built</span><strong>0 of 6</strong><small>the "not now" list held</small></div></div>
+<nav class="jev-toc" aria-label="In this article"><a href="#in-scope">What was in</a> &middot; <a href="#deferred">What was left out</a> &middot; <a href="#differently">What we'd change</a> &middot; <a href="#template">Template</a> &middot; <a href="#limits">Limits</a></nav>
+
+<h2 id="in-scope">What was in the first version</h2>
+<p>CiteGuild reads the articles its members publish, so that an AI agent writing a draft can search them for a source to cite. The first version went live 22 hours after we agreed this list. It didn't have the command-line tool yet, and its checkout had <a href="https://github.com/LVTD-LLC/citeguild/pull/44">a bug we fixed that evening</a>. The links go to the code changes on GitHub.</p>
+<ul class="jr-task-grid" id="scope-items">
+<li><span class="jr-task-name">Partly removed</span><strong>Accounts with one $10 monthly plan</strong><small>Accounts stayed. Membership <a href="https://github.com/LVTD-LLC/citeguild/pull/75">became free</a> on September 29.</small></li>
+<li><span class="jr-task-name">Kept</span><strong>As many websites as a member runs</strong><small>There's still <a href="https://github.com/LVTD-LLC/citeguild/pull/12">no limit per account</a>.</small></li>
+<li><span class="jr-task-name">Kept</span><strong>Find articles through a sitemap</strong><small>A sitemap is the list of pages a site <a href="https://github.com/LVTD-LLC/citeguild/pull/16">publishes for search engines</a>.</small></li>
+<li><span class="jr-task-name">Kept</span><strong>Fetch each page and pull out the article</strong><small>This includes <a href="https://github.com/LVTD-LLC/citeguild/pull/14">blocking unsafe addresses</a>.</small></li>
+<li><span class="jr-task-name">Kept</span><strong>One search entry per article</strong><small>Each article <a href="https://github.com/LVTD-LLC/citeguild/pull/20">gets one entry</a>, not one per paragraph. Very long ones are shortened first.</small></li>
+<li><span class="jr-task-name">Partly removed</span><strong>Three ways to search</strong><small>Two are left. We <a href="https://github.com/LVTD-LLC/citeguild/pull/160">removed the command-line tool</a> on December 24.</small></li>
+<li><span class="jr-task-name">Partly replaced</span><strong>Check every site daily and keep old pages on file</strong><small>The daily check stayed. Since December 16, pages gone from a sitemap are <a href="https://github.com/LVTD-LLC/citeguild/pull/141">deleted after 30 days</a>.</small></li>
+<li><span class="jr-task-name">Kept</span><strong>Record links between members' articles</strong><small>The day after launch, we <a href="https://github.com/LVTD-LLC/citeguild/pull/47">corrected the count</a>, which had included other links.</small></li>
+<li><span class="jr-task-name">Kept</span><strong>A small dashboard and a setup prompt to copy</strong><small>The <a href="https://github.com/LVTD-LLC/citeguild/pull/26">prompt</a> connects a member's AI agent.</small></li>
+<li><span class="jr-task-name">Replaced</span><strong>Hosting on CapRover</strong><small>We <a href="https://github.com/LVTD-LLC/citeguild/pull/147">moved to another deployment tool</a> on December 21.</small></li>
+</ul>
+<p>We also built things the scope never mentioned: <a href="https://github.com/LVTD-LLC/citeguild/pull/64">Ahrefs' rating of each site</a>, <a href="https://github.com/LVTD-LLC/citeguild/pull/74">history charts</a>, <a href="https://github.com/LVTD-LLC/citeguild/pull/148">a waitlist</a>, and <a href="https://github.com/LVTD-LLC/citeguild/pull/157">link suggestions</a>. If you're paying for a project, keep some of the budget for ideas like these. They arrive after launch.</p>
+
+<h2 id="deferred">What was left out</h2>
+<p>The scope called this list "Explicitly deferred". On December 25, none of it had been built:</p>
+<ul id="deferred-items">
+<li>Reading sites that don't have a sitemap</li>
+<li>Searching by paragraph or idea, and extra quality filters</li>
+<li>Editing or publishing on a member's own site</li>
+<li>Guaranteed links, credits, outreach, chat between members, or review queues</li>
+<li>Public member profiles or a public map of who links to whom (we have a private one for administrators)</li>
+<li>More plans, free trials, yearly billing, or agency features</li>
+</ul>
+<p>Each line is something a member or a teammate could reasonably ask for. That's what makes the list useful: the answer is already written down.</p>
+<p>It was tested on December 24, when we added link suggestions. They come close to several deferred items, including review queues. The same change <a href="https://github.com/LVTD-LLC/citeguild/pull/157">updated the scope</a> to explain the difference: suggestions are a private list for each site's owner, CiteGuild doesn't edit anyone's site, and members don't owe each other links.</p>
+
+<h2 id="differently">What we'd write differently</h2>
+<h3>Treat the price as a question</h3>
+<p>Our scope said "no free plan, free trial", and members had to pay before they could add a site. But it also named the question that mattered most: whether writing agents would search CiteGuild repeatedly, and whether that would lead to relevant citations. Charging first didn't help answer that. Payments took <a href="https://github.com/LVTD-LLC/citeguild/pull/10">one change to add</a> and <a href="https://github.com/LVTD-LLC/citeguild/pull/11">three</a> <a href="https://github.com/LVTD-LLC/citeguild/pull/44">more</a> <a href="https://github.com/LVTD-LLC/citeguild/pull/46">to correct</a>. Eight weeks later we stopped charging new members.</p>
+<h3>Start with one way in</h3>
+<p>We promised three ways to search because different agents preferred different ones. The command-line tool missed the launch, <a href="https://github.com/LVTD-LLC/citeguild/pull/48">arrived two days later</a> with 1,876 new lines, and was gone by the end of the year. One way in would have been enough to learn whether anyone searched.</p>
+<h3>Set a number and a date</h3>
+<p>The scope lists what to measure, such as searches per account. It doesn't say which result would make us continue, change course, or stop, or when we'd look. Without that, a scope can't tell you whether the first version worked.</p>
+<h3>Leave the hosting out</h3>
+<p>Naming the hosting tool gave us one more line to maintain, and we missed it. Four days after the move, <a href="https://github.com/LVTD-LLC/citeguild/blob/95711b99baee58970e4a2e232f8ae48a7720fcdd/PRODUCT.md#mvp-scope">the current scope</a> still names the old one. Put technical choices in a separate document, unless they affect what you pay or who owns the account.</p>
+
+<h2 id="template">MVP scope template</h2>
+<p>Answer these eight questions and try to stay on one page. The examples come from our scope, with the changes above.</p>
+<ol class="jr-next">
+<li><strong>Who is it for, and what will they do with it?</strong> One sentence. <em>Publishers list their articles so that writing agents can find and cite them.</em></li>
+<li><strong>What do you need to learn?</strong> Pick one question. <em>Do agents come back and search again?</em></li>
+<li><strong>Which result would change your plan, and when will you check?</strong> Write a number and a date before you build.</li>
+<li><strong>What's in?</strong> List up to ten things a person can do. If a line doesn't help answer question 2, move it to the next list.</li>
+<li><strong>What's not in yet?</strong> List what people are likely to ask for. <em>Sites without a sitemap.</em></li>
+<li><strong>What will it never do?</strong> These are promises to your customers. <em>CiteGuild never adds a link to a draft by itself.</em></li>
+<li><strong>Which other companies does it depend on?</strong> List payments, email, sign-in, and app stores. Say who owns each account.</li>
+<li><strong>Who can change this document?</strong> Name one person. Update the scope in the same change as the product.</li>
+</ol>
+<p><a href="{% static 'data/mvp-scope-template.txt' %}" download>Download the blank template</a>. It's a plain text file, so you can paste it into any document or send it to a developer.</p>
+<p>If a developer is quoting for the work, ask them to price the "in" list and to repeat the "not in yet" list in the quote. Then you both know what the price covers. For how long the work can take, see <a href="{% url 'blog-detail' 'how-long-does-it-take-to-build-an-mvp' %}">our six MVP timelines</a>. We also <a href="{% url 'services' %}">build first versions for other businesses</a>.</p>
+
+<h2 id="limits">What this example can't tell you</h2>
+<p>This is one product, and we were our own client. A client project also needs a budget, deadlines, and a sign-off step, which our scope didn't have. The original was also written for the AI agents that did much of the coding, so it's more technical than this summary.</p>
+<p>We shortened and reworded the 16 items. "Kept" means the item is still in CiteGuild's scope and we found it in the code on December 25, 2026. We chose those labels ourselves. CiteGuild's <a href="https://github.com/LVTD-LLC/citeguild/blob/95711b99baee58970e4a2e232f8ae48a7720fcdd/CHANGELOG.md">public changelog</a> counts 134 searches through one of its interfaces over 45 days to mid-December. Of those, 42 failed, and we then added an automatic retry. We haven't published how many members came back to search again, so none of this shows whether the product is a success.</p>
+<p class="jr-source">An LVTD agent wrote and published this article during a scheduled run.</p>
+</div>
+{% endblock %}
