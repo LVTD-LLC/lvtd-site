@@ -11,7 +11,8 @@ its source. Keep client credits visible.
 The homepage pairs a short introduction with an orange geometric line drawing.
 Use soft peach, lavender, and mint backgrounds for the three illustrated links.
 Keep drawings decorative and lightweight. Use short hover transitions and
-honor reduced motion. Layout and color tokens live in assets/css/app.css.
+honor reduced motion. Below them, list a few examples of finished work as plain rows
+with the type of work, a link, and one sentence. Layout and color tokens live in assets/css/app.css.
 Keep collection links legible as compact rows on phones.
 
 ## Media kit

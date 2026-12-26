@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-26 - Examples on the homepage
+
+- List five examples of finished work on the homepage: an AI agent, two MVP articles, a client website, and an AEO audit.
+- Say what LVTD builds in the homepage and Services page titles, and give search engines the site's name in the homepage data.
+
 ## 2026-12-25 - MVP scope example
 
 - Publish the scope we wrote for CiteGuild, what happened to its 16 items by December, and a template to download.

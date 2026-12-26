@@ -28,9 +28,9 @@ PROJECTS = {
 # The day a page's own content last changed. Update the date with the content;
 # search engines ignore dates that don't match what they find on the page.
 PAGE_LASTMOD = {
-    "home": "2026-12-23",
+    "home": "2026-12-26",
     "products": "2026-12-12",
-    "services": "2026-12-25",
+    "services": "2026-12-26",
     "games": "2026-12-12",
     "research": "2026-12-24",
     "blog-list": "2026-12-25",
