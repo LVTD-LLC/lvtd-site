@@ -1,6 +1,23 @@
 {% extends "website/base.html" %}
 {% load static %}
-{% block title %}LVTD - Independent software studio{% endblock %}
+{% block title %}LVTD - Software studio for apps, websites, and AI systems{% endblock %}
+{% block og_title %}LVTD - Software studio for apps, websites, and AI systems{% endblock %}
+{% block twitter_title %}LVTD - Software studio for apps, websites, and AI systems{% endblock %}
+{% block description %}LVTD is an independent software studio. We build apps, websites, and autonomous AI systems for businesses. See examples of finished work.{% endblock %}
+{% block og_description %}LVTD is an independent software studio. We build apps, websites, and autonomous AI systems for businesses. See examples of finished work.{% endblock %}
+{% block twitter_description %}LVTD is an independent software studio. We build apps, websites, and autonomous AI systems for businesses. See examples of finished work.{% endblock %}
+{% block structured_data %}
+      {{ block.super }}
+      <script type="application/ld+json">
+        {
+          "@context": "https://schema.org",
+          "@type": "WebSite",
+          "name": "LVTD",
+          "alternateName": "LVTD, LLC",
+          "url": "{{ site_url }}/"
+        }
+      </script>
+{% endblock %}
 {% block content %}
   <header class="studio-intro">
     <div>
@@ -30,4 +47,44 @@
       <p>Research and notes from the studio.</p>
     </a>
   </div>
+  <section class="shelf work-examples" aria-labelledby="work-examples">
+    <h2 id="work-examples">Examples of our work</h2>
+    <ul>
+      <li>
+        <p class="work-type">AI systems</p>
+        <div>
+          <h3><a href="{% url 'blog-detail' 'seo-ai-agent-case-study' %}">An AI agent that does SEO on nine websites</a></h3>
+          <p>It merged 496 changes to our own sites between September and December 2026. See what it shipped and what broke.</p>
+        </div>
+      </li>
+      <li>
+        <p class="work-type">MVPs</p>
+        <div>
+          <h3><a href="{% url 'blog-detail' 'how-long-does-it-take-to-build-an-mvp' %}">How long six of our MVPs took</a></h3>
+          <p>When each first version was ready and when the first big change came, with links to the public code.</p>
+        </div>
+      </li>
+      <li>
+        <p class="work-type">MVPs</p>
+        <div>
+          <h3><a href="{% url 'blog-detail' 'mvp-scope-example' %}">The scope we wrote for CiteGuild</a></h3>
+          <p>What we planned in August, what was still there in December, and a template for your own scope.</p>
+        </div>
+      </li>
+      <li>
+        <p class="work-type">Websites</p>
+        <div>
+          <h3><a href="{% url 'project-detail' 'meliora-advisory' %}">Meliora Advisory</a></h3>
+          <p>A website for an independent firm that advises businesses on acquisitions, sales, and valuations.</p>
+        </div>
+      </li>
+      <li>
+        <p class="work-type">SEO &amp; AEO</p>
+        <div>
+          <h3><a href="{% url 'blog-detail' 'aeo-audit-example' %}">An audit of this site for AI search</a></h3>
+          <p>We found nine problems and fixed seven the same day. The steps work for other sites too.</p>
+        </div>
+      </li>
+    </ul>
+  </section>
 {% endblock %}

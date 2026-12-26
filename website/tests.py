@@ -29,6 +29,23 @@ class HomePageTests(TestCase):
         self.assertNotContains(response, "OpenClaw")
         self.assertNotContains(response, "buy.stripe.com")
 
+    @override_settings(SITE_URL="https://lvtd.test")
+    def test_homepage_links_to_finished_work(self):
+        response = self.client.get(reverse("home"))
+        for path in (
+            reverse("blog-detail", args=["seo-ai-agent-case-study"]),
+            reverse("blog-detail", args=["how-long-does-it-take-to-build-an-mvp"]),
+            reverse("blog-detail", args=["mvp-scope-example"]),
+            reverse("blog-detail", args=["aeo-audit-example"]),
+            reverse("project-detail", args=["meliora-advisory"]),
+        ):
+            with self.subTest(path=path):
+                self.assertContains(response, f'href="{path}"', count=1)
+                self.assertEqual(self.client.get(path).status_code, 200)
+        self.assertContains(response, '"@type": "Organization"', count=1)
+        self.assertContains(response, '"@type": "WebSite"', count=1)
+        self.assertContains(response, '"url": "https://lvtd.test/"')
+
     @patch("website.views.catalogue")
     def test_products_combines_apps_games_and_client_work(self, catalogue):
         catalogue.return_value = {"demo": {"title": "Demo game", "slug": "demo"}}
