@@ -30,10 +30,10 @@ PROJECTS = {
 PAGE_LASTMOD = {
     "home": "2026-12-26",
     "products": "2026-12-12",
-    "services": "2026-12-26",
+    "services": "2026-12-27",
     "games": "2026-12-12",
     "research": "2026-12-24",
-    "blog-list": "2026-12-25",
+    "blog-list": "2026-12-27",
     "diamond-study": "2026-12-23",
     "ai-steering": "2026-12-24",
     "jev-benchmark": "2026-09-29",
@@ -207,6 +207,7 @@ REPOSITORY_ARTICLES = {
     "how-long-does-it-take-to-build-an-mvp": "website/articles/mvp_timelines.html",
     "aeo-audit-example": "website/articles/aeo_audit_example.html",
     "mvp-scope-example": "website/articles/mvp_scope_example.html",
+    "ai-automation-examples": "website/articles/ai_automation_examples.html",
 }
 
 

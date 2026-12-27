@@ -15,6 +15,8 @@ Claims the public site may make, with their source. Recheck a dated claim before
 | Which files each coding agent reads | The documentation linked in each row of the /ai-steering table | 2026-12-24 |
 | CiteGuild's August 1, 2026 scope had ten items in and six deferred; on December 25, six of the ten were still in place, four had been removed or replaced in full or in part, and none of the six had been built | PRODUCT.md in LVTD-LLC/citeguild at 8d16768 and 95711b9, and the pull requests linked in the article | 2026-12-25 |
 | CiteGuild is free, has a waitlist, and offers MCP and API search; its command-line tool was removed on December 24, 2026 | LVTD-LLC/citeguild pull requests 75, 148, 160 | 2026-12-25 |
+| On December 27, 2026, the Built with Rust jobs board listed 50 jobs, added on 14 of the 16 days from December 11 to 26; at least three had been closed by the employer | builtwithrust.com sitemap and jobs feed (the feed stops at 50 entries, so use the sitemap for the total) | 2026-12-27 |
+| Nitpick left a score on 367 pull requests in 17 public LVTD repositories from December 13 to 26, 2026: 234 scored 5 out of 5 and 133 scored 4 or lower. Of 508 pull requests created there from December 14 to 26, 151 had no score | static/data/ai-code-review-record.csv, from the GitHub API | 2026-12-27 |
 
 ## Do not claim
 
@@ -24,3 +26,5 @@ Claims the public site may make, with their source. Recheck a dated claim before
 - Whether CiteGuild is a success, or how many members come back to search. Its public changelog only counts 134 MCP searches over 45 days to mid-December, 42 of which failed.
 - Client names, details, or metrics that are not already public.
 - That client MVPs take two days. The six timelines are recent products of our own, and five started from our templates. TuxSEO, an older one, took longer.
+- How often Nitpick's findings are right, or that a low score means a real mistake. Neither was measured.
+- Hours or money saved by our agents, or how many people get the Bend newsletter.

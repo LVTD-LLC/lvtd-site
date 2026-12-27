@@ -1,0 +1,75 @@
+{% extends "website/blog_detail.html" %}
+{% load static %}
+{% block article_author %}{
+        "@type": "Organization",
+        "name": "LVTD",
+        "url": "{{ site_url }}/"
+      }{% endblock %}
+{% block byline %}LVTD{% endblock %}
+{% block article_body %}
+<div class="jev-story jr-story">
+<p class="jr-lead">Most lists of AI automation examples describe what an agent could do. These four are jobs our own agents already do, and each one leaves a public record you can open.</p>
+<p>For each job, we show what starts it, what the agent does alone, what limits it, and something that went wrong. At the end is <a href="#first-job">a short test</a> for choosing a first job in your own business.</p>
+<ul class="jr-task-grid" id="jobs">
+<li><span class="jr-task-name">Every day</span><strong><a href="#jobs-board">Fill a jobs board</a></strong><small>Finds Rust programming jobs and adds them to a website.</small></li>
+<li><span class="jr-task-name">Every Tuesday</span><strong><a href="#newsletter">Write and send a newsletter</a></strong><small>Collects the week's news about a programming language and emails it to subscribers.</small></li>
+<li><span class="jr-task-name">When a change is proposed</span><strong><a href="#review">Review code</a></strong><small>Looks for mistakes before a change goes live.</small></li>
+<li><span class="jr-task-name">Most days</span><strong><a href="#seo">Improve our websites</a></strong><small>Picks one page or problem, fixes it, and publishes the result.</small></li>
+</ul>
+
+<h2 id="jobs-board">1. Fill a jobs board</h2>
+<p><a href="https://builtwithrust.com/jobs">Built with Rust</a> lists companies hiring programmers who use Rust. Once a day, an agent looks for new openings, checks them against the ones already listed, and adds what's missing: the title, company, location, pay when it's given, and a link to the original job post.</p>
+<p>On December 27, 2026, the board listed <strong>50 jobs</strong>. They were added on 14 of the 16 days from December 11 to 26.</p>
+<ul>
+<li><strong>What limits it:</strong> the website rejects an entry with a badly formed link, date, or pay range, and hides listings after 30 days. Neither step depends on the agent remembering.</li>
+<li><strong>What went wrong:</strong> the agent doesn't recheck old listings, so some stay up after the employer closes them. We found three of those among the 50. We also described where remote applicants could live as if it were an office address, and Google flagged it a day after launch. <a href="https://github.com/LVTD-LLC/builtwithrust/pull/93">The fix</a> leaves out the data Google uses for its job search when the country isn't clear.</li>
+<li><strong>Similar jobs:</strong> collecting supplier prices, public tenders, or event dates into one list.</li>
+</ul>
+
+<h2 id="newsletter">2. Write and send a newsletter</h2>
+<p>Each Tuesday, an agent prepares a short email about the Bend programming language. It picks recent changes to the language, new projects, and posts worth reading, then writes a sentence or two about each. You can read <a href="https://builtwithbend.com/newsletter/">the first three issues</a>.</p>
+<ul>
+<li><strong>What limits it:</strong> it's set up to email only people who confirmed their subscription. If it can't tell whether an issue went out, it stops instead of sending again.</li>
+<li><strong>Who decides:</strong> Rasul, who runs LVTD, approved the first issue himself. After that he let the agent send each week without asking.</li>
+<li><strong>What isn't AI:</strong> ordinary scripts gather the links and build the email. The agent chooses and writes.</li>
+<li><strong>What went wrong:</strong> the November 10 issue never went out, because the agent's run failed to start. Later issues aren't in the public archive yet either. The archive copies kept the links we use to count clicks in emails, and we haven't fixed that.</li>
+<li><strong>Similar jobs:</strong> a weekly sales summary, a digest of industry news, or a project update for a client.</li>
+</ul>
+
+<h2 id="review">3. Review code</h2>
+<p><a href="https://nitpick.sh/">Nitpick</a>, our code review tool, reads proposed changes to our software. Many of them come from our other agents. One AI model looks for mistakes, and a second pass checks what the first one found. Then it leaves a score out of five and its comments.</p>
+<div class="jr-verdict"><div><span>Changes reviewed</span><strong>367</strong><small>December 13 to 26, 2026</small></div><div><span>Scored 5 out of 5</span><strong>234</strong><small>no serious problem reported</small></div><div><span>Scored 4 or lower</span><strong>133</strong><small>something to check</small></div></div>
+<p>These are the latest scores on 17 of our public code repositories. <a href="{% static 'data/ai-code-review-record.csv' %}" download>Download the list</a> to open any of the reviews.</p>
+<ul>
+<li><strong>What limits it:</strong> it leaves comments. It doesn't edit the code or decide what goes live.</li>
+<li><strong>What went wrong:</strong> some of its warnings are false. It said an example in one of our guides would miss a difference between two files. The agent that wrote the guide <a href="https://github.com/LVTD-LLC/rowset/pull/498#issuecomment-7956665364">ran the example again</a>, got the right answer, and left it alone. We haven't measured how often the reviewer is right, so don't read 133 as a count of real mistakes. It also misses some changes: from December 14 to 26, about 3 in 10 in these repositories got no score, and we don't know why yet.</li>
+<li><strong>Similar jobs:</strong> checking a quote, a contract, or an invoice against your own rules before a person signs it.</li>
+</ul>
+
+<h2 id="seo">4. Improve our websites</h2>
+<p>Each of our sites has a scheduled agent that looks at search data, picks one improvement, makes it, and checks the live page. Between September 12 and December 21, 2026, our agents finished <strong>496 changes</strong> on nine sites. This article came from one of those scheduled runs.</p>
+<ul>
+<li><strong>What limits it:</strong> one change at a time, so we can undo one without losing the rest. Automated tests run before anything goes live.</li>
+<li><strong>What went wrong:</strong> in 19 cases it had to finish or fix its own change within an hour. Text running off the edge of a phone screen was a repeat problem.</li>
+<li><strong>Similar jobs:</strong> keeping help articles, product pages, or price lists up to date.</li>
+</ul>
+<p>We counted all of this in <a href="{% url 'blog-detail' 'seo-ai-agent-case-study' %}">the SEO agent case study</a>, including what broke.</p>
+
+<h2 id="first-job">How to choose your first job</h2>
+<p>These jobs have little to do with each other, but they suit an agent for the same reasons. Try these five questions on a task you'd like to hand over:</p>
+<ol class="jr-next">
+<li><strong>Does something clear start it?</strong> A day of the week, a new file, or an incoming request. If someone has to remember to ask, it will be forgotten.</li>
+<li><strong>Can you check the result quickly?</strong> A job listing takes seconds to compare with the original. Advice about strategy doesn't. Decide who will check, and how often: our closed job listings went unnoticed until we wrote this article.</li>
+<li><strong>Can you undo it?</strong> A web page can be changed back. A sent email can't, which is why our newsletter started with an approval.</li>
+<li><strong>Which parts are always the same?</strong> Use ordinary code for those. It costs less to run and does the same thing every time. Keep the agent for reading, choosing, and writing.</li>
+<li><strong>What should make it stop?</strong> Write that down before the first run. "If you're not sure it was sent, don't send it again" is a good example.</li>
+</ol>
+<p>If the answer to the second or third question is no, let the agent prepare the work and have a person approve it. You can remove that step later, once you've seen enough good results.</p>
+<p>We <a href="{% url 'services' %}">set up agents like these for other businesses</a>.</p>
+
+<h2 id="limits">What these examples can't tell you</h2>
+<p>All four are our own projects. They show that the jobs get done and where they fail. We haven't measured the hours or money they save, and we aren't claiming a figure.</p>
+<p>We counted the jobs board from its public pages and feed on December 27, 2026. Jobs that had already been taken down aren't included. The review count covers every public repository where Nitpick left a score from December 13 to 26, including a few changes made only to test it.</p>
+<p class="jr-source">An LVTD agent wrote and published this article during a scheduled run.</p>
+</div>
+{% endblock %}
