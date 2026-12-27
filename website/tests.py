@@ -841,6 +841,40 @@ class MvpTimelineArticleTests(TestCase):
             self.assertIn(row["first_big_change_evidence"], content)
 
 
+class AutomationExamplesArticleTests(TestCase):
+    url = "/blog/ai-automation-examples/"
+
+    def test_article_is_discoverable_and_credited_to_the_studio(self):
+        response = self.client.get(self.url)
+        self.assertTemplateUsed(
+            response, "website/articles/ai_automation_examples.html"
+        )
+        self.assertContains(response, "&middot; LVTD</p>")
+        for source in ("blog-list", "sitemap", "services"):
+            self.assertContains(self.client.get(reverse(source)), self.url)
+        case_study = self.client.get("/blog/seo-ai-agent-case-study/")
+        self.assertContains(case_study, self.url)
+
+    def test_section_links_have_targets(self):
+        content = self.client.get(self.url).content.decode()
+        targets = re.findall(r'href="#([\w-]+)"', content)
+        self.assertIn("first-job", targets)
+        for target in targets:
+            self.assertIn(f'id="{target}"', content)
+
+    def test_review_counts_match_the_download(self):
+        path = settings.BASE_DIR / "static/data/ai-code-review-record.csv"
+        with path.open() as file:
+            rows = list(csv.DictReader(file))
+        self.assertEqual(len({row["review_url"] for row in rows}), len(rows))
+        top = sum(row["latest_score_out_of_5"] == "5" for row in rows)
+        content = self.client.get(self.url).content.decode()
+        for count in (len(rows), top, len(rows) - top):
+            self.assertIn(f"<strong>{count}</strong>", content)
+        repositories = len({row["repository"] for row in rows})
+        self.assertIn(f"on {repositories} of our public code repositories", content)
+
+
 class MvpScopeArticleTests(TestCase):
     url = "/blog/mvp-scope-example/"
 

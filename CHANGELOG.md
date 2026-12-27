@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-27 - AI automation examples
+
+- Publish four jobs our agents do, with what starts each one, its limits, what went wrong, and five questions for choosing a first job.
+- Add a downloadable list of 367 public code reviews by our review agent.
+- Link the article from the Services page and the SEO agent case study.
+
 ## 2026-12-26 - Examples on the homepage
 
 - List five examples of finished work on the homepage: an AI agent, two MVP articles, a client website, and an AEO audit.
