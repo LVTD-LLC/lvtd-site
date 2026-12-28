@@ -17,6 +17,7 @@ Claims the public site may make, with their source. Recheck a dated claim before
 | CiteGuild is free, has a waitlist, and offers MCP and API search; its command-line tool was removed on December 24, 2026 | LVTD-LLC/citeguild pull requests 75, 148, 160 | 2026-12-25 |
 | On December 27, 2026, the Built with Rust jobs board listed 50 jobs, added on 14 of the 16 days from December 11 to 26; at least three had been closed by the employer | builtwithrust.com sitemap and jobs feed (the feed stops at 50 entries, so use the sitemap for the total) | 2026-12-27 |
 | Nitpick left a score on 367 pull requests in 17 public LVTD repositories from December 13 to 26, 2026: 234 scored 5 out of 5 and 133 scored 4 or lower. Of 508 pull requests created there from December 14 to 26, 151 had no score | static/data/ai-code-review-record.csv, from the GitHub API | 2026-12-27 |
+| What each project is built with, how it works, and its key dates | Each project's public repository (README, TECH.md, dependency files, first commit) and static/data/mvp-timelines.csv; shiprust.com and djass.dev for those two, whose repositories are private; the public page source for Meliora Advisory | 2026-12-28 |
 
 ## Do not claim
 

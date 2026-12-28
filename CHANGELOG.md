@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-28 - How each project is built
+
+- Add a "How it's built" section to all 17 project pages: how the project works, what it's built with, key dates where public records show them, and links to related articles and our services.
+- Say in each project page's title and search description that LVTD built it.
+- Correct three descriptions: Nitpick now reviews GitHub pull requests as well as running from the command line, and PGSandbox databases can start from a template and last up to three hours. Say that some of the transactions on the Meliora Advisory site come from earlier firms.
+
 ## 2026-12-27 - AI automation examples
 
 - Publish four jobs our agents do, with what starts each one, its limits, what went wrong, and five questions for choosing a first job.
