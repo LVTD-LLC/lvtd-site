@@ -1,11 +1,11 @@
 {% extends "website/base.html" %}
 {% load static %}
-{% block title %}{{ project.name }} - LVTD Projects{% endblock %}
-{% block description %}{{ project.description }}{% endblock %}
-{% block og_title %}{{ project.name }} - LVTD Projects{% endblock %}
-{% block og_description %}{{ project.description }}{% endblock %}
-{% block twitter_title %}{{ project.name }} - LVTD Projects{% endblock %}
-{% block twitter_description %}{{ project.description }}{% endblock %}
+{% block title %}{{ page_title }}{% endblock %}
+{% block description %}{{ page_description }}{% endblock %}
+{% block og_title %}{{ page_title }}{% endblock %}
+{% block og_description %}{{ page_description }}{% endblock %}
+{% block twitter_title %}{{ page_title }}{% endblock %}
+{% block twitter_description %}{{ page_description }}{% endblock %}
 {% block content %}
   <article class="project-profile">
     <a class="profile-back" href="{% url 'products' %}">&larr; All products</a>
@@ -22,5 +22,19 @@
         {% endfor %}
       </div>
     </div>
+    <section class="profile-build" aria-labelledby="how-it-is-built">
+      <h2 id="how-it-is-built">How it's built</h2>
+      <p>{{ project.how }}</p>
+      <dl>
+        <div><dt>Built with</dt><dd>{{ project.stack }}</dd></div>
+        {% if project.timeline %}<div><dt>Timeline</dt><dd>{{ project.timeline }}</dd></div>{% endif %}
+        {% if project.related %}
+          <div><dt>Read more</dt><dd><ul>
+            {% for post in project.related %}<li><a href="{% url 'blog-detail' post.slug %}">{{ post.label }}</a></li>{% endfor %}
+          </ul></dd></div>
+        {% endif %}
+      </dl>
+      <p>We also build apps, websites, and AI systems for other businesses. <a href="{% url 'services' %}">See our services</a>.</p>
+    </section>
   </article>
 {% endblock %}

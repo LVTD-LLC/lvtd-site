@@ -13,7 +13,9 @@
     "section": "active",
     "cover": "images/prints/shiprust.svg",
     "slug": "shiprust",
-    "overview": "Choose the pieces your app needs, from sign-in and background jobs to billing and a blog. ShipRust generates a Rust repository you can download, run locally, and deploy yourself. The pages are rendered on the server with Axum and Maud, and application data lives in Postgres."
+    "overview": "Choose the pieces your app needs, from sign-in and background jobs to billing and a blog. ShipRust generates a Rust repository you can download, run locally, and deploy yourself. The pages are rendered on the server with Axum and Maud, and application data lives in Postgres.",
+    "how": "You can create a project on the website, through an API, or from a coding agent. ShipRust runs on its own starter code. We also used it to start PGSandbox's web app, Nitpick, and Drape's server.",
+    "stack": "Rust, Axum, Maud, Postgres"
   },
   {
     "name": "TastefulKit",
@@ -33,7 +35,20 @@
     "section": "active",
     "cover": "images/prints/tastefulkit.svg",
     "slug": "tastefulkit",
-    "overview": "Compare landing pages in pairs to work out which designs you like. When you're ready to build, you can search the library for a specific layout or component. The MCP integration lets a coding agent retrieve a reference, its screenshot, and the accompanying design notes where available."
+    "overview": "Compare landing pages in pairs to work out which designs you like. When you're ready to build, you can search the library for a specific layout or component. The MCP integration lets a coding agent retrieve a reference, its screenshot, and the accompanying design notes where available.",
+    "how": "The website, the API, and the MCP server search the same library, so a person and a coding agent find the same references. Anyone can browse and vote without an account.",
+    "stack": "Python, Django, Postgres, Alpine.js, Tailwind CSS",
+    "timeline": "First code and first version online on September 12, 2026. Paid plan added on September 19 and dropped by September 29.",
+    "related": [
+      {
+        "slug": "how-long-does-it-take-to-build-an-mvp",
+        "label": "How long six of our MVPs took"
+      },
+      {
+        "slug": "seo-ai-agent-case-study",
+        "label": "What our SEO agent does on nine of our sites"
+      }
+    ]
   },
   {
     "name": "Drape",
@@ -49,12 +64,14 @@
     "section": "active",
     "cover": "images/prints/drape.svg",
     "slug": "drape",
-    "overview": "Start with photos of the clothes you own. Save them to your wardrobe, review item details, and group pieces into looks you can find again later. The repository includes native iPhone and Android apps, with local wardrobe storage and a separate backend for image processing."
+    "overview": "Start with photos of the clothes you own. Save them to your wardrobe, review item details, and group pieces into looks you can find again later. The repository includes native iPhone and Android apps, with local wardrobe storage and a separate backend for image processing.",
+    "how": "Both apps are native: Swift on iPhone and Kotlin on Android. Your photos and outfits are stored on the phone. An optional AI step, in development builds only, sends the photos you choose through a small Rust server to an AI provider. Our server doesn't keep them, but the AI provider's privacy terms apply. For now, the apps are available as source code.",
+    "stack": "Swift, Kotlin, Rust"
   },
   {
-    "name": "nitpick",
-    "description": "Get a second opinion on a code change before you merge it.",
-    "category": "AI code review CLI",
+    "name": "Nitpick",
+    "description": "AI code review for GitHub pull requests.",
+    "category": "AI code review",
     "links": [
       {
         "label": "Website",
@@ -68,7 +85,15 @@
     "logo": "images/projects/nitpick.png",
     "section": "active",
     "slug": "nitpick",
-    "overview": "A diff can look reasonable until you read the code that calls it. nitpick sends the changed files and nearby code to a second model for review. Run it from the command line or hook it into a coding agent to get findings while the changes are still fresh."
+    "overview": "A code change can look reasonable until you read the code that calls it. Nitpick reads the changed files and nearby code, then leaves a score out of five and the lines worth checking. You can also run it from the command line or a coding agent before you open a pull request.",
+    "how": "Nitpick is a website, a GitHub app, and a command-line tool. One AI model reads the change, and a second pass checks each finding against the code before anything is posted. We use it on our own repositories. New users join through a waitlist.",
+    "stack": "Rust, Axum, Maud, Postgres",
+    "related": [
+      {
+        "slug": "ai-automation-examples",
+        "label": "Four jobs our AI agents do"
+      }
+    ]
   },
   {
     "name": "Built with Rust",
@@ -87,7 +112,20 @@
     "logo": "images/projects/built-with-rust.svg",
     "section": "active",
     "slug": "built-with-rust",
-    "overview": "Browse finished websites, apps, and developer tools to see where people are using Rust. The weekly newsletter follows new projects and Rust news. The directory is itself written in Rust, and its implementation is available alongside the projects it features."
+    "overview": "Browse finished websites, apps, and developer tools to see where people are using Rust. The weekly newsletter follows new projects and Rust news. The directory is itself written in Rust, and its implementation is available alongside the projects it features.",
+    "how": "The whole site is one Rust program. It prepares each page once and serves it from memory until a listing changes. Visitors can submit projects, and our agents add listings and jobs through a private API.",
+    "stack": "Rust, Axum, Maud, SQLite",
+    "timeline": "First code on October 1, 2026.",
+    "related": [
+      {
+        "slug": "ai-automation-examples",
+        "label": "Four jobs our AI agents do"
+      },
+      {
+        "slug": "seo-ai-agent-case-study",
+        "label": "What our SEO agent does on nine of our sites"
+      }
+    ]
   },
   {
     "name": "Built with Bend",
@@ -106,7 +144,20 @@
     "logo": "images/projects/built-with-bend.svg",
     "section": "active",
     "slug": "built-with-bend",
-    "overview": "Browse what people are making with Bend 2, from small experiments to games and tools. Submissions are reviewed by a person, and entries link to the build and its source so you can try it and see how it works. A weekly newsletter collects discoveries from the directory."
+    "overview": "Browse what people are making with Bend 2, from small experiments to games and tools. Submissions are reviewed by a person, and entries link to the build and its source so you can try it and see how it works. A weekly newsletter collects discoveries from the directory.",
+    "how": "Anyone can suggest a project without an account. Suggestions wait in a private queue until a person approves them. An AI agent writes and sends the weekly newsletter.",
+    "stack": "Python, Django, Postgres",
+    "timeline": "First code on September 23, 2026.",
+    "related": [
+      {
+        "slug": "ai-automation-examples",
+        "label": "Four jobs our AI agents do"
+      },
+      {
+        "slug": "seo-ai-agent-case-study",
+        "label": "What our SEO agent does on nine of our sites"
+      }
+    ]
   },
   {
     "name": "LVTD Games",
@@ -125,7 +176,9 @@
     "logo": "images/projects/lvtd-games.svg",
     "section": "active",
     "slug": "lvtd-games",
-    "overview": "The arcade includes a Russian five-letter word puzzle, a two-player city race, chess against Jev, and a playable version of Conway's Game of Life. Each game opens directly in the browser and has its own controls. The collection and the games are developed together in a public repository."
+    "overview": "The arcade includes a Russian five-letter word puzzle, a two-player city race, chess against Jev, and a playable version of Conway's Game of Life. Each game opens directly in the browser and has its own controls. The collection and the games are developed together in a public repository.",
+    "how": "Each game is a separate small app, so a 3D race and a word puzzle can use different tools without affecting each other. Games with leaderboards or shared rooms run on the same small server, and leaderboards are saved in one database.",
+    "stack": "JavaScript, Astro, Vite, Three.js, Node.js, Postgres"
   },
   {
     "name": "Which diamond cut returns the most light?",
@@ -176,7 +229,20 @@
     "logo": "images/projects/rowset.png",
     "section": "active",
     "slug": "rowset",
-    "overview": "An agent can record findings in a table during one session and pick up the same rows in the next. Rowset provides private datasets for this kind of work, with tools to query, update, and export records through MCP, REST, or the command line. You can also run it yourself."
+    "overview": "An agent can record findings in a table during one session and pick up the same rows in the next. Rowset provides private datasets for this kind of work, with tools to query, update, and export records through MCP, REST, or the command line. You can also run it yourself.",
+    "how": "Agents connect through MCP (a standard way to give AI agents tools), an API, or a command-line tool written in Go. People get a dashboard for checking the data, exporting it, or sharing a read-only page with an optional password.",
+    "stack": "Python, Django, Postgres, Redis, HTMX, Go",
+    "timeline": "First code on May 12, 2026. First version online the next day. File uploads replaced by agent-made datasets in June.",
+    "related": [
+      {
+        "slug": "how-long-does-it-take-to-build-an-mvp",
+        "label": "How long six of our MVPs took"
+      },
+      {
+        "slug": "seo-ai-agent-case-study",
+        "label": "What our SEO agent does on nine of our sites"
+      }
+    ]
   },
   {
     "name": "PGSandbox",
@@ -195,7 +261,20 @@
     "logo": "images/projects/pgsandbox.svg",
     "section": "active",
     "slug": "pgsandbox",
-    "overview": "Give a coding agent its own temporary Postgres database to try a migration, check a query, or reproduce a database bug. Each sandbox has a scoped role and an expiry time. The agent works against real Postgres and can discard the database when the experiment is over."
+    "overview": "Give a coding agent its own temporary Postgres database to try a migration, check a query, or reproduce a database bug. Each database starts empty or from a template you build, and deletes itself within three hours. The agent works against real Postgres and can discard the database when the experiment is over.",
+    "how": "The website and the databases people create run separately, so test code never runs on the web server. The hosted service is invite-only for now and works through a dashboard, an API, or MCP. You can also run the open-source tool on your own Linux machine.",
+    "stack": "Rust, Axum, Maud, Postgres",
+    "timeline": "First code and first working version on May 28, 2026. Rewritten in Rust by June 13.",
+    "related": [
+      {
+        "slug": "how-long-does-it-take-to-build-an-mvp",
+        "label": "How long six of our MVPs took"
+      },
+      {
+        "slug": "seo-ai-agent-case-study",
+        "label": "What our SEO agent does on nine of our sites"
+      }
+    ]
   },
   {
     "name": "CiteGuild",
@@ -215,7 +294,23 @@
     "section": "active",
     "slug": "citeguild",
     "overview": "Publishers make their articles discoverable to writing agents. An agent working on a draft can search by subject, read a matching excerpt, and follow the original link to check whether it supports the passage. The search is available through MCP and an API.",
-    "updated": "2026-12-25"
+    "how": "CiteGuild reads each member's sitemap about once a day and picks up new and changed articles. It searches by meaning rather than exact words, so an agent can paste in a passage and get related articles. New members join through a waitlist.",
+    "stack": "Python, Django, Postgres, Redis, Qdrant, Alpine.js, Tailwind CSS",
+    "timeline": "First code on July 31, 2026. First version online on August 2. Membership became free in September.",
+    "related": [
+      {
+        "slug": "mvp-scope-example",
+        "label": "The scope we wrote for CiteGuild and what changed"
+      },
+      {
+        "slug": "how-long-does-it-take-to-build-an-mvp",
+        "label": "How long six of our MVPs took"
+      },
+      {
+        "slug": "seo-ai-agent-case-study",
+        "label": "What our SEO agent does on nine of our sites"
+      }
+    ]
   },
   {
     "name": "AI Steering",
@@ -246,7 +341,9 @@
     "logo": "images/projects/djass.svg",
     "section": "active",
     "slug": "djass",
-    "overview": "Choose the modules for a Django app, including authentication, billing, and background jobs. Djass packages those choices into a repository with deployment defaults and project instructions for the next developer or coding agent. The downloadable agent skills let you start that process from your editor."
+    "overview": "Choose the modules for a Django app, including authentication, billing, and background jobs. Djass packages those choices into a repository with deployment defaults and project instructions for the next developer or coding agent. The downloadable agent skills let you start that process from your editor.",
+    "how": "You can create a project on the website, from the command line, or from a coding agent. We generated the first code for Rowset and Built with Bend with Djass.",
+    "stack": "Python, Django, Postgres, Alpine.js, Tailwind CSS"
   },
   {
     "name": "Browse Awesome",
@@ -265,7 +362,20 @@
     "logo": "images/projects/awesome.svg",
     "section": "active",
     "slug": "browse-awesome",
-    "overview": "Awesome lists collect recommendations across thousands of GitHub repositories. Browse Awesome brings those recommendations into one search and shows recent stars and commits, so you can tell which projects have been getting attention. A weekly digest highlights new discoveries."
+    "overview": "Awesome lists collect recommendations across thousands of GitHub repositories. Browse Awesome brings those recommendations into one search and shows recent stars and commits, so you can tell which projects have been getting attention. A weekly digest highlights new discoveries.",
+    "how": "Browse Awesome reads the lists on GitHub, collects the repositories they link to, and adds details such as stars, topics, and recent activity. Coding agents can search the same catalog through MCP.",
+    "stack": "Python, Django, Postgres, Redis, HTMX, Alpine.js",
+    "timeline": "First code and first version online on May 21, 2026. Search became the main screen a day later.",
+    "related": [
+      {
+        "slug": "how-long-does-it-take-to-build-an-mvp",
+        "label": "How long six of our MVPs took"
+      },
+      {
+        "slug": "seo-ai-agent-case-study",
+        "label": "What our SEO agent does on nine of our sites"
+      }
+    ]
   },
   {
     "name": "Staleaway",
@@ -284,7 +394,16 @@
     "logo": "images/projects/staleaway.svg",
     "section": "active",
     "slug": "staleaway",
-    "overview": "Add a sitemap and choose how often you want to revisit the pages. Staleaway sends a small batch of links by email when they're due, giving you a manageable reading list for checking old instructions, links, and copy."
+    "overview": "Add a sitemap and choose how often you want to revisit the pages. Staleaway sends a small batch of links by email when they're due, giving you a manageable reading list for checking old instructions, links, and copy.",
+    "how": "Background jobs send the emails on the schedule and in the time zone you choose. Agents can use an API or MCP to list the pages that need a review and mark them as done. Staleaway is invite-only for now.",
+    "stack": "Python, Django, Postgres, Redis, Stimulus, Tailwind CSS",
+    "timeline": "First code on October 21, 2025.",
+    "related": [
+      {
+        "slug": "seo-ai-agent-case-study",
+        "label": "What our SEO agent does on nine of our sites"
+      }
+    ]
   },
   {
     "name": "Talent Leads",
@@ -316,7 +435,16 @@
     "logo": "images/projects/built-with-django.png",
     "section": "active",
     "slug": "built-with-django",
-    "overview": "Find projects people have shipped with Django and follow the links to try them. Alongside the showcase, the site publishes practical guides, Django jobs, and community resources. The directory itself is a Django application with a public codebase."
+    "overview": "Find projects people have shipped with Django and follow the links to try them. Alongside the showcase, the site publishes practical guides, Django jobs, and community resources. The directory itself is a Django application with a public codebase.",
+    "how": "The code goes back to 2019, and we still update it. New projects are saved as unpublished until they've been checked, and only published ones appear in lists and search.",
+    "stack": "Python, Django, Postgres, Redis, Stimulus, Tailwind CSS",
+    "timeline": "First code on December 3, 2019.",
+    "related": [
+      {
+        "slug": "seo-ai-agent-case-study",
+        "label": "What our SEO agent does on nine of our sites"
+      }
+    ]
   },
   {
     "name": "Tech Job Alerts",
@@ -348,7 +476,10 @@
     "logo": "images/projects/is-it-keto.png",
     "section": "active",
     "slug": "is-it-keto",
-    "overview": "Browse by food category or look up the particular product in your kitchen. There are entries for everyday ingredients such as olive oil as well as brand-specific foods like unsweetened vanilla almond milk. Each entry addresses that product's place in a keto diet."
+    "overview": "Browse by food category or look up the particular product in your kitchen. There are entries for everyday ingredients such as olive oil as well as brand-specific foods like unsweetened vanilla almond milk. Each entry addresses that product's place in a keto diet.",
+    "how": "Every food has its own page with a short answer first and the detail below it. The public changelog lists the corrections we make to those pages.",
+    "stack": "Python, Django, Postgres, Redis, Tailwind CSS",
+    "timeline": "Current code started on September 2, 2024."
   },
   {
     "name": "rasulkireev.com",
@@ -367,7 +498,10 @@
     "logo": "images/projects/rasulkireev-com.png",
     "section": "active",
     "slug": "rasul-kireev",
-    "overview": "The site brings together book reviews, programming tutorials, project ideas, and the Tuesday Letter. Readers can move between a short personal note and a longer technical article in the same collection. The public Astro repository shows how those pieces fit together."
+    "overview": "The site brings together book reviews, programming tutorials, project ideas, and the Tuesday Letter. Readers can move between a short personal note and a longer technical article in the same collection. The public Astro repository shows how those pieces fit together.",
+    "how": "Most pages are built ahead of time, so visitors get finished files. Articles, book notes, recipes, and newsletters are kept as text files in the public repository.",
+    "stack": "Astro, Vue, Tailwind CSS",
+    "timeline": "First code on September 8, 2023."
   },
   {
     "name": "Meliora Advisory",
@@ -382,7 +516,9 @@
     "logo": "images/projects/meliora-advisory.png",
     "section": "client",
     "slug": "meliora-advisory",
-    "overview": "Meliora advises industrial and business services firms on acquisitions, sales, and valuations. Its website brings the firm's services together with transaction histories, quarterly reports, and notes on due diligence, so prospective clients can explore its work before getting in touch."
+    "overview": "Meliora advises industrial and business services firms on acquisitions, sales, and valuations. Its website brings the firm's services together with transactions its principals have worked on, some of them at earlier firms, plus market reports and notes on due diligence. Business owners can read up before getting in touch.",
+    "how": "The site has pages for each service and industry, a list of transactions its principals have worked on, a library of reports, and a contact page. It runs on WordPress with the Elementor page editor, so pages can be edited in a web browser.",
+    "stack": "WordPress, Elementor"
   },
   {
     "name": "Ask HN Digest",

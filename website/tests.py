@@ -220,6 +220,28 @@ class ProjectsPageTests(TestCase):
                     target = link.get("url") or reverse(link["route"])
                     self.assertContains(detail, f'href="{escape(target)}"')
 
+    def test_profiles_show_how_each_project_is_built(self):
+        page = self.client.get(reverse("products"))
+        for entry in page.context["active_entries"] + page.context["client_entries"]:
+            with self.subTest(project=entry["name"]):
+                detail = self.client.get(
+                    reverse("project-detail", args=[entry["slug"]])
+                )
+                self.assertContains(detail, escape(entry["how"]))
+                self.assertContains(detail, escape(entry["stack"]))
+                self.assertContains(detail, "built by LVTD</title>")
+                self.assertContains(detail, f'<a href="{reverse("services")}">')
+                for post in entry.get("related", []):
+                    url = reverse("blog-detail", args=[post["slug"]])
+                    self.assertContains(detail, f'href="{url}"', count=1)
+                    self.assertEqual(self.client.get(url).status_code, 200)
+
+    def test_website_builds_do_not_claim_the_business(self):
+        detail = self.client.get(reverse("project-detail", args=["meliora-advisory"]))
+        self.assertContains(detail, "Meliora Advisory website, built by LVTD</title>")
+        self.assertContains(detail, "LVTD does not own or operate the business.")
+        self.assertNotContains(detail, "Built by LVTD with")
+
     def test_products_open_their_profiles(self):
         page = self.client.get(reverse("products"))
         for slug in ("shiprust", "tastefulkit", "drape"):

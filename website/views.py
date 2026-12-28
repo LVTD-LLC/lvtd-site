@@ -29,7 +29,7 @@ PROJECTS = {
 # search engines ignore dates that don't match what they find on the page.
 PAGE_LASTMOD = {
     "home": "2026-12-26",
-    "products": "2026-12-12",
+    "products": "2026-12-28",
     "services": "2026-12-27",
     "games": "2026-12-12",
     "research": "2026-12-24",
@@ -40,7 +40,7 @@ PAGE_LASTMOD = {
     "media-kit": "2026-12-23",
     "terms-of-service": "2026-11-18",
     "privacy-policy": "2026-12-22",
-    "project-detail": "2026-11-18",
+    "project-detail": "2026-12-28",
 }
 
 
@@ -159,7 +159,17 @@ class ProjectDetailView(TemplateView):
         project = PROJECTS.get(kwargs["slug"])
         if project is None:
             raise Http404("Project not found")
-        return super().get_context_data(project=project, **kwargs)
+        title, description = f"{project['name']}, built by LVTD", project["description"]
+        if project["category"] == "Website build only":
+            title = f"{project['name']} website, built by LVTD"
+        else:
+            description += f" Built by LVTD with {project['stack']}."
+        return super().get_context_data(
+            project=project,
+            page_title=title,
+            page_description=description,
+            **kwargs,
+        )
 
 
 class ResearchView(PortfolioView):
