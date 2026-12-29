@@ -18,11 +18,15 @@ Claims the public site may make, with their source. Recheck a dated claim before
 | On December 27, 2026, the Built with Rust jobs board listed 50 jobs, added on 14 of the 16 days from December 11 to 26; at least three had been closed by the employer | builtwithrust.com sitemap and jobs feed (the feed stops at 50 entries, so use the sitemap for the total) | 2026-12-27 |
 | Nitpick left a score on 367 pull requests in 17 public LVTD repositories from December 13 to 26, 2026: 234 scored 5 out of 5 and 133 scored 4 or lower. Of 508 pull requests created there from December 14 to 26, 151 had no score | static/data/ai-code-review-record.csv, from the GitHub API | 2026-12-27 |
 | What each project is built with, how it works, and its key dates | Each project's public repository (README, TECH.md, dependency files, first commit) and static/data/mvp-timelines.csv; shiprust.com and djass.dev for those two, whose repositories are private; the public page source for Meliora Advisory | 2026-12-28 |
+| Our agents run on OpenClaw's scheduler, and tests on the nine sites in the case study run in GitHub Actions | The scheduled job itself; .github/workflows in each public repository | 2026-12-29 |
+| Where the four scheduling options run, and their limits | The documentation linked for each option in the case study | 2026-12-29 |
+| Claude Code followed the SEO change skill in six runs on a made-up site: two corrected a wrong fact, two improved an existing page, two stopped because tests were failing. None merged, and no page was viewed in a browser | Local test on December 29, 2026 with a stand-in for the GitHub CLI; record kept privately | 2026-12-29 |
 
 ## Do not claim
 
 - Traffic, ranking, or revenue results from the SEO agent. The case study counts changes, not outcomes.
 - That a person reviewed each SEO change. Most were merged without one.
+- That the SEO change skill improves traffic, or that it was tested on a real site or in Copilot.
 - That the audit fixes brought traffic, or how often AI assistants mention LVTD. Neither was measured.
 - Whether CiteGuild is a success, or how many members come back to search. Its public changelog only counts 134 MCP searches over 45 days to mid-December, 42 of which failed.
 - Client names, details, or metrics that are not already public.

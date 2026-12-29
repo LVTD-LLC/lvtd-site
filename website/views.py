@@ -35,7 +35,7 @@ PAGE_LASTMOD = {
     "research": "2026-12-24",
     "blog-list": "2026-12-27",
     "diamond-study": "2026-12-23",
-    "ai-steering": "2026-12-24",
+    "ai-steering": "2026-12-29",
     "jev-benchmark": "2026-09-29",
     "media-kit": "2026-12-23",
     "terms-of-service": "2026-11-18",

@@ -40,7 +40,7 @@ The benchmark canonical route has no trailing slash. The misspelled `/jev-bencha
 
 Inbound surfaces: benchmark introduction, homepage writing preview, and blog index. The article links to the benchmark, all four question pages, and supporting research.
 
-The case study is linked from /services/ (twice) and the blog index.
+The case study is linked from /services/ (twice), the AI automation examples, and the blog index. Its #skill section is linked from /ai-steering and the AI automation examples. Anchors: our skill for making one SEO change; a skill file you can download; tools for shipping SEO pages through pull requests.
 
 The MVP timelines article is linked from /services/ and the blog index. Anchors: how long six of our MVPs took; six MVP timelines; how to estimate your own MVP; what our first versions left out.
 
