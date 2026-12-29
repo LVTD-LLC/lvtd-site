@@ -8,7 +8,7 @@
 {% block twitter_description %}Which steering files each coding agent loads, what to put in them, and examples to copy from.{% endblock %}
 {% block structured_data %}
   {{ block.super }}
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"CollectionPage","name":"AI Steering Files","url":"{{ canonical_url }}","description":"Which steering files each AI coding agent loads, and what to put in them.","dateModified":"2026-12-24","publisher":{"@type":"Organization","name":"LVTD","url":"{{ site_url }}/"}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"CollectionPage","name":"AI Steering Files","url":"{{ canonical_url }}","description":"Which steering files each AI coding agent loads, and what to put in them.","dateModified":"2026-12-29","publisher":{"@type":"Organization","name":"LVTD","url":"{{ site_url }}/"}}</script>
 {% endblock %}
 {% block content %}
   <section class="py-12 sm:py-16">
@@ -45,7 +45,7 @@
     <p>We got this wrong ourselves. On December 24, 2026, nine of LVTD's 30 public repositories (not counting archives and forks) had a <code>CLAUDE.md</code>. Eight only mentioned <code>AGENTS.md</code> in words, and one was a symlink to it, which also works. We have switched <a href="https://github.com/LVTD-LLC/lvtd-site/blob/main/CLAUDE.md">this site's file</a> to the import.</p>
 
     <h2 id="skills">Steering files or skills?</h2>
-    <p>Use a steering file for facts and rules the agent needs in most sessions, such as the test command or a folder it must not touch. Use a <a href="https://code.claude.com/docs/en/skills">skill</a> for a procedure it needs now and then, such as a release checklist. A steering file usually loads at the start of every session. A skill's full text loads only when it is used.</p>
+    <p>Use a steering file for facts and rules the agent needs in most sessions, such as the test command or a folder it must not touch. Use a <a href="https://code.claude.com/docs/en/skills">skill</a> for a procedure it needs now and then, such as a release checklist. A steering file usually loads at the start of every session. A skill's full text loads only when it is used. For an example, download <a href="{% url 'blog-detail' 'seo-ai-agent-case-study' %}#skill">our skill for making one SEO change</a>.</p>
 
     <h2 id="start">Which files to write first</h2>
     <p>Write <code>AGENTS.md</code> first, and add another file when one topic outgrows it. In our 30 repositories, 19 have an <code>AGENTS.md</code>, 12 a <code>DESIGN.md</code>, nine a <code>PRODUCT.md</code>, and eight a <code>TECH.md</code>. No agent in the table loads those extra files from the repository root on its own, so list them in <code>AGENTS.md</code> and say when to read each one. Kiro loads them if you put them in <code>.kiro/steering/</code>.</p>

@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-29 - Tools and a skill file for SEO pull requests
+
+- Explain in the SEO agent case study which tools a development team needs to ship SEO pages through pull requests, with four ways to run a coding agent on a schedule.
+- Add a skill file to download, with the results of six trial runs on a sample website.
+- Link the skill from the AI steering guide and the AI automation examples.
+
 ## 2026-12-28 - How each project is built
 
 - Add a "How it's built" section to all 17 project pages: how the project works, what it's built with, key dates where public records show them, and links to related articles and our services.

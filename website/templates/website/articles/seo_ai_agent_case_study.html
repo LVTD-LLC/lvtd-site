@@ -11,7 +11,7 @@
 <p class="jr-lead">Between September 12 and December 21, 2026, our SEO agent merged <strong>496 pull requests</strong> on nine of our own websites. It wrote guides, corrected old ones, built small tools, and took pages out of search. All of it is public, so you can check the work yourself.</p>
 <p>This is a count of finished changes. It doesn't show how much traffic they brought, and we aren't claiming a number for that.</p>
 <div class="jr-verdict"><div><span>Merged changes</span><strong>496</strong><small>on nine public repositories</small></div><div><span>Changed a test file too</span><strong>280</strong><small>56% of the changes</small></div><div><span>Needed a follow-up within an hour</span><strong>19</strong><small>4% of the changes</small></div></div>
-<nav class="jev-toc" aria-label="In this article"><a href="#shipped">What it shipped</a> &middot; <a href="#examples">Examples</a> &middot; <a href="#run">How a run works</a> &middot; <a href="#broke">What broke</a> &middot; <a href="#your-site">On your site</a> &middot; <a href="#method">How we counted</a></nav>
+<nav class="jev-toc" aria-label="In this article"><a href="#shipped">What it shipped</a> &middot; <a href="#examples">Examples</a> &middot; <a href="#run">How a run works</a> &middot; <a href="#tools">Tools and a skill file</a> &middot; <a href="#broke">What broke</a> &middot; <a href="#your-site">On your site</a> &middot; <a href="#method">How we counted</a></nav>
 
 <h2 id="shipped">What the agent shipped</h2>
 <p>Each site gets its own scheduled run, usually once a day. A run picks one improvement and takes it from research to the live page.</p>
@@ -52,6 +52,34 @@
 </ol>
 <p>Half of these pull requests were open for less than three minutes, so nobody was reading each one closely before it went live. Rasul, who runs LVTD, chose that for SEO work on our own sites, and many of the descriptions say review was waived. That puts a lot of weight on the tests and the live check.</p>
 
+<h2 id="tools">What tools do you need to ship SEO pages through pull requests?</h2>
+<p>You don't need a special SEO product. A development team needs five things:</p>
+<ul>
+<li><strong>A coding agent</strong> that can change the site's code and open a pull request.</li>
+<li><strong>A schedule</strong>, so nobody has to remember to start it.</li>
+<li><strong>Search data.</strong> Search Console, Google's free report on how a site appears in search, is enough to begin.</li>
+<li><strong>Tests</strong> that run on every pull request, and a browser the agent can use to look at the page.</li>
+<li><strong>Written rules:</strong> what it may change, where facts come from, and when to stop.</li>
+</ul>
+<p>We start our runs with the scheduler in <a href="https://docs.openclaw.ai/automation/cron-jobs">OpenClaw</a>, the program our agents run in. Tests run in GitHub Actions. If your code is on GitHub, these can also start an agent on a schedule:</p>
+<ul id="schedulers">
+<li><strong><a href="https://code.claude.com/docs/en/routines">Claude Code scheduled tasks</a></strong> run in Anthropic's cloud. They're still a research preview, and by default they can only open a list of approved websites. A task belongs to one person's account, and its pull requests carry their name.</li>
+<li><strong><a href="https://code.claude.com/docs/en/github-actions#run-on-a-schedule">Claude Code GitHub Action</a></strong> runs in your own GitHub Actions. In a public repository, GitHub turns the schedule off after 60 days without activity.</li>
+<li><strong><a href="https://docs.github.com/en/copilot/concepts/agent-capabilities/agent-powered-workflows-and-operations/about-automations">GitHub Copilot automations</a></strong> run on GitHub, for private and internal repositories only. By default, tests don't run on their pull requests until someone with write access approves them. You can cap what each run spends.</li>
+<li><strong><a href="https://docs.github.com/en/copilot/concepts/agent-capabilities/agent-powered-workflows-and-operations/about-github-agentic-workflows">GitHub Agentic Workflows</a></strong> run in your GitHub Actions with Copilot, Claude, Codex, or Gemini. The agent can only read unless you list what else it may do, such as opening a pull request.</li>
+</ul>
+<p>We took these details from each product's documentation on December 29, 2026. We haven't run our SEO agent on any of the four.</p>
+<h3 id="skill">A skill file to start from</h3>
+<p>A skill is a file of instructions an agent opens when a task calls for it. We wrote a short one from what these 496 changes taught us. It allows one change per run, puts wrong facts ahead of new pages, and leaves merging to a person. That last rule is stricter than the one we use on our own sites.</p>
+<p><a href="{% static 'data/seo-change-skill.md' %}" download="SKILL.md">Download the SEO change skill</a>. For <a href="https://code.claude.com/docs/en/skills">Claude Code</a> or <a href="https://docs.github.com/en/copilot/how-tos/copilot-on-github/customize-copilot/customize-cloud-agent/add-skills">GitHub Copilot</a>, save it as <code>.claude/skills/seo-change/SKILL.md</code>. Fill in the list at the top, commit the file to your repository, then ask the agent to run the seo-change skill.</p>
+<p>We tried it in Claude Code on a small made-up website for a bicycle repair shop, twice in each of three situations. We used a stand-in for GitHub, so these weren't real pull requests:</p>
+<ul>
+<li><strong>A page gave the wrong repair time.</strong> Both runs corrected it, although the search data offered a more popular topic.</li>
+<li><strong>People looking for electric bike repairs found a page that never mentioned them.</strong> Both runs added the answer to that page. Neither wrote a new one.</li>
+<li><strong>The tests were already failing.</strong> Both runs stopped, changed nothing, and told the owner what needed fixing.</li>
+</ul>
+<p>The agent had no browser, so nobody checked the four changed pages at phone width. All four runs reported that. Six runs on a tiny site show that the agent can follow the file. They don't show that it will improve your search traffic.</p>
+
 <h2 id="broke">What broke</h2>
 <p>In 19 cases, the agent had to finish or fix its own change within an hour. Two problems kept coming back:</p>
 <ul>
@@ -77,6 +105,6 @@
 <p>We counted merged pull requests in LVTD's public repositories with "seo" in the branch name, from September 1 through December 21, 2026 (UTC). The first one was merged on September 12. All 496 came from the GitHub account our agents use. A person may have asked for some of them directly, and agent work under other branch names isn't included. Neither are our private repositories.</p>
 <p>For the 19 quick fixes, we read every SEO pull request merged within an hour of the previous one on the same site. We left out three that were separate pieces of work. Problems found later aren't in that number.</p>
 <p><a href="{% static 'data/seo-agent-pull-requests.csv' %}" download>Download the full list (CSV)</a>. It has the date, title, size, and link for each pull request.</p>
-<p class="jr-source">An LVTD agent wrote and published this article during a scheduled SEO run.</p>
+<p class="jr-source">An LVTD agent wrote and published this article during a scheduled SEO run. The section on tools and the skill file were added on December 29, 2026.</p>
 </div>
 {% endblock %}

@@ -752,7 +752,7 @@ class AISteeringTests(TestCase):
             "Gemini CLI",
         ):
             self.assertContains(response, f">{agent}</a></th>")
-        self.assertContains(response, '"dateModified":"2026-12-24"')
+        self.assertContains(response, '"dateModified":"2026-12-29"')
         self.assertContains(self.client.get(reverse("services")), 'href="/ai-steering"')
 
     def test_slash_variant_redirects_to_canonical_path(self):
@@ -812,6 +812,26 @@ class SeoAgentArticleTests(TestCase):
         self.assertEqual(
             list(map(int, published)), sorted(counts.values(), reverse=True)
         )
+
+    def test_section_links_have_targets(self):
+        content = self.client.get(self.url).content.decode()
+        targets = re.findall(r'href="#([\w-]+)"', content)
+        self.assertIn("tools", targets)
+        for target in targets:
+            self.assertIn(f'id="{target}"', content)
+
+    def test_skill_file_is_valid_and_linked(self):
+        text = (settings.BASE_DIR / "static/data/seo-change-skill.md").read_text()
+        _, frontmatter, body = text.split("---\n", 2)
+        fields = dict(line.split(": ", 1) for line in frontmatter.splitlines())
+        self.assertEqual(set(fields), {"name", "description"})
+        self.assertIn("never merge", body)
+        response = self.client.get(self.url)
+        self.assertContains(response, "data/seo-change-skill.md")
+        self.assertContains(response, f".claude/skills/{fields['name']}/SKILL.md")
+        self.assertContains(response, "a skill file to try.")
+        for source in (reverse("ai-steering"), AutomationExamplesArticleTests.url):
+            self.assertContains(self.client.get(source), f"{self.url}#skill")
 
 
 class MvpTimelineArticleTests(TestCase):
