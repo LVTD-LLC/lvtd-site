@@ -5,7 +5,7 @@ from django.db import migrations
 SLUG = "ai-agent-mistakes"
 EXAMPLES = "ai-automation-examples"
 DEFAULTS = {
-    "title": "AI agent mistakes: 47 real examples from our own work",
+    "title": "AI agent mistakes: 50 real examples from our own work",
     "summary": (
         "Our AI agents shipped these mistakes, and all had passed automated checks. "
         "See what went wrong, how long each lasted, and what to ask."

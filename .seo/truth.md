@@ -22,11 +22,11 @@ Claims the public site may make, with their source. Recheck a dated claim before
 | Where the four scheduling options run, and their limits | The documentation linked for each option in the case study | 2026-12-29 |
 | Claude Code followed the SEO change skill in six runs on a made-up site: two corrected a wrong fact, two improved an existing page, two stopped because tests were failing. None merged, and no page was viewed in a browser | Local test on December 29, 2026 with a stand-in for the GitHub CLI; record kept privately | 2026-12-29 |
 | Claude and GPT token prices, cache prices, and long-request limits in the AI agent cost calculator | website/data/agent_prices.json, from the price pages linked there. Recheck when a vendor changes prices or releases a model, and by 2027-02 | 2026-12-30 |
-| 47 mistakes in 14 public repositories were shipped by our agents' GitHub account and fixed by it from December 1 to 29, 2026; all 44 changes that caused them had passed their automated checks; 31 were fixed within an hour and 10 lasted over a day | static/data/ai-agent-mistakes.csv, from the GitHub API; the choice and grouping of mistakes is our judgment | 2026-12-30 |
+| 50 mistakes in 14 public repositories were shipped by our agents' GitHub account and fixed by it from December 1 to 29, 2026; all 46 changes that caused them had passed their automated checks; 32 were fixed within an hour and 12 lasted over a day | static/data/ai-agent-mistakes.csv, from the GitHub API; the choice and grouping of mistakes is our judgment | 2026-12-30 |
 
 ## Do not claim
 
-- An error rate for our agents. The 47 mistakes are only those noticed, fixed, and traced to an earlier change.
+- An error rate for our agents. The 50 mistakes are only those noticed, fixed, and traced to an earlier change.
 - That the AI agent cost calculator matches a real invoice, or what our own agents cost to run. We haven't compared or published either.
 - Traffic, ranking, or revenue results from the SEO agent. The case study counts changes, not outcomes.
 - That a person reviewed each SEO change. Most were merged without one.

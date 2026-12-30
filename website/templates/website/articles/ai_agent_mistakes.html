@@ -8,9 +8,9 @@
 {% block byline %}LVTD{% endblock %}
 {% block article_body %}
 <div class="jev-story jr-story">
-<p class="jr-lead">We traced 47 mistakes that our AI agents shipped and then fixed in December 2026. <strong>Every change that caused one had passed its automated checks.</strong> Most were fixed within an hour. Where we know how a mistake was found, it was usually by opening the live site.</p>
-<p>The ones that lasted were different. The page looked fine, but the product did the wrong thing. If you're deciding whether to let an AI agent work on your business, those are the ones to plan for.</p>
-<div class="jr-verdict"><div><span>Mistakes traced</span><strong>47</strong><small>in 14 public code repositories</small></div><div><span>Fixed within an hour</span><strong>31</strong><small>counted from release to fix</small></div><div><span>Lasted more than a day</span><strong>10</strong><small>9 of them in what the product does</small></div></div>
+<p class="jr-lead">We traced 50 mistakes that our AI agents shipped and that were fixed in December 2026. <strong>Every change that caused one had passed its automated checks.</strong> Most were fixed within an hour. Where we know how a mistake was found, it was usually by opening the live site.</p>
+<p>Most of the ones that lasted were different: the page looked fine, but the product did the wrong thing. If you're deciding whether to let an AI agent work on your business, those are the ones to plan for.</p>
+<div class="jr-verdict"><div><span>Mistakes traced</span><strong>50</strong><small>in 14 public code repositories</small></div><div><span>Fixed within an hour</span><strong>32</strong><small>counted from release to fix</small></div><div><span>Lasted more than a day</span><strong>12</strong><small>9 of them in what the product does</small></div></div>
 <nav class="jev-toc" aria-label="In this article"><a href="#mistakes">What went wrong</a> &middot; <a href="#tests">Why tests missed them</a> &middot; <a href="#slow">The slow ones</a> &middot; <a href="#caught">What caught them</a> &middot; <a href="#ask">What to ask</a> &middot; <a href="#method">How we counted</a></nav>
 
 <h2 id="mistakes">What mistakes do AI agents make?</h2>
@@ -18,9 +18,9 @@
 <div class="jev-table-wrap" tabindex="0" role="region" aria-label="Mistakes by kind and time to fix"><table>
 <thead><tr><th scope="col">Mistake in</th><th scope="col">Total</th><th scope="col">Under 1 hour</th><th scope="col">1 to 24 hours</th><th scope="col">Over a day</th></tr></thead>
 <tbody id="by-kind">
-<tr><th scope="row">What the product does</th><td>18</td><td>8</td><td>1</td><td>9</td></tr>
+<tr><th scope="row">What the product does</th><td>19</td><td>9</td><td>1</td><td>9</td></tr>
 <tr><th scope="row">How a page looks</th><td>17</td><td>16</td><td>0</td><td>1</td></tr>
-<tr><th scope="row">What a page says</th><td>12</td><td>7</td><td>5</td><td>0</td></tr>
+<tr><th scope="row">What a page says</th><td>14</td><td>7</td><td>5</td><td>2</td></tr>
 </tbody></table></div>
 <h3>What the product does</h3>
 <p>PGSandbox's new waitlist form <a href="https://github.com/LVTD-LLC/pgsandbox/pull/200">couldn't be submitted</a>, because its bot check never appeared. SavedTrail's browser extension <a href="https://github.com/LVTD-LLC/savedtrail/pull/22">opened a new tab</a> every time it saved something.</p>
@@ -30,27 +30,27 @@
 <p>Some were plain errors, such as <a href="https://github.com/LVTD-LLC/builtwithrust/pull/108">leaving two games out</a> of a list of 26. Others were true until we changed the product. Staleaway started charging, and <a href="https://github.com/LVTD-LLC/staleaway/pull/97">six of its pages still said it was free</a> until the next day.</p>
 
 <h2 id="tests">Why did the tests miss them?</h2>
-<p>An automated test answers the question someone thought to ask. The 47 mistakes came from 44 changes, and all 44 had passed the checks that run before release. A check that a page loads won't notice that its table is cut off on a phone.</p>
+<p>An automated test answers the question someone thought to ask. The 50 mistakes came from 46 changes, and all 46 had passed the checks that run before release. A check that a page loads won't notice that its table is cut off on a phone.</p>
 <p>When an agent writes the code and the test together, they can also share the same blind spot. <a href="https://nitpick.sh/blog/review-ai-generated-code">Our guide to reviewing AI-generated code</a> shows an example that passes its tests and is still wrong.</p>
 <p>Adding a test after a mistake helps only if it covers more than the page that broke. On December 9, code examples pushed a Built with Rust page far past the edge of a phone screen. The agent <a href="https://github.com/LVTD-LLC/builtwithrust/pull/82">fixed it and added a check</a> for that page. Nine days later, <a href="https://github.com/LVTD-LLC/builtwithrust/pull/105">the same thing happened</a> on another page of the same site.</p>
 
 <h2 id="slow">Which mistakes lasted longest?</h2>
-<p>These are the five slowest fixes. Only the Nitpick one could be seen by looking at a page.</p>
+<p>These are the five slowest fixes. Only the last one could be seen by looking at a page.</p>
 <figure class="jev-chart">
 <figcaption>Days from release to fix</figcaption>
 <ol class="jr-bars" id="slowest"><li><div class="jr-row-label"><span>CiteGuild</span><strong>129 days</strong></div><p class="jr-value-meta">A redirect sent AI agents through <a href="https://github.com/LVTD-LLC/citeguild/pull/130">an unencrypted address</a>. For some of them, that could have exposed a member's access key.</p></li>
 <li><div class="jr-row-label"><span>CiteGuild</span><strong>14 days</strong></div><p class="jr-value-meta">A script we published for checking quotes <a href="https://github.com/LVTD-LLC/citeguild/pull/169">ignored currency signs</a>, so $29 matched a page that said 29 euros.</p></li>
 <li><div class="jr-row-label"><span>Built with Rust</span><strong>10 days</strong></div><p class="jr-value-meta">Office jobs gave Google <a href="https://github.com/LVTD-LLC/builtwithrust/pull/109">an address in the wrong format</a>.</p></li>
-<li><div class="jr-row-label"><span>Nitpick</span><strong>5 days</strong></div><p class="jr-value-meta">Two pages were <a href="https://github.com/LVTD-LLC/nitpick/pull/29">wider than a small phone screen</a>.</p></li>
-<li><div class="jr-row-label"><span>PGSandbox</span><strong>4 days</strong></div><p class="jr-value-meta">Our visitor statistics <a href="https://github.com/LVTD-LLC/pgsandbox/pull/207">never counted ordinary waitlist requests</a>.</p></li></ol>
+<li><div class="jr-row-label"><span>PGSandbox</span><strong>5 days</strong></div><p class="jr-value-meta">The privacy page didn't say <a href="https://github.com/LVTD-LLC/pgsandbox/pull/210">what the waitlist form stores</a>.</p></li>
+<li><div class="jr-row-label"><span>Nitpick</span><strong>5 days</strong></div><p class="jr-value-meta">Footer links made the homepage <a href="https://github.com/LVTD-LLC/nitpick/pull/29">wider than a small phone screen</a>.</p></li></ol>
 </figure>
 
 <h2 id="caught">What caught them?</h2>
 <ul>
-<li><strong>Looking at the live site: 18.</strong> After a release, the agent opened the page or used the feature. Ten of these were fixed within 12 minutes.</li>
+<li><strong>Looking at the live site: 17.</strong> The agent opened the page or used the feature, usually right after a release. Ten of these were fixed within 12 minutes.</li>
 <li><strong>A second read: 4.</strong> A separate check compared the finished article with its sources or looked at the finished page.</li>
-<li><strong>Real use or an outside tool: 3.</strong> Google's Search Console, for example, <a href="https://github.com/LVTD-LLC/builtwithrust/pull/93">flagged the remote job listings</a>.</li>
-<li><strong>Not recorded: 22.</strong> The description says what was fixed, but not how it was noticed.</li>
+<li><strong>Real use or an outside tool: 3.</strong> Google's Search Console, for example, <a href="https://github.com/LVTD-LLC/builtwithrust/pull/93">flagged one of our remote job listings</a>.</li>
+<li><strong>Not recorded: 26.</strong> The description says what was fixed, but not how it was noticed.</li>
 </ul>
 <p>Anthropic, which makes the Claude models, gives similar advice in its <a href="https://code.claude.com/docs/en/best-practices#give-claude-a-check-to-run">guide to its coding agent</a>: ask for evidence, such as a screenshot, because "All tests pass" on its own "tells you very little".</p>
 
@@ -59,18 +59,18 @@
 <ol class="jr-next">
 <li><strong>Can I see a mistake it made, and the fix?</strong> Anyone who runs agents on real work will have some.</li>
 <li><strong>Who looks at the finished result?</strong> It can be the agent, but it has to open the real page, on a phone as well as a computer.</li>
-<li><strong>What could break without anyone noticing?</strong> List the forms, payments, emails, and reports. Try each one from start to finish after a change. Then check a few days later that the numbers still arrive.</li>
+<li><strong>What could break without anyone noticing?</strong> List the forms, payments, emails, and reports. Try each one from start to finish after a change. Then check a few days later that the numbers still arrive. Ours <a href="https://github.com/LVTD-LLC/pgsandbox/pull/207">missed ordinary waitlist requests</a> for four days.</li>
 <li><strong>When the product changes, which pages become wrong?</strong> Search the whole site for the old price or claim in the same piece of work.</li>
 <li><strong>Does the fix cover every page?</strong> A check for one page won't protect the next one.</li>
 <li><strong>What can't be undone?</strong> A web page can be corrected in minutes. A sent email or a charged card can't, so have a person approve those first.</li>
 </ol>
 <p>Checking and fixing take time, so include them in the price of the work. <a href="{% url 'agent-cost' %}">Our AI agent cost calculator</a> has a field for each. To see what our agents do when things go right, read <a href="{% url 'blog-detail' 'ai-automation-examples' %}">four jobs our agents do</a>. We also <a href="{% url 'services' %}">set up agents for other businesses</a>.</p>
 
-<h2 id="rate">Is 47 a lot?</h2>
-<p>We can't give you an error rate. The same agent account merged 658 changes in our public repositories from December 1 to 29, but dividing 47 by 658 would be misleading. We counted only mistakes that were noticed, fixed, and traced to an earlier change. There are others we left out, and probably some nobody has found yet.</p>
+<h2 id="rate">Is 50 a lot?</h2>
+<p>We can't give you an error rate. The same agent account merged 658 changes in our public repositories from December 1 to 29, but dividing 50 by 658 would be misleading. We counted only mistakes that were noticed, fixed, and traced to an earlier change. There are others we left out, and probably some nobody has found yet.</p>
 
 <h2 id="method">How we counted</h2>
-<p>We searched the descriptions of those 658 merged pull requests, which are bundles of code changes, for signs of a repair, and read the ones that matched. We kept a fix when it corrected something wrong and we could identify the earlier change that caused it, from the description or the code's history. Both changes had to come from the GitHub account our agents use. A person may have asked for some of them.</p>
+<p>We searched the descriptions of those 658 merged pull requests, which are bundles of code changes, for signs of a repair, and read the ones that matched. We kept a fix when it corrected something wrong and we could identify the earlier change that caused it, from the description or the code's history. If several changes contributed, the list links the main one. Both changes had to come from the GitHub account our agents use. A person may have asked for some of them.</p>
 <p>We left out:</p>
 <ul>
 <li>mistakes in changes made from Rasul's own account (he runs LVTD)</li>
@@ -79,7 +79,7 @@
 <li>fixes we couldn't trace to one earlier change, and all our private repositories</li>
 </ul>
 <p>An agent sorted the mistakes into groups, so another reader might move a few. Times run from merging the change to merging the fix. Each release takes a few more minutes to reach the site. Quick fixes often name the change they repair, which makes them easier to trace, so our list probably has too many fast ones.</p>
-<p><a href="{% static 'data/ai-agent-mistakes.csv' %}" download>Download all 47 mistakes (CSV)</a>, with a link to each change and its fix.</p>
+<p><a href="{% static 'data/ai-agent-mistakes.csv' %}" download>Download all 50 mistakes (CSV)</a>, with a link to each change and its fix.</p>
 <p class="jr-source">An LVTD agent wrote and published this article during a scheduled run.</p>
 </div>
 {% endblock %}
