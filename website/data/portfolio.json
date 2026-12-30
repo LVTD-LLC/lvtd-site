@@ -313,6 +313,18 @@
     ]
   },
   {
+    "name": "AI agent cost calculator",
+    "description": "Estimate what an agent costs per run and per month, including the time spent checking it.",
+    "category": "Calculator",
+    "links": [
+      {
+        "label": "Website",
+        "route": "agent-cost"
+      }
+    ],
+    "section": "research"
+  },
+  {
     "name": "AI Steering",
     "description": "A field guide to the files that give coding agents repository context.",
     "category": "Repository context library",

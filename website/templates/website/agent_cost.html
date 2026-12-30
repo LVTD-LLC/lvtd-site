@@ -1,0 +1,132 @@
+{% extends "website/base.html" %}
+{% load static %}
+{% block title %}AI Agent Cost Calculator: Per Run and Per Month | LVTD{% endblock %}
+{% block description %}Estimate what an AI agent costs per run and per month, including the time people spend checking it. Uses Claude and GPT prices from December 2026.{% endblock %}
+{% block og_title %}AI agent cost calculator{% endblock %}
+{% block og_description %}Estimate what an AI agent costs per run and per month, including the time people spend checking it.{% endblock %}
+{% block twitter_title %}AI agent cost calculator{% endblock %}
+{% block twitter_description %}Estimate what an AI agent costs per run and per month, including the time people spend checking it.{% endblock %}
+{% block structured_data %}
+  {{ block.super }}
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"AI agent cost calculator","url":"{{ canonical_url }}","description":"Estimates what an AI agent costs per run and per month, including the time people spend checking it.","applicationCategory":"BusinessApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"dateModified":"{{ page_updated }}","publisher":{"@type":"Organization","name":"LVTD","url":"{{ site_url }}/"}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Research","item":"{{ site_url }}{% url 'research' %}"},{"@type":"ListItem","position":2,"name":"AI agent cost calculator","item":"{{ canonical_url }}"}]}</script>
+{% endblock %}
+{% block content %}
+<div class="cost-page">
+<header class="cost-header">
+  <a class="text-sm muted underline" href="{% url 'research' %}">Research</a>
+  <h1>AI agent cost calculator</h1>
+  <p class="hero-text">Describe one job to see what an AI agent would cost per run and per month, next to doing the same work by hand. It starts with a made-up example: sorting {{ job.runs }} customer emails a month and drafting the replies.</p>
+</header>
+
+<div class="cost-tool">
+  <form id="agent-cost" novalidate autocomplete="off">
+    <fieldset>
+      <legend>The job</legend>
+      <label><span>Runs a month</span><input type="number" name="runs" value="{{ job.runs }}" min="0" max="1000000" step="1" inputmode="numeric" aria-describedby="h-runs"><small id="h-runs">How many emails, invoices, or requests it handles.</small></label>
+      <label><span>Minutes by hand</span><input type="number" name="hand" value="{{ job.hand }}" min="0" max="10000" step="any" inputmode="decimal" aria-describedby="h-hand"><small id="h-hand">What one takes a person today.</small></label>
+      <label><span>Minutes to check</span><input type="number" name="check" value="{{ job.check }}" min="0" max="10000" step="any" inputmode="decimal" aria-describedby="h-check"><small id="h-check">Average per run. Use 0.5 if you check one in four for two minutes.</small></label>
+      <label><span>Runs redone by hand (%)</span><input type="number" name="redo" value="{{ job.redo }}" min="0" max="100" step="any" inputmode="decimal" aria-describedby="h-redo"><small id="h-redo">The ones the agent gets wrong or can't finish.</small></label>
+      <label><span>Cost of an hour of work ($)</span><input type="number" name="rate" value="{{ job.rate }}" min="0" max="10000" step="any" inputmode="decimal" aria-describedby="h-rate"><small id="h-rate">Pay plus taxes and benefits.</small></label>
+      <label><span>Hosting and tools a month ($)</span><input type="number" name="fixed" value="{{ job.fixed }}" min="0" max="1000000" step="any" inputmode="decimal" aria-describedby="h-fixed"><small id="h-fixed">A server, or a subscription the agent needs.</small></label>
+    </fieldset>
+    <fieldset>
+      <legend>The agent</legend>
+      <label class="cost-wide"><span>AI model</span>
+        <select name="model">
+          {% for model in models %}<option value="{{ model.id }}"{% if model.id == model_id %} selected{% endif %}>{{ model.name }}</option>
+          {% endfor %}<option value="other">Another model: enter its prices</option>
+        </select>
+      </label>
+      <div class="cost-custom" data-custom hidden>
+        <p>Dollars per million tokens, from the provider's price list.</p>
+        <label><span>Input price</span><input type="number" name="p_input" value="2" min="0" max="10000" step="any" inputmode="decimal"></label>
+        <label><span>Output price</span><input type="number" name="p_output" value="10" min="0" max="10000" step="any" inputmode="decimal"></label>
+        <label><span>Cached input price</span><input type="number" name="p_read" value="0.1" min="0" max="10000" step="any" inputmode="decimal"></label>
+        <label><span>Cache write price</span><input type="number" name="p_write" value="2.5" min="0" max="10000" step="any" inputmode="decimal"></label>
+      </div>
+      <label><span>Steps in a run</span><input type="number" name="steps" value="{{ job.steps }}" min="1" max="1000" step="1" inputmode="numeric" aria-describedby="h-steps"><small id="h-steps">One each time it uses a tool, plus one for the final answer.</small></label>
+      <label><span>Tokens at the start</span><input type="number" name="start" value="{{ job.start }}" min="0" max="1000000" step="1" inputmode="numeric" aria-describedby="h-start"><small id="h-start">Your instructions, its list of tools, and the request.</small></label>
+      <label><span>Tokens read per step</span><input type="number" name="added" value="{{ job.added }}" min="0" max="1000000" step="1" inputmode="numeric" aria-describedby="h-added"><small id="h-added">A <a href="{{ sources.Anthropic }}">typical web page</a> is about 2,500.</small></label>
+      <label><span>Tokens written per step</span><input type="number" name="written" value="{{ job.written }}" min="0" max="1000000" step="1" inputmode="numeric" aria-describedby="h-written"><small id="h-written">Include the model's thinking, which you also pay for.</small></label>
+      <label class="cost-check"><input type="checkbox" name="cache" checked><span>Reuse earlier text at the cached price</span></label>
+    </fieldset>
+    <button type="reset" class="btn btn-secondary" hidden>Reset to the example</button>
+  </form>
+
+  <section id="agent-results" class="cost-results" aria-labelledby="results-title">
+    <h2 id="results-title">Estimated cost</h2>
+    <p id="agent-error" class="cost-error" role="alert" hidden></p>
+    <dl class="cost-totals">
+      <div><dt>With the agent, a month</dt><dd data-out="agent">${{ result.agent|floatformat:"2g" }}</dd></div>
+      <div><dt>By hand, a month</dt><dd data-out="by_hand">${{ result.by_hand|floatformat:"2g" }}</dd></div>
+      <div><dt data-out="difference_label">Agent costs less by</dt><dd data-out="difference">${{ difference|floatformat:"2g" }}</dd></div>
+      <div><dt>AI model, one run</dt><dd data-out="run">${{ result.run|floatformat:3 }}</dd></div>
+    </dl>
+    <h3>Where the agent's monthly cost goes</h3>
+    <ul class="cost-bars">
+      {% for key, label, value, share in bars %}<li><div><span>{{ label }}</span><strong data-out="{{ key }}">${{ value|floatformat:"2g" }}</strong></div><div class="cost-rail" aria-hidden="true"><span data-bar="{{ key }}" style="width: {{ share|floatformat:"2u" }}%"></span></div></li>
+      {% endfor %}
+    </ul>
+    <p class="cost-note" data-out="break_even">The agent stops saving money when checking takes more than {{ result.break_even|floatformat:1 }} minutes a run.</p>
+    <p class="cost-note" data-long hidden>This run grows past a million tokens. A real agent would have to shorten the conversation first, so treat the model cost as too high.</p>
+    <noscript><p class="cost-note">The calculator needs JavaScript. These are the results for the example.</p></noscript>
+  </section>
+</div>
+
+<div class="cost-text">
+<h2 id="monthly">How much does an AI agent cost per month?</h2>
+<p>In our example, the AI model costs about <strong>${{ result.model|floatformat:0 }} a month</strong>, or {{ run_cents|floatformat:0 }} cents a run. The whole job costs ${{ result.agent|floatformat:0 }}, because {{ people_share|floatformat:0 }}% of it is people checking drafts and redoing the bad ones.</p>
+<p>The split depends on the job. The model's share grows when an agent runs for hundreds of steps, uses an expensive model, or works without review. Change the numbers above to see where your money would go.</p>
+
+<h2 id="models">The same job on eight models</h2>
+<p>This table follows the numbers you enter. It shows only what the model costs in a month, without people or hosting.</p>
+<div class="steering-table" tabindex="0" role="region" aria-labelledby="models">
+<table>
+<thead><tr><th scope="col">Model</th><th scope="col">Monthly cost, cached</th><th scope="col">Monthly cost, not cached</th><th scope="col">Input / output price</th><th scope="col">Cached / cache write price</th></tr></thead>
+<tbody>
+{% for model in models %}<tr><th scope="row">{{ model.name }}</th><td data-out="cached-{{ model.id }}">${{ model.cached|floatformat:"2g" }}</td><td data-out="uncached-{{ model.id }}">${{ model.uncached|floatformat:"2g" }}</td><td>${{ model.prices.input|floatformat:2 }} / ${{ model.prices.output|floatformat:2 }}</td><td>${{ model.prices.read|floatformat:2 }} / ${{ model.write_price }}</td></tr>
+{% endfor %}</tbody>
+</table>
+</div>
+<p class="steering-note">Prices are in US dollars per million tokens, from <a href="{{ sources.Anthropic }}">Anthropic</a> and <a href="{{ sources.OpenAI }}">OpenAI</a>, checked on {{ checked|date:"F j, Y" }}. Claude Haiku 5.5 costs more when a request is over 100,000 tokens, and the GPT models when it's over 272,000. The calculator includes that.</p>
+<p>A cheaper model isn't always cheaper overall. If it doubles the runs you redo by hand, compare that cost with what you saved on the model. Try both on the same 20 real requests before you choose.</p>
+
+<h2 id="steps">Why the number of steps matters so much</h2>
+<p>At every step, the model works through the whole conversation again: your instructions, everything the agent has read, and everything it has written. You pay for that text each time. Without caching, a run with twice the steps costs more than twice as much.</p>
+<p>In the example, going from {{ job.steps }} steps to {{ double_steps }} takes one run from ${{ uncached_run|floatformat:2 }} to ${{ uncached_double|floatformat:2 }} without caching. With caching, the provider charges less for text it has already seen, and the same change goes from ${{ result.run|floatformat:2 }} to ${{ cached_double|floatformat:2 }}.</p>
+<p>So before you switch models, check that caching works, give the agent fewer tools, and have it read the part of a document it needs instead of all of it.</p>
+
+<h2 id="your-numbers">How to find your own numbers</h2>
+<ol class="cost-list">
+<li><strong>Time the work first.</strong> Do ten real ones by hand and note the minutes.</li>
+<li><strong>Run the agent on 20 past requests.</strong> The provider reports the tokens used with every response. Take the averages from there.</li>
+<li><strong>Time the checking too.</strong> Include opening the draft, reading the original, and fixing small things.</li>
+<li><strong>Count the ones you'd redo.</strong> Twenty runs give you a rough share. Count again after the first month.</li>
+</ol>
+<p>If you don't know which job to start with, these are <a href="{% url 'blog-detail' 'ai-automation-examples' %}#first-job">five questions for choosing one</a>.</p>
+
+<h2 id="method">How we calculate it</h2>
+<ul class="cost-list">
+<li><strong>Text sent at each step:</strong> the starting tokens, plus everything read and written in the steps before it.</li>
+<li><strong>With caching:</strong> new text is charged at the cache write price and earlier text at the cached price. We assume every run starts with an empty cache, and that steps follow each other within minutes, before the cache expires.</li>
+<li><strong>Without caching:</strong> all of it is charged at the input price.</li>
+<li><strong>People:</strong> checking time for every run, plus the full time by hand for each run that's redone.</li>
+</ul>
+<p>The <a href="https://github.com/LVTD-LLC/lvtd-site/blob/main/website/agent_cost.py">formulas</a> and <a href="https://github.com/LVTD-LLC/lvtd-site/blob/main/website/data/agent_prices.json">prices</a> are public. The calculation happens in your browser, and we don't collect the numbers you enter.</p>
+
+<h2 id="limits">What it leaves out</h2>
+<ul class="cost-list">
+<li>The cost of building the agent. Divide it by the monthly difference to see how many months it takes to earn back.</li>
+<li>Charges for extras such as web search, volume discounts, and slower or faster processing.</li>
+<li>Flat-price plans. If your agent runs on a subscription, put its price under hosting and tools, and enter zero for the three token fields.</li>
+<li>The limit on how much text a model can take at once. It's up to <a href="{{ sources.Anthropic }}#long-context-pricing">a million tokens</a> on the larger Claude models. Agents shorten the conversation before they reach it, so our estimate is too high for very long runs.</li>
+<li>The cost of a mistake nobody catches. For some jobs that matters more than everything else here.</li>
+</ul>
+<p>This is an estimate, and we haven't compared it with a real invoice. Set a spending limit with your provider before the first run.</p>
+<p>We <a href="{% url 'services' %}">set up AI agents for other businesses</a> and run <a href="{% url 'blog-detail' 'seo-ai-agent-case-study' %}">our own</a>.</p>
+</div>
+</div>
+{{ models_json|json_script:"agent-models" }}
+<script defer src="{% static 'js/agent-cost.js' %}"></script>
+{% endblock %}

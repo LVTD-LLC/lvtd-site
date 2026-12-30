@@ -21,9 +21,11 @@ Claims the public site may make, with their source. Recheck a dated claim before
 | Our agents run on OpenClaw's scheduler, and tests on the nine sites in the case study run in GitHub Actions | The scheduled job itself; .github/workflows in each public repository | 2026-12-29 |
 | Where the four scheduling options run, and their limits | The documentation linked for each option in the case study | 2026-12-29 |
 | Claude Code followed the SEO change skill in six runs on a made-up site: two corrected a wrong fact, two improved an existing page, two stopped because tests were failing. None merged, and no page was viewed in a browser | Local test on December 29, 2026 with a stand-in for the GitHub CLI; record kept privately | 2026-12-29 |
+| Claude and GPT token prices, cache prices, and long-request limits in the AI agent cost calculator | website/data/agent_prices.json, from the price pages linked there. Recheck when a vendor changes prices or releases a model, and by 2027-02 | 2026-12-30 |
 
 ## Do not claim
 
+- That the AI agent cost calculator matches a real invoice, or what our own agents cost to run. We haven't compared or published either.
 - Traffic, ranking, or revenue results from the SEO agent. The case study counts changes, not outcomes.
 - That a person reviewed each SEO change. Most were merged without one.
 - That the SEO change skill improves traffic, or that it was tested on a real site or in Copilot.

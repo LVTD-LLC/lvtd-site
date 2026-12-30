@@ -1,0 +1,17 @@
+{
+  "checked": "2026-12-30",
+  "sources": {
+    "Anthropic": "https://platform.claude.com/docs/en/about-claude/pricing",
+    "OpenAI": "https://developers.openai.com/api/docs/pricing"
+  },
+  "models": [
+    {"id": "claude-haiku-5-5", "name": "Claude Haiku 5.5", "vendor": "Anthropic", "prices": {"input": 0.10, "write": 0.125, "read": 0.01, "output": 0.50}, "long_over": 100000, "long_prices": {"input": 0.50, "write": 0.625, "read": 0.05, "output": 2.50}},
+    {"id": "gpt-6-luna", "name": "GPT-6 Luna", "vendor": "OpenAI", "prices": {"input": 0.10, "write": 0.125, "read": 0.01, "output": 0.50}, "long_over": 272000, "long_prices": {"input": 0.20, "write": 0.25, "read": 0.02, "output": 0.75}},
+    {"id": "gpt-6-1-terra", "name": "GPT-6.1 Terra", "vendor": "OpenAI", "prices": {"input": 1.00, "write": 1.25, "read": 0.05, "output": 5.00}, "long_over": 272000, "long_prices": {"input": 2.00, "write": 2.50, "read": 0.10, "output": 7.50}},
+    {"id": "claude-sonnet-5-6", "name": "Claude Sonnet 5.6", "vendor": "Anthropic", "prices": {"input": 2.00, "write": 2.50, "read": 0.10, "output": 10.00}},
+    {"id": "gpt-6-2-sol", "name": "GPT-6.2 Sol", "vendor": "OpenAI", "prices": {"input": 2.00, "write": 2.50, "read": 0.10, "output": 10.00}, "long_over": 272000, "long_prices": {"input": 4.00, "write": 5.00, "read": 0.20, "output": 15.00}},
+    {"id": "claude-opus-5-6", "name": "Claude Opus 5.6", "vendor": "Anthropic", "prices": {"input": 4.00, "write": 5.00, "read": 0.20, "output": 20.00}},
+    {"id": "claude-fable-5-2", "name": "Claude Fable 5.2", "vendor": "Anthropic", "prices": {"input": 8.00, "write": 10.00, "read": 0.20, "output": 40.00}},
+    {"id": "gpt-6-3-astra", "name": "GPT-6.3 Astra", "vendor": "OpenAI", "prices": {"input": 8.00, "write": 10.00, "read": 0.40, "output": 40.00}, "long_over": 272000, "long_prices": {"input": 16.00, "write": 20.00, "read": 0.80, "output": 60.00}}
+  ]
+}
