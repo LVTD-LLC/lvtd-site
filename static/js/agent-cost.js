@@ -38,7 +38,10 @@
   const form = document.querySelector('#agent-cost');
   if (!form) return;
   const models = JSON.parse(document.querySelector('#agent-models').textContent);
+  const page = document.querySelector('.cost-page');
   const results = document.querySelector('#agent-results');
+  const status = document.querySelector('#agent-status');
+  let announce;
   const error = document.querySelector('#agent-error');
   const custom = form.querySelector('[data-custom]');
   const out = (name) => document.querySelectorAll(`[data-out="${name}"]`);
@@ -56,25 +59,33 @@
       if (input.closest('[hidden]')) return;
       const ok = input.value.trim() !== '' && input.checkValidity();
       input.setAttribute('aria-invalid', String(!ok));
+      const hints = (input.getAttribute('aria-describedby') || '').split(' ').filter((id) => id && id !== 'agent-error');
+      if (!ok) hints.push('agent-error');
+      if (hints.length) input.setAttribute('aria-describedby', hints.join(' '));
+      else input.removeAttribute('aria-describedby');
       if (ok) values[input.name] = input.valueAsNumber;
       else bad.push(input);
     });
     return { values, bad };
   }
 
-  function update() {
+  function update(event) {
+    clearTimeout(announce);
     const other = form.elements.model.value === 'other';
     custom.hidden = !other;
     const { values: job, bad } = read();
     error.hidden = bad.length === 0;
-    results.classList.toggle('cost-stale', bad.length > 0);
+    page.classList.toggle('cost-stale', bad.length > 0);
     if (bad.length) {
       const input = bad[0];
       const name = input.labels[0].querySelector('span').textContent;
       const whole = input.step === '1' ? 'a whole number' : 'a number';
-      error.textContent = `${name}: enter ${whole} from ${Number(input.min).toLocaleString('en-US')} to ${Number(input.max).toLocaleString('en-US')}. The results will update when it's fixed.`;
+      const message = `${name}: enter ${whole} from ${Number(input.min).toLocaleString('en-US')} to ${Number(input.max).toLocaleString('en-US')}. The results will update when it's fixed.`;
+      // Rewriting the same text would make screen readers repeat it.
+      if (error.textContent !== message) error.textContent = message;
       return;
     }
+    error.textContent = '';
     const cache = form.elements.cache.checked;
     const model = other
       ? { prices: { input: job.p_input, read: job.p_read, write: job.p_write, output: job.p_output } }
@@ -90,19 +101,25 @@
     show('difference', perMonth(Math.abs(difference)));
     let note = '';
     if (result.break_even === null) note = 'Add runs and an hourly cost to compare the agent with doing the work by hand.';
-    else if (result.break_even <= 0) note = 'At these numbers the agent costs more than doing the work by hand, even if nobody checks it.';
-    else note = `The agent stops saving money when checking takes more than ${result.break_even.toFixed(1)} minutes a run.`;
+    else if (Math.abs(result.break_even) < 1e-9) note = 'At these numbers the agent only breaks even, and only if nobody checks it.';
+    else if (result.break_even < 0) note = 'At these numbers the agent costs more than doing the work by hand, even if nobody checks it.';
+    else note = `The agent stops saving money when checking takes more than ${result.break_even < 0.1 ? 'a few seconds' : `${result.break_even.toFixed(1)} minutes`} a run.`;
     show('break_even', note);
     results.querySelector('[data-long]').hidden = job.start + (job.steps - 1) * (job.added + job.written) <= 1e6;
     models.forEach((entry) => {
       show(`cached-${entry.id}`, perMonth(runCost(entry, job, true) * job.runs));
       show(`uncached-${entry.id}`, perMonth(runCost(entry, job, false) * job.runs));
     });
+    if (event) {
+      announce = setTimeout(() => {
+        status.textContent = `With the agent: ${perMonth(result.agent)} a month. By hand: ${perMonth(result.by_hand)}.`;
+      }, 1000);
+    }
   }
 
   form.addEventListener('submit', (event) => event.preventDefault());
   form.addEventListener('input', update);
-  form.addEventListener('reset', () => setTimeout(update));
+  form.addEventListener('reset', (event) => setTimeout(update, 0, event));
   form.querySelector('[type="reset"]').hidden = false;
   update();
 })();

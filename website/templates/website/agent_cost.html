@@ -1,7 +1,7 @@
 {% extends "website/base.html" %}
 {% load static %}
 {% block title %}AI Agent Cost Calculator: Per Run and Per Month | LVTD{% endblock %}
-{% block description %}Estimate what an AI agent costs per run and per month, including the time people spend checking it. Uses Claude and GPT prices from December 2026.{% endblock %}
+{% block description %}Estimate what an AI agent costs per run and per month, including the time people spend checking it. Uses Claude and GPT prices from {{ checked|date:"F Y" }}.{% endblock %}
 {% block og_title %}AI agent cost calculator{% endblock %}
 {% block og_description %}Estimate what an AI agent costs per run and per month, including the time people spend checking it.{% endblock %}
 {% block twitter_title %}AI agent cost calculator{% endblock %}
@@ -23,12 +23,12 @@
   <form id="agent-cost" novalidate autocomplete="off">
     <fieldset>
       <legend>The job</legend>
-      <label><span>Runs a month</span><input type="number" name="runs" value="{{ job.runs }}" min="0" max="1000000" step="1" inputmode="numeric" aria-describedby="h-runs"><small id="h-runs">How many emails, invoices, or requests it handles.</small></label>
-      <label><span>Minutes by hand</span><input type="number" name="hand" value="{{ job.hand }}" min="0" max="10000" step="any" inputmode="decimal" aria-describedby="h-hand"><small id="h-hand">What one takes a person today.</small></label>
-      <label><span>Minutes to check</span><input type="number" name="check" value="{{ job.check }}" min="0" max="10000" step="any" inputmode="decimal" aria-describedby="h-check"><small id="h-check">Average per run. Use 0.5 if you check one in four for two minutes.</small></label>
-      <label><span>Runs redone by hand (%)</span><input type="number" name="redo" value="{{ job.redo }}" min="0" max="100" step="any" inputmode="decimal" aria-describedby="h-redo"><small id="h-redo">The ones the agent gets wrong or can't finish.</small></label>
-      <label><span>Cost of an hour of work ($)</span><input type="number" name="rate" value="{{ job.rate }}" min="0" max="10000" step="any" inputmode="decimal" aria-describedby="h-rate"><small id="h-rate">Pay plus taxes and benefits.</small></label>
-      <label><span>Hosting and tools a month ($)</span><input type="number" name="fixed" value="{{ job.fixed }}" min="0" max="1000000" step="any" inputmode="decimal" aria-describedby="h-fixed"><small id="h-fixed">A server, or a subscription the agent needs.</small></label>
+      <div class="cost-field"><label><span>Runs a month</span><input type="number" name="runs" value="{{ job.runs }}" min="0" max="1000000" step="1" inputmode="numeric" aria-describedby="h-runs"></label><small id="h-runs">How many emails, invoices, or requests it handles.</small></div>
+      <div class="cost-field"><label><span>Minutes by hand</span><input type="number" name="hand" value="{{ job.hand }}" min="0" max="10000" step="any" inputmode="decimal" aria-describedby="h-hand"></label><small id="h-hand">What one takes a person today.</small></div>
+      <div class="cost-field"><label><span>Minutes to check</span><input type="number" name="check" value="{{ job.check }}" min="0" max="10000" step="any" inputmode="decimal" aria-describedby="h-check"></label><small id="h-check">Average per run. Use 0.5 if you check one in four for two minutes.</small></div>
+      <div class="cost-field"><label><span>Runs redone by hand (%)</span><input type="number" name="redo" value="{{ job.redo }}" min="0" max="100" step="any" inputmode="decimal" aria-describedby="h-redo"></label><small id="h-redo">The ones the agent gets wrong or can't finish.</small></div>
+      <div class="cost-field"><label><span>Cost of an hour of work ($)</span><input type="number" name="rate" value="{{ job.rate }}" min="0" max="10000" step="any" inputmode="decimal" aria-describedby="h-rate"></label><small id="h-rate">Pay plus taxes and benefits.</small></div>
+      <div class="cost-field"><label><span>Hosting and tools a month ($)</span><input type="number" name="fixed" value="{{ job.fixed }}" min="0" max="1000000" step="any" inputmode="decimal" aria-describedby="h-fixed"></label><small id="h-fixed">A server, or a subscription the agent needs.</small></div>
     </fieldset>
     <fieldset>
       <legend>The agent</legend>
@@ -45,11 +45,12 @@
         <label><span>Cached input price</span><input type="number" name="p_read" value="0.1" min="0" max="10000" step="any" inputmode="decimal"></label>
         <label><span>Cache write price</span><input type="number" name="p_write" value="2.5" min="0" max="10000" step="any" inputmode="decimal"></label>
       </div>
-      <label><span>Steps in a run</span><input type="number" name="steps" value="{{ job.steps }}" min="1" max="1000" step="1" inputmode="numeric" aria-describedby="h-steps"><small id="h-steps">One each time it uses a tool, plus one for the final answer.</small></label>
-      <label><span>Tokens at the start</span><input type="number" name="start" value="{{ job.start }}" min="0" max="1000000" step="1" inputmode="numeric" aria-describedby="h-start"><small id="h-start">Your instructions, its list of tools, and the request.</small></label>
-      <label><span>Tokens read per step</span><input type="number" name="added" value="{{ job.added }}" min="0" max="1000000" step="1" inputmode="numeric" aria-describedby="h-added"><small id="h-added">A <a href="{{ sources.Anthropic }}">typical web page</a> is about 2,500.</small></label>
-      <label><span>Tokens written per step</span><input type="number" name="written" value="{{ job.written }}" min="0" max="1000000" step="1" inputmode="numeric" aria-describedby="h-written"><small id="h-written">Include the model's thinking, which you also pay for.</small></label>
-      <label class="cost-check"><input type="checkbox" name="cache" checked><span>Reuse earlier text at the cached price</span></label>
+      <p class="cost-wide cost-hint">Tokens are the small pieces of text that models charge by.</p>
+      <div class="cost-field"><label><span>Steps in a run</span><input type="number" name="steps" value="{{ job.steps }}" min="1" max="1000" step="1" inputmode="numeric" aria-describedby="h-steps"></label><small id="h-steps">One each time it uses a tool, plus one for the final answer.</small></div>
+      <div class="cost-field"><label><span>Tokens at the start</span><input type="number" name="start" value="{{ job.start }}" min="0" max="1000000" step="1" inputmode="numeric" aria-describedby="h-start"></label><small id="h-start">Your instructions, its list of tools, and the request.</small></div>
+      <div class="cost-field"><label><span>Tokens read per step</span><input type="number" name="added" value="{{ job.added }}" min="0" max="1000000" step="1" inputmode="numeric" aria-describedby="h-added"></label><small id="h-added">A <a href="{{ sources.Anthropic }}">typical web page</a> is about 2,500.</small></div>
+      <div class="cost-field"><label><span>Tokens written per step</span><input type="number" name="written" value="{{ job.written }}" min="0" max="1000000" step="1" inputmode="numeric" aria-describedby="h-written"></label><small id="h-written">Include the model's thinking, which you also pay for.</small></div>
+      <div class="cost-field cost-wide"><label class="cost-check"><input type="checkbox" name="cache" checked aria-describedby="h-cache"><span>Reuse earlier text at the cached price</span></label><small id="h-cache">Saving new text costs 25% more than the input price, and reusing it costs far less. With only one step there is nothing to reuse, so this adds to the cost.</small></div>
     </fieldset>
     <button type="reset" class="btn btn-secondary" hidden>Reset to the example</button>
   </form>
@@ -70,6 +71,7 @@
     </ul>
     <p class="cost-note" data-out="break_even">The agent stops saving money when checking takes more than {{ result.break_even|floatformat:1 }} minutes a run.</p>
     <p class="cost-note" data-long hidden>This run grows past a million tokens. A real agent would have to shorten the conversation first, so treat the model cost as too high.</p>
+    <p class="sr-only" role="status" id="agent-status"></p>
     <noscript><p class="cost-note">The calculator needs JavaScript. These are the results for the example.</p></noscript>
   </section>
 </div>
@@ -93,14 +95,14 @@
 <p>A cheaper model isn't always cheaper overall. If it doubles the runs you redo by hand, compare that cost with what you saved on the model. Try both on the same 20 real requests before you choose.</p>
 
 <h2 id="steps">Why the number of steps matters so much</h2>
-<p>At every step, the model works through the whole conversation again: your instructions, everything the agent has read, and everything it has written. You pay for that text each time. Without caching, a run with twice the steps costs more than twice as much.</p>
-<p>In the example, going from {{ job.steps }} steps to {{ double_steps }} takes one run from ${{ uncached_run|floatformat:2 }} to ${{ uncached_double|floatformat:2 }} without caching. With caching, the provider charges less for text it has already seen, and the same change goes from ${{ result.run|floatformat:2 }} to ${{ cached_double|floatformat:2 }}.</p>
+<p>At every step, the model works through the whole conversation again: your instructions, everything the agent has read, and everything it has written. You pay for that text each time. When each step adds text, a run with twice the steps costs more than twice as much without caching.</p>
+<p>In the example, going from {{ job.steps }} steps to {{ double_steps }} takes one run from ${{ uncached_run|floatformat:2 }} to ${{ uncached_double|floatformat:2 }} without caching. With caching, saving new text costs a little more and rereading it costs far less, so the same change goes from ${{ result.run|floatformat:2 }} to ${{ cached_double|floatformat:2 }}.</p>
 <p>So before you switch models, check that caching works, give the agent fewer tools, and have it read the part of a document it needs instead of all of it.</p>
 
 <h2 id="your-numbers">How to find your own numbers</h2>
 <ol class="cost-list">
 <li><strong>Time the work first.</strong> Do ten real ones by hand and note the minutes.</li>
-<li><strong>Run the agent on 20 past requests.</strong> The provider reports the tokens used with every response. Take the averages from there.</li>
+<li><strong>Run the agent on 20 past requests.</strong> The provider reports the tokens used with every response. Take the averages from there, and count cached text as well as new text.</li>
 <li><strong>Time the checking too.</strong> Include opening the draft, reading the original, and fixing small things.</li>
 <li><strong>Count the ones you'd redo.</strong> Twenty runs give you a rough share. Count again after the first month.</li>
 </ol>
@@ -109,15 +111,16 @@
 <h2 id="method">How we calculate it</h2>
 <ul class="cost-list">
 <li><strong>Text sent at each step:</strong> the starting tokens, plus everything read and written in the steps before it.</li>
-<li><strong>With caching:</strong> new text is charged at the cache write price and earlier text at the cached price. We assume every run starts with an empty cache, and that steps follow each other within minutes, before the cache expires.</li>
-<li><strong>Without caching:</strong> all of it is charged at the input price.</li>
+<li><strong>With caching:</strong> new text is charged at the cache write price, 25% above the input price on these models, and earlier text at the cached price. We assume every run starts with an empty cache and each step comes before the cache expires: 5 minutes for the Claude prices here, 30 for GPT. Longer storage costs more.</li>
+<li><strong>Without caching:</strong> all of it is charged at the input price. GPT models normally cache by themselves, so expect this only when caching is switched off or fails.</li>
 <li><strong>People:</strong> checking time for every run, plus the full time by hand for each run that's redone.</li>
 </ul>
 <p>The <a href="https://github.com/LVTD-LLC/lvtd-site/blob/main/website/agent_cost.py">formulas</a> and <a href="https://github.com/LVTD-LLC/lvtd-site/blob/main/website/data/agent_prices.json">prices</a> are public. The calculation happens in your browser, and we don't collect the numbers you enter.</p>
 
 <h2 id="limits">What it leaves out</h2>
 <ul class="cost-list">
-<li>The cost of building the agent. Divide it by the monthly difference to see how many months it takes to earn back.</li>
+<li>The cost of building the agent. If the agent costs less each month, divide the building cost by that difference to see how many months it takes to earn back.</li>
+<li>Very short requests. Providers don't cache text under a minimum length, about 500 to 1,000 tokens on these models. We ignore that, so tiny jobs may be slightly off.</li>
 <li>Charges for extras such as web search, volume discounts, and slower or faster processing.</li>
 <li>Flat-price plans. If your agent runs on a subscription, put its price under hosting and tools, and enter zero for the three token fields.</li>
 <li>The limit on how much text a model can take at once. It's up to <a href="{{ sources.Anthropic }}#long-context-pricing">a million tokens</a> on the larger Claude models. Agents shorten the conversation before they reach it, so our estimate is too high for very long runs.</li>
