@@ -238,6 +238,7 @@ REPOSITORY_ARTICLES = {
     "aeo-audit-example": "website/articles/aeo_audit_example.html",
     "mvp-scope-example": "website/articles/mvp_scope_example.html",
     "ai-automation-examples": "website/articles/ai_automation_examples.html",
+    "ai-agent-mistakes": "website/articles/ai_agent_mistakes.html",
 }
 
 

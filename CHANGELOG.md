@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-30 - AI agent mistakes
+
+- Publish 47 mistakes our agents shipped and fixed in December: what went wrong, how long each lasted, what caught it, and six questions to ask before an agent works for you.
+- Add the full list to download, with a link to each change and its fix.
+- Link the article from the Services page and the AI automation examples.
+
 ## 2026-12-30 - Remove the Plausible script
 
 - Stop loading Plausible Analytics. Its server no longer answers with a valid certificate, so browsers blocked the script on every page. PostHog still counts visits.

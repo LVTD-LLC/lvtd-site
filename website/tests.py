@@ -921,6 +921,68 @@ class AutomationExamplesArticleTests(TestCase):
         self.assertIn(f"on {repositories} of our public code repositories", content)
 
 
+class AgentMistakesArticleTests(TestCase):
+    url = "/blog/ai-agent-mistakes/"
+
+    def rows(self):
+        path = settings.BASE_DIR / "static/data/ai-agent-mistakes.csv"
+        with path.open(newline="") as file:
+            return list(csv.DictReader(file))
+
+    def test_article_is_discoverable_and_credited_to_the_studio(self):
+        response = self.client.get(self.url)
+        self.assertTemplateUsed(response, "website/articles/ai_agent_mistakes.html")
+        self.assertContains(response, "&middot; LVTD</p>")
+        for source in ("blog-list", "sitemap", "services"):
+            self.assertContains(self.client.get(reverse(source)), self.url)
+        examples = self.client.get(AutomationExamplesArticleTests.url)
+        self.assertContains(examples, self.url)
+
+    def test_section_links_have_targets(self):
+        content = self.client.get(self.url).content.decode()
+        targets = re.findall(r'href="#([\w-]+)"', content)
+        self.assertIn("ask", targets)
+        for target in targets:
+            self.assertIn(f'id="{target}"', content)
+
+    def test_published_counts_match_the_download(self):
+        rows = self.rows()
+        content = self.client.get(self.url).content.decode()
+        hours = [float(row["hours_between"]) for row in rows]
+        quick, slow = sum(h < 1 for h in hours), sum(h >= 24 for h in hours)
+        for count in (len(rows), quick, slow):
+            self.assertIn(f"<strong>{count}</strong>", content)
+        self.assertIn(
+            f"came from {len({r['shipped_in'] for r in rows})} changes", content
+        )
+        self.assertIn(f"in {len({r['project'] for r in rows})} public code", content)
+
+        table = content.split('id="by-kind"')[1].split("</tbody>")[0]
+        for kind in {row["kind"] for row in rows}:
+            times = [float(r["hours_between"]) for r in rows if r["kind"] == kind]
+            quick = sum(time < 1 for time in times)
+            slow = sum(time >= 24 for time in times)
+            cells = (len(times), quick, len(times) - quick - slow, slow)
+            expected = "".join(f"<td>{cell}</td>" for cell in cells)
+            self.assertIn(f"{kind}</th>{expected}", table)
+
+        for label, noticed in (
+            ("Looking at the live site", "Check of the live page"),
+            ("A second read", "Second read or fact-check"),
+            ("Real use or an outside tool", "Real use or outside tool"),
+            ("Not recorded", "Not stated"),
+        ):
+            count = sum(row["how_it_was_noticed"] == noticed for row in rows)
+            self.assertIn(f"{label}: {count}.", content)
+
+    def test_linked_fixes_are_in_the_download(self):
+        content = self.client.get(self.url).content.decode()
+        fixes = {row["fixed_in"] for row in self.rows()}
+        links = set(re.findall(r'href="(https://github\.com/[^"]+/pull/\d+)"', content))
+        self.assertGreater(len(links), 10)
+        self.assertLessEqual(links, fixes)
+
+
 class MvpScopeArticleTests(TestCase):
     url = "/blog/mvp-scope-example/"
 
