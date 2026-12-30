@@ -74,7 +74,7 @@ This file explains where things belong in `lvtd-site`.
 ## Template Organization
 
 - `base.html` owns the document shell, metadata defaults, navigation, theme
-  toggle, Plausible script, footer, and block definitions.
+  toggle, analytics script, footer, and block definitions.
 - `home.html` introduces the studio and links to Products, Services, and Blog.
 - `products.html` combines projects and games. `services.html` describes the studio services.
 - `website/data/portfolio.json` supplies the project directory, project detail pages,
