@@ -41,7 +41,7 @@ PAGE_LASTMOD = {
     "jev-benchmark": "2026-09-29",
     "media-kit": "2026-12-23",
     "terms-of-service": "2026-11-18",
-    "privacy-policy": "2026-12-22",
+    "privacy-policy": "2026-12-30",
     "project-detail": "2026-12-28",
 }
 

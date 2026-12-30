@@ -55,14 +55,6 @@
       </script>
     {% endblock %}
     <link rel="stylesheet" href="{% static 'css/app.css' %}" />
-    <script defer data-domain="lvtd.dev" src="https://plausible-v2.cr.lvtd.dev/js/script.file-downloads.outbound-links.js"></script>
-    <script>
-      window.plausible =
-        window.plausible ||
-        function() {
-          (window.plausible.q = window.plausible.q || []).push(arguments)
-        }
-    </script>
     {% if posthog_token %}
       <script defer src="{% static 'js/analytics.js' %}" data-token="{{ posthog_token }}" data-host="{{ posthog_host }}"></script>
     {% endif %}

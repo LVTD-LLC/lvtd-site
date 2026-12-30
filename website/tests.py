@@ -1106,6 +1106,9 @@ class JevArticleTests(TestCase):
 
 class AnalyticsTests(TestCase):
     @override_settings(POSTHOG_PROJECT_TOKEN="")
+    def test_pages_do_not_load_the_retired_analytics_script(self):
+        self.assertNotContains(self.client.get(reverse("home")), "plausible")
+
     def test_analytics_is_off_without_a_token(self):
         self.assertNotContains(self.client.get(reverse("home")), "js/analytics.js")
 

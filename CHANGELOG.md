@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-30 - Remove the Plausible script
+
+- Stop loading Plausible Analytics. Its server no longer answers with a valid certificate, so browsers blocked the script on every page. PostHog still counts visits.
+- Update the privacy page to match.
+
 ## 2026-12-30 - AI agent cost calculator
 
 - Add a calculator for what an AI agent costs per run and per month, including the time people spend checking and redoing its work, next to doing the job by hand.
