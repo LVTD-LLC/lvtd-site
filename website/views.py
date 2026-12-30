@@ -15,6 +15,7 @@ from django.utils.decorators import method_decorator
 from django.views.decorators.csrf import csrf_exempt
 from django.views.generic import DetailView, ListView, TemplateView, View
 
+from website import agent_cost
 from website.games import catalogue
 from website.models import BlogPost, StripeWebhookEvent
 
@@ -30,12 +31,13 @@ PROJECTS = {
 PAGE_LASTMOD = {
     "home": "2026-12-26",
     "products": "2026-12-28",
-    "services": "2026-12-27",
+    "services": "2026-12-30",
     "games": "2026-12-12",
-    "research": "2026-12-24",
+    "research": "2026-12-30",
     "blog-list": "2026-12-27",
     "diamond-study": "2026-12-23",
     "ai-steering": "2026-12-29",
+    "agent-cost": "2026-12-30",
     "jev-benchmark": "2026-09-29",
     "media-kit": "2026-12-23",
     "terms-of-service": "2026-11-18",
@@ -84,6 +86,7 @@ def sitemap_xml(request: HttpRequest) -> HttpResponse:
             ("diamond-study", "monthly", "0.7"),
             ("blog-list", "weekly", "0.7"),
             ("ai-steering", "monthly", "0.7"),
+            ("agent-cost", "monthly", "0.7"),
             ("jev-benchmark", "weekly", "0.7"),
             ("media-kit", "yearly", "0.3"),
             ("terms-of-service", "yearly", "0.3"),
@@ -195,6 +198,23 @@ class AISteeringView(TemplateView):
         catalog_path = Path(__file__).parent / "data" / "ai_steering.json"
         context["catalog"] = json.loads(catalog_path.read_text())
         return context
+
+
+class AgentCostView(TemplateView):
+    template_name = "website/agent_cost.html"
+
+    def get_context_data(self, **kwargs: object) -> dict[str, object]:
+        example = agent_cost.example()
+        return super().get_context_data(
+            **example,
+            run_cents=example["result"]["run"] * 100,
+            double_steps=example["job"]["steps"] * 2,
+            models_json=list(agent_cost.MODELS.values()),
+            sources=agent_cost.PRICES["sources"],
+            checked=agent_cost.PRICES_CHECKED,
+            page_updated=PAGE_LASTMOD["agent-cost"],
+            **kwargs,
+        )
 
 
 class BlogListView(ListView):

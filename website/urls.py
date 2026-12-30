@@ -37,6 +37,11 @@ urlpatterns = [
             pattern_name="ai-steering", permanent=True, query_string=True
         ),
     ),
+    path(
+        "ai-agent-cost-calculator/",
+        views.AgentCostView.as_view(),
+        name="agent-cost",
+    ),
     path("blog/", views.BlogListView.as_view(), name="blog-list"),
     path(
         "blog/diamond-cut-study/",

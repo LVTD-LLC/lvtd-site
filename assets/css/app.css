@@ -797,3 +797,59 @@
   .diamond-thumb { width:24px; margin-right:6px; }
   .diamond-slider { font-size:13px; gap:9px; }
 }
+
+/* AI agent cost calculator */
+.cost-page { padding-block: 3rem; }
+.cost-header h1 { margin-top: 1rem; font-size: clamp(2.25rem, 5vw, 3rem); line-height: 1.1; font-weight: 700; }
+.cost-header .hero-text { margin-top: 1.25rem; line-height: 1.7; }
+.cost-tool { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: 2.5rem; align-items: start; margin-top: 2.5rem; }
+.cost-tool fieldset { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.25rem; padding-top: 1.25rem; border-top: 1px solid var(--lvtd-border); min-width: 0; }
+.cost-tool fieldset + fieldset { margin-top: 2rem; }
+.cost-tool legend { float: left; width: 100%; grid-column: 1 / -1; font-size: 1.25rem; font-weight: 600; letter-spacing: -.02em; }
+.cost-tool label { display: flex; flex-direction: column; min-width: 0; font-size: .9rem; }
+.cost-tool label > span { font-weight: 550; }
+.cost-field small, .cost-hint { display: block; margin-top: .35rem; color: var(--lvtd-muted); font-size: .8rem; line-height: 1.5; }
+.cost-field a { text-decoration: underline; text-underline-offset: 2px; }
+.cost-tool input[type="number"], .cost-tool select { width: 100%; margin-top: .4rem; padding: .6rem .7rem; border: 1px solid var(--lvtd-soft); border-radius: .4rem; background: var(--lvtd-bg); font-size: 1rem; font-variant-numeric: tabular-nums; }
+.cost-tool input[aria-invalid="true"] { border-color: #b3261e; box-shadow: 0 0 0 1px #b3261e; }
+.cost-tool :is(input, select):focus-visible { outline: 2px solid var(--lvtd-focus); outline-offset: 2px; }
+.cost-wide, .cost-custom { grid-column: 1 / -1; }
+.cost-field { min-width: 0; }
+.cost-custom { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
+.cost-custom[hidden] { display: none; }
+.cost-custom p { grid-column: 1 / -1; font-size: .85rem; color: var(--lvtd-muted); }
+.cost-tool .cost-check { flex-direction: row; align-items: center; gap: .6rem; padding-block: .4rem; }
+.cost-check input { width: 1.15rem; height: 1.15rem; accent-color: var(--lvtd-ink); }
+.cost-tool form > .btn { margin-top: 1.5rem; }
+.cost-tool form > .btn[hidden] { display: none; }
+.cost-results { position: sticky; top: 1.5rem; padding: 1.5rem; border: 1px solid var(--lvtd-border); border-radius: .75rem; background: var(--lvtd-panel); }
+.cost-results h2 { font-size: 1.25rem; font-weight: 600; }
+.cost-results h3 { margin-top: 1.5rem; font-size: .95rem; font-weight: 600; letter-spacing: 0; }
+.cost-totals > div { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; padding-block: .7rem; border-bottom: 1px solid var(--lvtd-border); }
+.cost-totals dt { font-size: .9rem; color: var(--lvtd-muted); }
+.cost-totals dd { font-size: 1.15rem; font-weight: 600; font-variant-numeric: tabular-nums; }
+.cost-totals > div:first-child dd { font-size: 1.6rem; }
+.cost-bars li { margin-top: .9rem; font-size: .875rem; }
+.cost-bars li > div:first-child { display: flex; justify-content: space-between; gap: 1rem; }
+.cost-bars strong { font-weight: 550; font-variant-numeric: tabular-nums; }
+.cost-rail { height: .6rem; margin-top: .3rem; border-radius: .2rem; background: var(--lvtd-border); overflow: hidden; }
+.cost-rail span { display: block; height: 100%; background: #b96128; }
+.cost-note { margin-top: 1.25rem; font-size: .875rem; line-height: 1.6; }
+.cost-error { margin-block: .75rem; color: #b3261e; font-size: .9rem; line-height: 1.5; }
+.cost-stale .cost-results > :not(h2, .cost-error), .cost-stale .steering-table { opacity: .4; }
+.cost-text { max-width: 48rem; margin-top: 1rem; }
+.cost-text h2 { margin-top: 3rem; font-size: 1.5rem; line-height: 1.3; font-weight: 700; scroll-margin-top: 2rem; }
+.cost-text p { margin-top: 1rem; line-height: 1.7; }
+.cost-text a { text-decoration: underline; text-underline-offset: 3px; }
+.cost-text .steering-table td { font-variant-numeric: tabular-nums; }
+.cost-text .steering-note { color: var(--lvtd-muted); font-size: .875rem; }
+.cost-list { margin-top: 1rem; padding-left: 1.4rem; list-style: disc; line-height: 1.7; }
+ol.cost-list { list-style: decimal; }
+.cost-list li + li { margin-top: .6rem; }
+@media (max-width: 800px) {
+  .cost-tool { grid-template-columns: minmax(0, 1fr); }
+  .cost-results { position: static; }
+}
+@media (max-width: 460px) {
+  .cost-tool fieldset, .cost-custom { grid-template-columns: minmax(0, 1fr); }
+}

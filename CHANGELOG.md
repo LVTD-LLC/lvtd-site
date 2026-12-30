@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-30 - AI agent cost calculator
+
+- Add a calculator for what an AI agent costs per run and per month, including the time people spend checking and redoing its work, next to doing the job by hand.
+- Compare the same job on eight Claude and GPT models, with prices checked today and the higher prices some of them charge for long requests.
+- Link it from the Services page, the AI automation examples, and the research lists.
+
 ## 2026-12-29 - Tools and a skill file for SEO pull requests
 
 - Explain in the SEO agent case study which tools a development team needs to ship SEO pages through pull requests, with four ways to run a coding agent on a schedule.

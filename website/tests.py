@@ -1,6 +1,9 @@
 import csv
 import json
 import re
+import shutil
+import subprocess
+import unittest
 from collections import Counter
 from datetime import datetime, timedelta
 from struct import unpack
@@ -14,6 +17,7 @@ from django.test import Client, TestCase, override_settings
 from django.urls import reverse
 from django.utils.html import escape
 
+from website import agent_cost
 from website.models import BlogPost
 
 JEV_URL = "/blog/jev-ai-model-benchmark/"
@@ -1171,3 +1175,110 @@ class DiamondStudyTests(TestCase):
                 self.assertIn(f"/{name}-{frame}.webp", html)
         for asset in set(re.findall(r'/static/(images/blog/diamonds/[^"]+)', html)):
             self.assertTrue((settings.BASE_DIR / "static" / asset).is_file(), asset)
+
+
+class AgentCostCalculatorTests(TestCase):
+    def test_run_cost_matches_a_calculation_by_hand(self):
+        model = {"prices": {"input": 2, "write": 2.5, "read": 0.1, "output": 10}}
+        job = {"steps": 3, "start": 1000, "added": 100, "written": 50}
+        # Text sent: 1,000 + 1,150 + 1,300. New: 1,000 + 150 + 150. Written: 150.
+        self.assertAlmostEqual(
+            agent_cost.run_cost(model, job, cache=False), (3450 * 2 + 150 * 10) / 1e6
+        )
+        self.assertAlmostEqual(
+            agent_cost.run_cost(model, job),
+            (1300 * 2.5 + 2150 * 0.1 + 150 * 10) / 1e6,
+        )
+
+    def test_long_requests_use_the_higher_prices(self):
+        model = agent_cost.MODELS["claude-haiku-5-5"]
+        job = {"steps": 2, "start": 100_000, "added": 0, "written": 1}
+        # The first request is exactly at the limit, the second is one token over.
+        self.assertAlmostEqual(
+            agent_cost.run_cost(model, job, cache=False),
+            (100_000 * 0.10 + 0.50 + 100_001 * 0.50 + 2.50) / 1e6,
+        )
+
+    def test_month_counts_people_and_the_break_even_point(self):
+        job = {**agent_cost.EXAMPLE, "runs": 60, "hand": 10, "check": 1}
+        result = agent_cost.month(0.5, {**job, "redo": 10, "rate": 60, "fixed": 30})
+        self.assertAlmostEqual(result["by_hand"], 600)
+        self.assertAlmostEqual(result["agent"], 30 + 60 + 60 + 30)
+        self.assertAlmostEqual(result["break_even"], (600 - 30 - 60 - 30) / 60)
+        idle = agent_cost.month(0.5, {**job, "runs": 0})
+        self.assertIsNone(idle["break_even"])
+
+    @unittest.skipUnless(shutil.which("node"), "Node.js is not installed")
+    def test_browser_script_agrees_with_the_server(self):
+        script = settings.BASE_DIR / "static" / "js" / "agent-cost.js"
+        jobs = [
+            agent_cost.EXAMPLE,
+            {**agent_cost.EXAMPLE, "steps": 300, "added": 4000},
+            {**agent_cost.EXAMPLE, "steps": 1, "start": 0, "check": 0.5},
+            {**agent_cost.EXAMPLE, "runs": 0},
+        ]
+        models = list(agent_cost.MODELS.values())
+        code = (
+            "const c = require(process.argv[1]);"
+            "const [models, jobs] = JSON.parse(process.argv[2]);"
+            "console.log(JSON.stringify(models.flatMap((m) => jobs.flatMap((j) =>"
+            " [true, false].map((cache) => c.month(c.runCost(m, j, cache), j))))));"
+        )
+        browser = json.loads(
+            subprocess.run(
+                ["node", "-e", code, str(script), json.dumps([models, jobs])],
+                check=True,
+                capture_output=True,
+                text=True,
+            ).stdout
+        )
+        server = [
+            agent_cost.month(agent_cost.run_cost(model, job, cache), job)
+            for model in models
+            for job in jobs
+            for cache in (True, False)
+        ]
+        self.assertEqual(len(browser), len(server))
+        for ours, theirs in zip(server, browser, strict=True):
+            self.assertEqual(ours.keys(), theirs.keys())
+            for key, value in ours.items():
+                if value is None:
+                    self.assertIsNone(theirs[key])
+                else:
+                    self.assertAlmostEqual(value, theirs[key], places=6)
+
+    @override_settings(SITE_URL="https://lvtd.test")
+    def test_page_works_without_javascript_and_has_valid_data(self):
+        response = self.client.get(reverse("agent-cost"))
+        self.assertContains(
+            response,
+            '<link rel="canonical" '
+            'href="https://lvtd.test/ai-agent-cost-calculator/" />',
+        )
+        result = agent_cost.example()["result"]
+        self.assertContains(response, f'data-out="agent">${result["agent"]:,.2f}<')
+        blocks = [
+            json.loads(block)
+            for block in re.findall(
+                r'<script type="application/ld\+json">(.*?)</script>',
+                response.content.decode(),
+                re.S,
+            )
+        ]
+        self.assertEqual(
+            [block["@type"] for block in blocks],
+            ["Organization", "WebApplication", "BreadcrumbList"],
+        )
+        for model in agent_cost.MODELS.values():
+            self.assertContains(response, f'data-out="cached-{model["id"]}"')
+
+    def test_calculator_is_discoverable(self):
+        url = reverse("agent-cost")
+        for page in (
+            reverse("services"),
+            reverse("research"),
+            reverse("blog-list"),
+            reverse("blog-detail", args=["ai-automation-examples"]),
+            reverse("sitemap"),
+        ):
+            self.assertContains(self.client.get(page), url)
