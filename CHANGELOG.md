@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-31 - SEO audit example wording
+
+- Say that each problem in the SEO audit example has a public fix. The old wording could suggest they were already fixed when we found them.
+
 ## 2026-12-31 - SEO audit example
 
 - Publish a sample SEO audit report: 18 problems from eight of our own websites, in the order to fix them, with a link to each fix. Add what we left alone and how to judge an audit someone offers you.
