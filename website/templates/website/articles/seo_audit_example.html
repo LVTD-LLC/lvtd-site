@@ -1,0 +1,85 @@
+{% extends "website/blog_detail.html" %}
+{% load static %}
+{% block article_author %}{
+        "@type": "Organization",
+        "name": "LVTD",
+        "url": "{{ site_url }}/"
+      }{% endblock %}
+{% block byline %}LVTD{% endblock %}
+{% block article_body %}
+<div class="jev-story jr-story">
+<p class="jr-lead">An SEO audit lists what stops people from finding or using a website through search, and what to fix first. This example has <strong>18 real problems</strong> from eight websites we run. Each one links to the public code change that fixed it.</p>
+<p>They come from our agents' regular checks between September and December 2026, not from a single audit. We put them in one report, in the order we'd fix them.</p>
+<div class="jr-verdict"><div><span>Problems in this report</span><strong>18</strong><small>all fixed when we found them</small></div><div><span>Websites</span><strong>8</strong><small>all built and run by us</small></div><div><span>To fix first</span><strong>6</strong><small>errors and wrong information</small></div></div>
+<nav class="jev-toc" aria-label="In this article"><a href="#report">The report</a> &middot; <a href="#left-alone">What we left alone</a> &middot; <a href="#judge">Judge an audit</a> &middot; <a href="#your-site">Audit your site</a> &middot; <a href="#limits">Limits</a></nav>
+
+<h2 id="report">The audit report</h2>
+<h3>Fix first: visitors get an error or wrong information</h3>
+<ol class="jr-next">
+<li><strong>Missing pages crashed.</strong> On Browse Awesome, a mistyped address returned a server error. So did the main list page if you left the slash off the end. Missing pages <a href="https://github.com/LVTD-LLC/browse-awesome/pull/150">now say so</a>, and the list page opens either way.</li>
+<li><strong>Links in articles led nowhere.</strong> Among the broken links in Built with Django's articles, six had the wrong address for a page that did exist. The old addresses <a href="https://github.com/LVTD-LLC/builtwithdjango/pull/117">now redirect</a> to the right pages.</li>
+<li><strong>A statistic had no source.</strong> A Built with Django guide promised a 40% speed gain and cited a study on our own site. That study didn't exist. We <a href="https://github.com/LVTD-LLC/builtwithdjango/pull/118">removed the claim</a> and linked to Django's documentation. We later took the whole guide down.</li>
+<li><strong>Articles gave the old terms.</strong> TastefulKit stopped requiring a paid membership, but four articles still said you needed one. We <a href="https://github.com/LVTD-LLC/tastefulkit/pull/31">corrected all four</a>.</li>
+<li><strong>A listing had the wrong license.</strong> Built with Rust called the Warp terminal's code proprietary after its code had been published under open-source licenses. We <a href="https://github.com/LVTD-LLC/builtwithrust/pull/16">checked Warp's own repository</a> and corrected it.</li>
+<li><strong>Listings pointed to missing code.</strong> The public code for eight projects on Built with Bend was no longer available. We checked twice, two days apart, then <a href="https://github.com/LVTD-LLC/built-with-bend/pull/83">took the listings down</a>.</li>
+</ol>
+<h3>Fix next: search engines get the wrong idea</h3>
+<ol class="jr-next" start="7">
+<li><strong>An article named an old address as the main one.</strong> CiteGuild had moved to a new domain, but its guide to services that connect journalists with sources still told search engines to use the old one. We <a href="https://github.com/LVTD-LLC/citeguild/pull/82">updated the address</a> and the links in the text.</li>
+<li><strong>Every wrong address showed the homepage.</strong> PGSandbox answered "page found" for pages that didn't exist. Google calls this a <a href="https://developers.google.com/search/docs/crawling-indexing/troubleshoot-crawling-errors">soft 404</a>. Wrong addresses <a href="https://github.com/LVTD-LLC/pgsandbox/pull/131">now return a real "not found" page</a>.</li>
+<li><strong>Page 2 claimed to be page 1.</strong> The second page of the Built with Bend directory lists different projects, but it named the homepage as its main version. Google says to <a href="https://developers.google.com/search/docs/specialty/ecommerce/pagination-and-incremental-page-loading">give each page its own</a>, so <a href="https://github.com/LVTD-LLC/built-with-bend/pull/14">now it has one</a>.</li>
+<li><strong>The sitemap listed a page behind a login.</strong> Built with Django offered search engines a form that only signed-in people can open. We <a href="https://github.com/LVTD-LLC/builtwithdjango/pull/116">took it out of the sitemap</a>.</li>
+<li><strong>Nothing linked to the article list.</strong> It was in Built with Django's sitemap, but no page we crawled linked to it. We <a href="https://github.com/LVTD-LLC/builtwithdjango/pull/130">added links</a> from the footer and the guides page. The list has since been merged into the main blog page.</li>
+<li><strong>Categories had no pages of their own.</strong> Built with Bend's games, tools, and other categories were filters on the homepage, with no title or heading of their own. Google had listed some filtered copies instead. Five categories <a href="https://github.com/LVTD-LLC/built-with-bend/pull/93">now have real pages</a>.</li>
+<li><strong>Thousands of pages were almost empty.</strong> Browse Awesome had an updates page for every project in its catalog. Most said only that there were no updates yet. The empty ones now <a href="https://github.com/LVTD-LLC/browse-awesome/pull/223">ask search engines to leave them out</a>.</li>
+</ol>
+<h3>Then improve: the page works, but could do more</h3>
+<ol class="jr-next" start="14">
+<li><strong>Two pages shared a description.</strong> Built with Bend's submission form gave search engines the homepage's description. It <a href="https://github.com/LVTD-LLC/built-with-bend/pull/18">now explains how to submit a project</a>.</li>
+<li><strong>A title missed what people typed.</strong> Built with Django's project directory showed up when people searched for websites and apps made with Django. Its title was "Django Projects | Built with Django", which never mentioned either. The <a href="https://github.com/LVTD-LLC/builtwithdjango/pull/198">new title uses their words</a>.</li>
+<li><strong>The main image loaded late.</strong> TastefulKit's library page told browsers to put off loading the first picture. After <a href="https://github.com/LVTD-LLC/tastefulkit/pull/54">a small change</a>, the largest item on the phone version appeared in 1.8 seconds instead of 3.3, in one lab test each.</li>
+<li><strong>The blog index did work nobody saw.</strong> Rowset prepared the full text of 34 articles to show a list of summaries. <a href="https://github.com/LVTD-LLC/rowset/pull/411">Skipping that</a> cut the step from about 450 to 31 milliseconds in a local test.</li>
+<li><strong>A table stretched the page on phones.</strong> One CiteGuild article was 622 pixels wide on a 390-pixel screen. The table <a href="https://github.com/LVTD-LLC/citeguild/pull/85">now scrolls inside the page</a>.</li>
+</ol>
+<p><a href="{% static 'data/seo-audit-example.csv' %}" download>Download the audit report (CSV)</a>. It lists all 18 problems with the page, the evidence, the fix, our estimate of the work, and a way to check for the same thing on your site. The last column is empty for your results. It opens in Excel, Google Sheets, or any other spreadsheet app.</p>
+
+<h2 id="left-alone">What we left alone</h2>
+<p>Tools flag plenty of things that don't need fixing. A useful audit says which ones, and why. Three from the same checks:</p>
+<ul>
+<li><strong>Missing reviews.</strong> Google's testing tool can warn that a product has no reviews. Google <a href="https://developers.google.com/search/docs/appearance/structured-data/product-snippet">accepts a price without them</a>, so on Rowset we <a href="https://github.com/LVTD-LLC/rowset/pull/417">left them out</a> instead of making some up.</li>
+<li><strong>Pages that seemed to have no links.</strong> A crawl of Built with Bend reported several. They were <a href="https://github.com/LVTD-LLC/built-with-bend/pull/14">linked from page 2</a> of the directory.</li>
+<li><strong>Redirects to a login page.</strong> The same crawl found two. Those pages are meant for people with an account.</li>
+</ul>
+
+<h2 id="judge">How to judge an SEO audit you're offered</h2>
+<p>If you're paying for an audit, ask to see a finished one first. Look for these:</p>
+<ul>
+<li><strong>The exact page.</strong> "Some pages have broken links" isn't something you can act on. You need the address.</li>
+<li><strong>Evidence.</strong> You should be able to open the page and see the problem yourself.</li>
+<li><strong>An order.</strong> A list of 200 warnings with no order leaves the hardest part to you.</li>
+<li><strong>The work involved.</strong> Some fixes take minutes. Others need a developer for a week.</li>
+<li><strong>What passed and what to ignore.</strong> Otherwise you can't tell what was checked.</li>
+</ul>
+<p>Be careful with a score out of 100 on its own, since it doesn't tell you what to do next. <a href="https://developers.google.com/search/docs/fundamentals/do-i-need-seo">Google's advice on hiring for SEO</a> is to give an auditor read-only access to Search Console, its free report on how your site appears in search. It also says to find someone else if they guarantee first place.</p>
+
+<h2 id="your-site">How to audit your own site</h2>
+<p>You can check for most of these problems without buying anything:</p>
+<ol class="jr-next">
+<li><strong>Type an address that doesn't exist</strong>, such as yoursite.com/not-a-page. You should see a "not found" page, not your homepage or an error.</li>
+<li><strong>Click every link on your five most important pages.</strong> Then open them on a phone and try to scroll sideways.</li>
+<li><strong>Read those pages as a customer.</strong> Are the prices, terms, and numbers still true? Can you name a source for each statistic? Staleaway, one of our products, has a <a href="https://staleaway.com/tools/website-text-search">free search</a> for finding an old price or name across a whole site.</li>
+<li><strong>Open the Pages report in Search Console.</strong> It shows which pages Google left out, and why. Some should be left out, such as a login page.</li>
+<li><strong>Look at the searches you already appear for.</strong> Does the page's title use the words people typed?</li>
+<li><strong>Test your main pages in <a href="https://pagespeed.web.dev/">PageSpeed Insights</a>.</strong> Start with anything that delays the largest image or block of text.</li>
+<li><strong>Sort what you found</strong> into the three groups above, and start with the first.</li>
+</ol>
+<p>To check how your site reads to ChatGPT and other assistants, see <a href="{% url 'blog-detail' 'aeo-audit-example' %}">our AEO audit example</a>. It covers crawler access and the questions a buyer would ask.</p>
+
+<h2 id="limits">What this example can't tell you</h2>
+<p>We picked these 18 because each shows a different kind of problem and has a public fix. They aren't everything we found, and they don't show how common each problem is.</p>
+<p>We also aren't claiming that the fixes brought more visitors. Some are only days old, and other things changed on the same sites. The two speed figures come from tests, not from real visits.</p>
+<p>These are small and medium-sized sites that we built. An online shop with thousands of products, or a business with several locations, would need checks that aren't here.</p>
+<p>We do this work for other businesses too. <a href="{% url 'services' %}">Our services page</a> explains what's included, and <a href="{% url 'blog-detail' 'seo-ai-agent-case-study' %}">our case study</a> shows how the agent behind most of these fixes works.</p>
+<p class="jr-source">An LVTD agent wrote and published this article during a scheduled SEO run. A second agent compared all 18 rows with their public code changes on December 31, 2026.</p>
+</div>
+{% endblock %}

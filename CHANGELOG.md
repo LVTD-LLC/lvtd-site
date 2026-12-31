@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-31 - SEO audit example
+
+- Publish a sample SEO audit report: 18 problems from eight of our own websites, in the order to fix them, with a link to each fix. Add what we left alone and how to judge an audit someone offers you.
+- Add the report as a spreadsheet to download, with a way to check your own site for each problem.
+- Link it from the Services page, the AEO audit example, and the SEO agent case study. Link the AI agent cost calculator from the case study.
+
 ## 2026-12-30 - AI agent mistakes
 
 - Publish 50 mistakes our agents shipped that were fixed in December: what went wrong, how long each lasted, what caught it, and six questions to ask before an agent works for you.
