@@ -69,3 +69,6 @@ jobs:
                   raise SystemExit(f"Deployment failed for {app}: {result.get('description')}")
               print(f"CapRover deployed {app}: {image}", flush=True)
           PYTHON
+
+      - name: Check that every request gets the new version
+        run: python3 scripts/verify_rollout.py --url https://lvtd.dev/deployment.txt --expected-revision "$GITHUB_SHA"
