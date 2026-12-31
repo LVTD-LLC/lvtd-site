@@ -39,6 +39,7 @@ The benchmark canonical route has no trailing slash. The misspelled `/jev-bencha
 | /blog/mvp-scope-example/ | MVP scope example: a real document and a template | Case study / template | Added by website migration 0012 on deployment |
 | /blog/ai-automation-examples/ | AI automation examples: four jobs our agents do | First-party examples / buyer guide | Added by website migration 0013 on deployment |
 | /blog/ai-agent-mistakes/ | AI agent mistakes: 50 real examples from our own work | First-party data study / buyer questions | Added by website migration 0016 on deployment |
+| /blog/seo-audit-example/ | SEO audit example: 18 real problems and how we fixed them | Sample report / buyer guide | Added by website migration 0017 on deployment |
 
 Inbound surfaces: benchmark introduction, homepage writing preview, and blog index. The article links to the benchmark, all four question pages, and supporting research.
 
@@ -53,6 +54,8 @@ The MVP scope example is linked from /services/, the MVP timelines article, and 
 The AI automation examples article is linked from /services/, the SEO agent case study, and the blog index. Anchors: four jobs our agents do; AI automation examples; how to choose a first job for an agent.
 
 The AI agent mistakes article is linked from /services/, the AI automation examples, and the blog index. Anchors: 50 mistakes our agents made; our list of agent mistakes; what to ask before an agent works for you.
+
+The SEO audit example is linked from /services/, the AEO audit example, the SEO agent case study, and the blog index. Anchors: an SEO audit report with 18 problems we fixed; our SEO audit example; how to judge an SEO audit.
 
 ## Anchor variations for the benchmark article
 

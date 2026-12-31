@@ -31,7 +31,7 @@ PROJECTS = {
 PAGE_LASTMOD = {
     "home": "2026-12-26",
     "products": "2026-12-28",
-    "services": "2026-12-30",
+    "services": "2026-12-31",
     "games": "2026-12-12",
     "research": "2026-12-30",
     "blog-list": "2026-12-27",
@@ -236,6 +236,7 @@ REPOSITORY_ARTICLES = {
     "seo-ai-agent-case-study": "website/articles/seo_ai_agent_case_study.html",
     "how-long-does-it-take-to-build-an-mvp": "website/articles/mvp_timelines.html",
     "aeo-audit-example": "website/articles/aeo_audit_example.html",
+    "seo-audit-example": "website/articles/seo_audit_example.html",
     "mvp-scope-example": "website/articles/mvp_scope_example.html",
     "ai-automation-examples": "website/articles/ai_automation_examples.html",
     "ai-agent-mistakes": "website/articles/ai_agent_mistakes.html",

@@ -1023,6 +1023,54 @@ class MvpScopeArticleTests(TestCase):
         self.assertEqual([title.upper() for title in published], questions)
 
 
+class SeoAuditArticleTests(TestCase):
+    url = "/blog/seo-audit-example/"
+
+    def rows(self):
+        path = settings.BASE_DIR / "static/data/seo-audit-example.csv"
+        with path.open(newline="") as source:
+            return list(csv.DictReader(source))
+
+    def test_article_is_discoverable_and_credited_to_the_studio(self):
+        response = self.client.get(self.url)
+        self.assertTemplateUsed(response, "website/articles/seo_audit_example.html")
+        self.assertContains(response, "&middot; LVTD</p>")
+        for source in ("blog-list", "sitemap", "services"):
+            self.assertContains(self.client.get(reverse(source)), self.url)
+        for slug in ("aeo-audit-example", "seo-ai-agent-case-study"):
+            page = self.client.get(reverse("blog-detail", args=[slug]))
+            self.assertContains(page, self.url)
+
+    def test_section_links_have_targets(self):
+        content = self.client.get(self.url).content.decode()
+        targets = re.findall(r'href="#([\w-]+)"', content)
+        self.assertIn("report", targets)
+        for target in targets:
+            self.assertIn(f'id="{target}"', content)
+
+    def test_published_report_matches_the_download(self):
+        rows = self.rows()
+        content = self.client.get(self.url).content.decode()
+        section = content.split('id="report"')[1].split('id="left-alone"')[0]
+        groups = section.split("<h3>")[1:]
+        by_priority = [
+            [row for row in rows if row["priority"].startswith(f"{number} - ")]
+            for number in (1, 2, 3)
+        ]
+        self.assertEqual([len(group) for group in by_priority], [6, 7, 5])
+        for group, expected in zip(groups, by_priority, strict=True):
+            items = re.findall(r"<li>(.*?)</li>", group, re.DOTALL)
+            self.assertEqual(len(items), len(expected))
+            for item, row in zip(items, expected, strict=True):
+                self.assertIn(f'href="{row["evidence"]}"', item)
+                self.assertIn(row["website"], item)
+        self.assertEqual(len({row["website"] for row in rows}), 8)
+        self.assertEqual([int(row["number"]) for row in rows], list(range(1, 19)))
+        for row in rows:
+            self.assertNotIn(None, row)  # An unquoted comma adds a column.
+            self.assertEqual(row["your_result"], "")
+
+
 class AeoAuditArticleTests(TestCase):
     url = "/blog/aeo-audit-example/"
 

@@ -31,6 +31,7 @@
 <p>The titles give a rough idea of the mix, leaving out prefixes such as "docs:". 91 start with "Add" and 20 with "Publish". Another 48 start with "Connect" or "Link", which usually means helping readers get from one page to the next. And 49 start with "Correct", "Fix", "Restore" or "Repair".</p>
 
 <h2 id="examples">Five changes worth opening</h2>
+<p>For a longer list, see <a href="{% url 'blog-detail' 'seo-audit-example' %}">18 problems written up as an SEO audit report</a>.</p>
 <h3>It removed a statistic with no source</h3>
 <p>An old Built with Django guide claimed a 40% speed gain and cited a study that didn't exist. The agent <a href="https://github.com/LVTD-LLC/builtwithdjango/pull/118">replaced the claim</a> with Django's own deployment documentation.</p>
 <h3>It built the tool people were searching for</h3>
@@ -68,7 +69,7 @@
 <li><strong><a href="https://docs.github.com/en/copilot/concepts/agent-capabilities/agent-powered-workflows-and-operations/about-automations">GitHub Copilot automations</a></strong> run on GitHub, for private and internal repositories only. By default, tests don't run on their pull requests until someone with write access approves them. You can cap what each run spends.</li>
 <li><strong><a href="https://docs.github.com/en/copilot/concepts/agent-capabilities/agent-powered-workflows-and-operations/about-github-agentic-workflows">GitHub Agentic Workflows</a></strong> run in your GitHub Actions with Copilot, Claude, Codex, or Gemini. The agent can only read unless you list what else it may do, such as opening a pull request.</li>
 </ul>
-<p>We took these details from each product's documentation on December 29, 2026. We haven't run our SEO agent on any of the four.</p>
+<p>We took these details from each product's documentation on December 29, 2026. We haven't run our SEO agent on any of the four. To estimate what a scheduled agent would cost you, use <a href="{% url 'agent-cost' %}">our AI agent cost calculator</a>.</p>
 <h3 id="skill">A skill file to start from</h3>
 <p>A skill is a file of instructions an agent opens when a task calls for it. We wrote a short one from what these 496 changes taught us. It allows one change per run, puts wrong facts ahead of new pages, and leaves merging to a person. That last rule is stricter than the one we use on our own sites.</p>
 <p><a href="{% static 'data/seo-change-skill.md' %}" download="SKILL.md">Download the SEO change skill</a>. For <a href="https://code.claude.com/docs/en/skills">Claude Code</a> or <a href="https://docs.github.com/en/copilot/how-tos/copilot-on-github/customize-copilot/customize-cloud-agent/add-skills">GitHub Copilot</a>, save it as <code>.claude/skills/seo-change/SKILL.md</code>. Fill in the list at the top, commit the file to your repository, then ask the agent to run the seo-change skill.</p>
