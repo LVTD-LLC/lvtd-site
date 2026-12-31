@@ -6,6 +6,10 @@
 - Add the report as a spreadsheet to download, with a way to check your own site for each problem.
 - Link it from the Services page, the AEO audit example, and the SEO agent case study. Link the AI agent cost calculator from the case study.
 
+## 2026-12-31 - Catch paused releases
+
+- Fail the deploy workflow when the old version still answers some requests after a release. On December 30, a paused rollout was reported as a success.
+
 ## 2026-12-30 - AI agent mistakes
 
 - Publish 50 mistakes our agents shipped that were fixed in December: what went wrong, how long each lasted, what caught it, and six questions to ask before an agent works for you.
