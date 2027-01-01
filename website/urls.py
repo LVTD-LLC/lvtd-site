@@ -42,6 +42,11 @@ urlpatterns = [
         views.AgentCostView.as_view(),
         name="agent-cost",
     ),
+    path(
+        "mvp-cost-calculator/",
+        views.MVPCostView.as_view(),
+        name="mvp-cost",
+    ),
     path("blog/", views.BlogListView.as_view(), name="blog-list"),
     path(
         "blog/diamond-cut-study/",

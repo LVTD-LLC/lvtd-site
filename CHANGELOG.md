@@ -1,5 +1,11 @@
 # Changelog
 
+## 2027-01-01 - MVP cost calculator
+
+- Add a calculator for what a first version costs to build, and to change and host for a year. List the items, move some to "Later", and see what that saves. Copy the list to send to developers.
+- Show the same list at three hourly prices from US government contract data, and the prices we found for hosting, email, and app stores.
+- Link it from the Services page, the two MVP articles, and the research lists.
+
 ## 2026-12-31 - SEO audit example wording
 
 - Say that each problem in the SEO audit example has a public fix. The old wording could suggest they were already fixed when we found them.

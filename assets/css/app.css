@@ -846,10 +846,34 @@
 .cost-list { margin-top: 1rem; padding-left: 1.4rem; list-style: disc; line-height: 1.7; }
 ol.cost-list { list-style: decimal; }
 .cost-list li + li { margin-top: .6rem; }
+.cost-scope { align-items: start; }
+.cost-item-head, .cost-items li { display: grid; grid-template-columns: minmax(0, 1fr) 5rem 9rem 2.25rem; gap: .5rem; align-items: center; }
+.cost-item-head, .cost-items { grid-column: 1 / -1; }
+.cost-item-head { color: var(--lvtd-muted); font-size: .8rem; margin-bottom: -.75rem; }
+.cost-items li + li { margin-top: .5rem; }
+.cost-tool .cost-items :is(input, select) { margin-top: 0; font-size: .95rem; }
+.cost-items input[type="text"] { width: 100%; min-width: 0; padding: .6rem .7rem; border: 1px solid var(--lvtd-soft); border-radius: .4rem; background: var(--lvtd-bg); }
+.cost-items button { width: 2.25rem; height: 2.5rem; border-radius: .4rem; color: var(--lvtd-muted); font-size: 1.25rem; cursor: pointer; }
+.cost-items button:hover { color: var(--lvtd-ink); background: var(--lvtd-panel); }
+.cost-items button:focus-visible { outline: 2px solid var(--lvtd-focus); outline-offset: 2px; }
+.cost-scope > .btn { justify-self: start; grid-column: 1 / -1; }
+.cost-scope > .btn[hidden], .cost-actions[hidden], .cost-bar[hidden] { display: none; }
+.cost-actions { display: flex; flex-wrap: wrap; gap: .6rem; margin-top: 1.25rem; }
+.cost-bar { display: none; }
+.cost-stale .cost-bar strong { opacity: .4; }
+.cost-results { scroll-margin-top: 1rem; }
+.cost-tool .btn:disabled { opacity: .45; cursor: not-allowed; }
+.cost-note:empty { display: none; }
 @media (max-width: 800px) {
   .cost-tool { grid-template-columns: minmax(0, 1fr); }
   .cost-results { position: static; }
+  .cost-bar:not([hidden]) { position: sticky; bottom: .5rem; z-index: 1; display: flex; justify-content: space-between; gap: 1rem; margin-top: 1.5rem; padding: .75rem 1rem; border: 1px solid var(--lvtd-soft); border-radius: .5rem; background: var(--lvtd-panel); font-size: .9rem; }
+  .cost-bar span:last-child { text-decoration: underline; text-underline-offset: 3px; }
 }
 @media (max-width: 460px) {
   .cost-tool fieldset, .cost-custom { grid-template-columns: minmax(0, 1fr); }
+  .cost-item-head { display: none; }
+  .cost-items li { grid-template-columns: 5rem minmax(0, 1fr) 2.25rem; }
+  .cost-items input[type="text"] { grid-column: 1 / -1; }
+  .cost-items li + li { margin-top: 1.25rem; }
 }

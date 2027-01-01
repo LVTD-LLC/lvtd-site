@@ -17,7 +17,7 @@ from django.test import Client, TestCase, override_settings
 from django.urls import reverse
 from django.utils.html import escape
 
-from website import agent_cost
+from website import agent_cost, mvp_cost
 from website.models import BlogPost
 
 JEV_URL = "/blog/jev-ai-model-benchmark/"
@@ -1392,6 +1392,102 @@ class AgentCostCalculatorTests(TestCase):
             reverse("research"),
             reverse("blog-list"),
             reverse("blog-detail", args=["ai-automation-examples"]),
+            reverse("sitemap"),
+        ):
+            self.assertContains(self.client.get(page), url)
+
+
+class MVPCostCalculatorTests(TestCase):
+    def test_estimate_matches_a_calculation_by_hand(self):
+        result = mvp_cost.estimate(
+            {
+                "first_days": 10,
+                "later_days": 4,
+                "rate": 100,
+                "hours": 8,
+                "extra": 50,
+                "changes": 1,
+                "fixed": 20,
+            }
+        )
+        self.assertEqual(
+            result,
+            {
+                "build": 8000,
+                "extra": 4000,
+                "changes": 9600,
+                "running": 240,
+                "first_version": 12000,
+                "total": 21840,
+                "later": 4800,
+                "days": 15,
+            },
+        )
+
+    @unittest.skipUnless(shutil.which("node"), "Node.js is not installed")
+    def test_browser_script_agrees_with_the_server(self):
+        script = settings.BASE_DIR / "static" / "js" / "mvp-cost.js"
+        jobs = [
+            mvp_cost.EXAMPLE,
+            {**mvp_cost.EXAMPLE, "extra": 0, "rate": 82.5},
+            {**mvp_cost.EXAMPLE, "first_days": 0, "later_days": 0.5},
+            dict.fromkeys(mvp_cost.EXAMPLE, 0),
+        ]
+        code = (
+            "const c = require(process.argv[1]);"
+            "console.log(JSON.stringify(JSON.parse(process.argv[2]).map(c.estimate)));"
+        )
+        browser = json.loads(
+            subprocess.run(
+                ["node", "-e", code, str(script), json.dumps(jobs)],
+                check=True,
+                capture_output=True,
+                text=True,
+            ).stdout
+        )
+        for job, theirs in zip(jobs, browser, strict=True):
+            ours = mvp_cost.estimate(job)
+            self.assertEqual(ours.keys(), theirs.keys())
+            for key, value in ours.items():
+                self.assertAlmostEqual(value, theirs[key], places=6)
+
+    def test_hosting_example_is_the_sum_of_the_listed_prices(self):
+        self.assertEqual(mvp_cost.EXAMPLE["fixed"], 7 + 19 + 15)
+        middle = next(r for r in mvp_cost.RATES["rates"] if r["id"] == "middle")
+        self.assertEqual(mvp_cost.EXAMPLE["rate"], middle["hourly"])
+
+    @override_settings(SITE_URL="https://lvtd.test")
+    def test_page_works_without_javascript_and_has_valid_data(self):
+        response = self.client.get(reverse("mvp-cost"))
+        self.assertContains(
+            response,
+            '<link rel="canonical" href="https://lvtd.test/mvp-cost-calculator/" />',
+        )
+        result = mvp_cost.example()["result"]
+        self.assertContains(response, f'data-out="total">${result["total"]:,.0f}<')
+        blocks = [
+            json.loads(block)
+            for block in re.findall(
+                r'<script type="application/ld\+json">(.*?)</script>',
+                response.content.decode(),
+                re.S,
+            )
+        ]
+        self.assertEqual(
+            [block["@type"] for block in blocks],
+            ["Organization", "WebApplication", "BreadcrumbList"],
+        )
+        for rate in mvp_cost.RATES["rates"]:
+            self.assertContains(response, f'data-out="first-{rate["id"]}"')
+
+    def test_calculator_is_discoverable(self):
+        url = reverse("mvp-cost")
+        for page in (
+            reverse("services"),
+            reverse("research"),
+            reverse("blog-list"),
+            reverse("blog-detail", args=["mvp-scope-example"]),
+            reverse("blog-detail", args=["how-long-does-it-take-to-build-an-mvp"]),
             reverse("sitemap"),
         ):
             self.assertContains(self.client.get(page), url)

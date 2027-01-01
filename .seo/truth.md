@@ -24,9 +24,12 @@ Claims the public site may make, with their source. Recheck a dated claim before
 | Claude and GPT token prices, cache prices, and long-request limits in the AI agent cost calculator | website/data/agent_prices.json, from the price pages linked there. Recheck when a vendor changes prices or releases a model, and by 2027-02 | 2026-12-30 |
 | 50 mistakes in 14 public repositories were shipped by our agents' GitHub account and fixed by it from December 1 to 29, 2026; all 46 changes that caused them had passed their automated checks; 32 were fixed within an hour and 12 lasted over a day | static/data/ai-agent-mistakes.csv, from the GitHub API; the choice and grouping of mistakes is our judgment | 2026-12-30 |
 | The 18 problems in the SEO audit example were found on eight LVTD websites and fixed from September 19 to December 22, 2026 | static/data/seo-audit-example.csv, with the public pull request for each; the choice, grouping, and order are our judgment | 2026-12-31 |
+| On January 1, 2027, the GSA price data had 3,060 hourly prices for job titles containing "software developer", from 882 companies: a quarter at or below $110, half at or below $137, three quarters at or below $169 | website/data/mvp_rates.json, from the public GSA ceiling rates API. The data changes daily; read it again by 2027-04 | 2027-01-01 |
+| Hosting, email, and app store prices in the MVP cost calculator | The price pages linked in its table; recheck by 2027-04 | 2027-01-01 |
 
 ## Do not claim
 
+- That the calculator's example days, or the GSA prices, are LVTD's rates or what our own MVPs cost. We publish neither.
 - That the 18 problems came from one audit, are everything we found, or show how common each problem is. Nor that fixing them brought visitors.
 - An error rate for our agents. The 50 mistakes are only those noticed, fixed, and traced to an earlier change.
 - That the AI agent cost calculator matches a real invoice, or what our own agents cost to run. We haven't compared or published either.
