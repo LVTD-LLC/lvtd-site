@@ -1,0 +1,19 @@
+{
+  "checked": "2027-01-01",
+  "sources": {
+    "rates": "https://api.gsa.gov/acquisition/calc/v3/api/ceilingrates/?keyword=software%20developer&page=1&page_size=100",
+    "rates_docs": "https://open.gsa.gov/api/dx-calc-api/",
+    "rates_meaning": "https://github.com/18F/calc#readme",
+    "hosting": "https://render.com/pricing",
+    "email": "https://postmarkapp.com/pricing",
+    "apple": "https://developer.apple.com/programs/enroll/",
+    "google": "https://support.google.com/googleplay/android-developer/answer/6112435"
+  },
+  "prices": 3060,
+  "companies": 882,
+  "rates": [
+    {"id": "low", "name": "Lower price", "hourly": 110, "meaning": "a quarter of the prices are below this"},
+    {"id": "middle", "name": "Middle price", "hourly": 137, "meaning": "half are below, half above"},
+    {"id": "high", "name": "Higher price", "hourly": 169, "meaning": "a quarter are above this"}
+  ]
+}

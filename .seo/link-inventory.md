@@ -18,6 +18,7 @@ Repository routes and content seeds inspected 2026-09-28. Verify public response
 |---|---|
 | /jev-benchmark | Jev benchmark; live model results; compare the answers |
 | /ai-agent-cost-calculator/ | AI agent cost calculator; what an AI agent costs per month; estimate what an agent would cost to run. Linked from /services/, /research/, /blog/ and the AI automation examples |
+| /mvp-cost-calculator/ | MVP cost calculator; what an MVP costs in its first year; estimate the cost of a first version. Linked from /services/, /research/, /blog/, the MVP scope example, and the MVP timelines article |
 | /ai-steering | AI steering files; which files each coding agent reads; how we write instructions for coding agents. Linked from /services/ and /research/ |
 
 The benchmark canonical route has no trailing slash. The misspelled `/jev-benchamrk` is only a legacy redirect; never use it as the preferred link.

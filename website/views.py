@@ -15,7 +15,7 @@ from django.utils.decorators import method_decorator
 from django.views.decorators.csrf import csrf_exempt
 from django.views.generic import DetailView, ListView, TemplateView, View
 
-from website import agent_cost
+from website import agent_cost, mvp_cost
 from website.games import catalogue
 from website.models import BlogPost, StripeWebhookEvent
 
@@ -31,13 +31,14 @@ PROJECTS = {
 PAGE_LASTMOD = {
     "home": "2026-12-26",
     "products": "2026-12-28",
-    "services": "2026-12-31",
+    "services": "2027-01-01",
     "games": "2026-12-12",
-    "research": "2026-12-30",
+    "research": "2027-01-01",
     "blog-list": "2026-12-27",
     "diamond-study": "2026-12-23",
     "ai-steering": "2026-12-29",
     "agent-cost": "2026-12-30",
+    "mvp-cost": "2027-01-01",
     "jev-benchmark": "2026-09-29",
     "media-kit": "2026-12-23",
     "terms-of-service": "2026-11-18",
@@ -87,6 +88,7 @@ def sitemap_xml(request: HttpRequest) -> HttpResponse:
             ("blog-list", "weekly", "0.7"),
             ("ai-steering", "monthly", "0.7"),
             ("agent-cost", "monthly", "0.7"),
+            ("mvp-cost", "monthly", "0.7"),
             ("jev-benchmark", "weekly", "0.7"),
             ("media-kit", "yearly", "0.3"),
             ("terms-of-service", "yearly", "0.3"),
@@ -213,6 +215,22 @@ class AgentCostView(TemplateView):
             sources=agent_cost.PRICES["sources"],
             checked=agent_cost.PRICES_CHECKED,
             page_updated=PAGE_LASTMOD["agent-cost"],
+            **kwargs,
+        )
+
+
+class MVPCostView(TemplateView):
+    template_name = "website/mvp_cost.html"
+
+    def get_context_data(self, **kwargs: object) -> dict[str, object]:
+        return super().get_context_data(
+            **mvp_cost.example(),
+            rates_json=mvp_cost.RATES["rates"],
+            sources=mvp_cost.RATES["sources"],
+            prices=mvp_cost.RATES["prices"],
+            companies=mvp_cost.RATES["companies"],
+            checked=mvp_cost.RATES_CHECKED,
+            page_updated=PAGE_LASTMOD["mvp-cost"],
             **kwargs,
         )
 

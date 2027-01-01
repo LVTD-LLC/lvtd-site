@@ -325,6 +325,18 @@
     "section": "research"
   },
   {
+    "name": "MVP cost calculator",
+    "description": "Estimate what a first version costs to build, and to change and host for a year.",
+    "category": "Calculator",
+    "links": [
+      {
+        "label": "Website",
+        "route": "mvp-cost"
+      }
+    ],
+    "section": "research"
+  },
+  {
     "name": "AI Steering",
     "description": "A field guide to the files that give coding agents repository context.",
     "category": "Repository context library",
