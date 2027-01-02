@@ -1,5 +1,11 @@
 # Changelog
 
+## 2027-01-02 - Redirect generator
+
+- Add a tool for website redesigns. Paste your old and new page addresses, check the matches, and copy 301 redirects for Apache, nginx, WordPress, Shopify, Squarespace, Netlify, or Cloudflare Pages.
+- Explain how to change page addresses without losing search visitors, what we tested, and what the tool leaves out.
+- Link it from the Services page, the SEO audit example, and the research lists.
+
 ## 2027-01-01 - MVP cost calculator
 
 - Add a calculator for what a first version costs to build, and to change and host for a year. List the items, move some to "Later", and see what that saves. Copy the list to send to developers.

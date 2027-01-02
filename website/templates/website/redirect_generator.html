@@ -1,0 +1,119 @@
+{% extends "website/base.html" %}
+{% load static %}
+{% block title %}301 Redirect Generator for a Website Redesign | LVTD{% endblock %}
+{% block description %}Paste your old and new page addresses. The tool matches them, shows what to check, and writes 301 redirects for Apache, nginx, WordPress, Shopify, Squarespace, or Netlify.{% endblock %}
+{% block og_title %}301 redirect generator for a website redesign{% endblock %}
+{% block og_description %}Paste your old and new page addresses, check the matches, and copy the redirects for your site.{% endblock %}
+{% block twitter_title %}301 redirect generator for a website redesign{% endblock %}
+{% block twitter_description %}Paste your old and new page addresses, check the matches, and copy the redirects for your site.{% endblock %}
+{% block structured_data %}
+  {{ block.super }}
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"301 redirect generator","url":"{{ canonical_url }}","description":"Matches old page addresses to new ones and writes 301 redirects for common servers and website builders.","applicationCategory":"DeveloperApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"dateModified":"{{ page_updated }}","publisher":{"@type":"Organization","name":"LVTD","url":"{{ site_url }}/"}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Research","item":"{{ site_url }}{% url 'research' %}"},{"@type":"ListItem","position":2,"name":"301 redirect generator","item":"{{ canonical_url }}"}]}</script>
+{% endblock %}
+{% block content %}
+<div class="cost-page redirect-page">
+<header class="cost-header">
+  <a class="text-sm muted underline" href="{% url 'research' %}">Research</a>
+  <h1>301 redirect generator for a website redesign</h1>
+  <p class="hero-text">When a redesign changes your page addresses, old links and search results stop working unless each old address sends people to the new one. Paste both lists. The tool matches them, shows you what to check, and writes the redirects for your site.</p>
+</header>
+
+<form id="redirect-form" class="cost-tool redirect-form" novalidate autocomplete="off">
+  <label><span>Old addresses</span><textarea name="old" rows="9" spellcheck="false" autocapitalize="off" wrap="off" aria-describedby="redirect-hint redirect-error">{% for line in example.old %}{{ line }}{% if not forloop.last %}
+{% endif %}{% endfor %}</textarea></label>
+  <label><span>New addresses</span><textarea name="new" rows="9" spellcheck="false" autocapitalize="off" wrap="off" aria-describedby="redirect-hint redirect-error">{% for line in example.new %}{{ line }}{% if not forloop.last %}
+{% endif %}{% endfor %}</textarea></label>
+  <p id="redirect-hint" class="cost-hint">One address per line, or the contents of a sitemap.xml file, up to 2,000 in each list. The example is a made-up bakery. Your lists stay in your browser.</p>
+  <p id="redirect-error" class="cost-error" role="alert" hidden></p>
+  <div class="cost-actions">
+    <button type="submit" class="btn btn-primary" hidden>Match addresses</button>
+    <button type="button" class="btn btn-secondary" data-clear hidden>Clear both lists</button>
+    <button type="reset" class="btn btn-secondary" hidden>Reset to the example</button>
+  </div>
+  <noscript><p class="cost-note">The tool needs JavaScript. You can still read <a href="#matching">what it does with the example</a> and the steps below.</p></noscript>
+</form>
+
+<section id="redirect-results" class="redirect-results" aria-labelledby="results-title" hidden>
+  <h2 id="results-title" tabindex="-1">Your redirects</h2>
+  <dl class="redirect-totals">
+    <div><dt>Rules ready</dt><dd data-out="rules"></dd></div>
+    <div><dt>To check</dt><dd data-out="check"></dd></div>
+    <div><dt>No redirect needed</dt><dd data-out="same"></dd></div>
+  </dl>
+  <h3>1. Check the matches</h3>
+  <p class="cost-note">Matches that need checking come first. Change any new address, or empty it to leave that page out. "No redirect needed" counts pages whose path, the part after the domain, is the same or only differs by a final slash. Check that your site still opens those with http, www, and a final slash.</p>
+  <p class="cost-note" data-none hidden>Every old path is also in the new list, so there are no rules to write.</p>
+  <ul class="redirect-rows" data-rows></ul>
+  <button type="button" class="btn btn-secondary" data-more hidden>Show more</button>
+  <datalist id="redirect-pages"></datalist>
+
+  <h3>2. Copy the rules</h3>
+  <label class="redirect-format" for="redirect-format">Where your new site runs</label>
+  <select id="redirect-format">
+    <option value="apache">Apache (.htaccess)</option>
+    <option value="nginx">nginx</option>
+    <option value="wordpress">WordPress (Redirection plugin)</option>
+    <option value="shopify">Shopify</option>
+    <option value="squarespace">Squarespace</option>
+    <option value="files">Netlify or Cloudflare Pages</option>
+  </select>
+  <p class="cost-note" data-help="apache">Paste these at the top of the .htaccess file in your site's main folder, above any other rules. Save a copy of the file first. They need Apache's rewrite module, which most hosts turn on.</p>
+  <p class="cost-note" data-help="nginx" hidden>Paste these at the top of the <code>server</code> block for your site, above any <code>rewrite</code> lines. Then run <code>nginx -t</code> and reload nginx.</p>
+  <p class="cost-note" data-help="wordpress" hidden>For the free <a href="https://redirection.me/support/import-export/">Redirection plugin</a>. Import the file as a CSV. In the plugin's <a href="https://redirection.me/support/options/">options</a>, turn on "Ignore trailing slashes" so that both forms of an address work.</p>
+  <p class="cost-note" data-help="shopify" hidden>In Shopify, go to Content, Menus, URL redirects, then Import. Shopify <a href="https://help.shopify.com/en/manual/online-store/menus-and-links/url-redirect/import-export-url-redirects">only redirects pages that no longer exist</a>, and can't redirect some addresses, such as those starting with /cart or /services.</p>
+  <p class="cost-note" data-help="squarespace" hidden>Paste these into the <a href="https://support.squarespace.com/hc/en-us/articles/205815308-URL-redirects">URL mappings panel</a>. Delete or disable the old page first, because Squarespace only redirects pages that no longer exist. The panel holds about 2,500 lines.</p>
+  <p class="cost-note" data-help="files" hidden>Save these as a file named <code>_redirects</code>, with no extension, in the folder you publish. Delete the old pages, because <a href="https://docs.netlify.com/routing/redirects/redirect-options/">Netlify shows a file that still exists</a> instead of redirecting. Each address takes two lines, and <a href="https://developers.cloudflare.com/pages/configuration/redirects/">Cloudflare Pages allows 2,000 lines</a> like these.</p>
+  <textarea id="redirect-output" rows="9" readonly wrap="off" spellcheck="false" aria-label="Redirect rules"></textarea>
+  <ul class="cost-list redirect-notes" data-notes></ul>
+  <div class="cost-actions">
+    <button type="button" class="btn btn-primary" data-copy>Copy the rules</button>
+    <button type="button" class="btn btn-secondary" data-save="rules">Download the rules</button>
+    <button type="button" class="btn btn-secondary" data-save="sheet">Download the full list (CSV)</button>
+  </div>
+  <p class="cost-note" role="status" data-status></p>
+</section>
+
+<div class="cost-text">
+<h2 id="steps">How to redesign a website without losing SEO</h2>
+<p>Search engines know your pages by their addresses. If an address changes and nothing points to the new one, visitors get an error and Google has to find the page again. Keep addresses the same where you can. For the rest:</p>
+<ol class="cost-list">
+<li><strong>List the old addresses before the old site goes away.</strong> Start with its sitemap, usually at yoursite.com/sitemap.xml. Add the pages from Search Console, Google's free report on your search results, because people may still visit pages that the sitemap leaves out.</li>
+<li><strong>Match each one to the closest new page.</strong> Google advises against <a href="https://developers.google.com/search/docs/crawling-indexing/site-move-with-url-changes">sending many old pages to the homepage</a>. It may treat those as missing. If nothing on the new site replaces a page, let the old address show a "not found" page.</li>
+<li><strong>Use permanent redirects.</strong> A 301 tells Google that <a href="https://developers.google.com/search/docs/crawling-indexing/301-redirects">the new address should appear in search results</a>. A 302 says the move is temporary.</li>
+<li><strong>Go straight to the final address.</strong> If a page has moved before, update the older redirect too, so that visitors don't pass through two.</li>
+<li><strong>Update your own links, sitemap, and canonical tags.</strong> A canonical tag names a page's main address. When our product CiteGuild moved to a new domain, one article <a href="https://github.com/LVTD-LLC/citeguild/pull/82">still named the old one</a>.</li>
+<li><strong>Test on launch day.</strong> Open your ten most visited old addresses. Each should land on the right page. Then watch for "not found" pages in Search Console over the next few weeks.</li>
+<li><strong>Keep the redirects for at least a year.</strong> That's <a href="https://developers.google.com/search/docs/crawling-indexing/site-move-with-url-changes">Google's advice</a>, and longer is better for people with old links.</li>
+</ol>
+<p>Redirects don't guarantee the same rankings. If the new page says less than the old one, or answers a different question, it can still lose visitors.</p>
+
+<h2 id="matching">How the tool matches pages</h2>
+<p>It compares the addresses, not what's on the pages. This is what it does with the bakery example:</p>
+<div class="steering-table" tabindex="0" role="region" aria-labelledby="matching">
+<table>
+<thead><tr><th scope="col">Old address</th><th scope="col">New address</th><th scope="col">Why</th></tr></thead>
+<tbody>
+{% for row in example.rows %}<tr><td><code>{{ row.old }}</code></td><td>{% if row.new %}<code>{{ row.new }}</code>{% else %}None{% endif %}</td><td>{{ row.meaning }}</td></tr>
+{% endfor %}</tbody>
+</table>
+</div>
+<p>"Same page name" and "Similar words" are guesses, so look at every one. Two pages can share words and still be about different things. /fr/contact and /en/contact share a name, but they're for different readers.</p>
+
+<h2 id="tested">What we tested</h2>
+<p>On January 2, 2027, we made rules for 356 test addresses, including ones with accents, spaces, quotes, and brackets. We loaded them into Apache 2.4.71 and nginx 1.26.3 on our own machine and opened each address with and without a final slash. All of them led to the right place.</p>
+<p>Our first version failed a harder test. Many sites show /about but keep the page in a file called about.html. There, a simple rule from /about.html to /about sends visitors in circles. The rules now act only on the address a visitor asked for. We ran all 356 again on sites set up that way, and they worked. Your site may have other rules that we didn't test, so open a few old and new addresses after you add these.</p>
+<p>We checked the <code>_redirects</code> format with Netlify's own file reader. The WordPress, Shopify, Squarespace, and Cloudflare formats follow each company's instructions or sample file, but we haven't tried them on a live site. Import two or three rules first.</p>
+
+<h2 id="limits">What it leaves out</h2>
+<ul class="cost-list">
+<li><strong>Addresses with a question mark,</strong> such as /products?page=2. These formats handle them differently, so they need a rule written by hand. Extra tags on a visit, such as ?utm_source=news, do work on Apache and nginx, and reach the new page.</li>
+<li><strong>Patterns.</strong> If you renamed a whole folder and kept the page names, one rule can cover all of it. This tool writes one for each address, which is longer but easier to check.</li>
+<li><strong>Whether the pages exist.</strong> The tool doesn't open your site, so it can't tell if a new address works.</li>
+<li><strong>Images and documents.</strong> Add a PDF's address to both lists if people link to it.</li>
+</ul>
+<p>The <a href="https://github.com/LVTD-LLC/lvtd-site/blob/main/static/js/redirect-generator.js">code is public</a>. For other problems to look for, see <a href="{% url 'blog-detail' 'seo-audit-example' %}">our SEO audit example</a>. We also <a href="{% url 'services' %}">build websites and do SEO for businesses</a>.</p>
+</div>
+</div>
+<script defer src="{% static 'js/redirect-generator.js' %}"></script>
+{% endblock %}

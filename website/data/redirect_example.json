@@ -1,0 +1,64 @@
+{
+  "old": [
+    "https://example.com/",
+    "https://example.com/about.html",
+    "https://example.com/contact/",
+    "https://example.com/menu/sourdough-bread",
+    "https://example.com/services/wedding-cake-orders",
+    "https://example.com/christmas-2024",
+    "https://example.com/products?page=2"
+  ],
+  "new": [
+    "https://example.com/",
+    "https://example.com/about",
+    "https://example.com/contact",
+    "https://example.com/breads/sourdough-bread",
+    "https://example.com/breads/rye-bread",
+    "https://example.com/wedding-cakes",
+    "https://example.com/guides/storing-bread"
+  ],
+  "rows": [
+    {
+      "old": "/",
+      "new": "/",
+      "why": "same",
+      "meaning": "Same path, so nothing to do"
+    },
+    {
+      "old": "/about.html",
+      "new": "/about",
+      "why": "spelling",
+      "meaning": "Same page, new spelling"
+    },
+    {
+      "old": "/contact/",
+      "new": "/contact",
+      "why": "slash",
+      "meaning": "Only the final slash differs, so no rule"
+    },
+    {
+      "old": "/menu/sourdough-bread",
+      "new": "/breads/sourdough-bread",
+      "why": "name",
+      "meaning": "Same page name in a new folder, so check it"
+    },
+    {
+      "old": "/services/wedding-cake-orders",
+      "new": "/wedding-cakes",
+      "why": "words",
+      "meaning": "Similar words, so check it"
+    },
+    {
+      "old": "/christmas-2024",
+      "new": "",
+      "why": "none",
+      "meaning": "No match, so you decide"
+    },
+    {
+      "old": "/products?page=2",
+      "new": "",
+      "why": "query",
+      "meaning": "Has a question mark, so it needs a rule written by hand"
+    }
+  ]
+}

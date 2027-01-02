@@ -31,14 +31,15 @@ PROJECTS = {
 PAGE_LASTMOD = {
     "home": "2026-12-26",
     "products": "2026-12-28",
-    "services": "2027-01-01",
+    "services": "2027-01-02",
     "games": "2026-12-12",
-    "research": "2027-01-01",
+    "research": "2027-01-02",
     "blog-list": "2026-12-27",
     "diamond-study": "2026-12-23",
     "ai-steering": "2026-12-29",
     "agent-cost": "2026-12-30",
     "mvp-cost": "2027-01-01",
+    "redirect-generator": "2027-01-02",
     "jev-benchmark": "2026-09-29",
     "media-kit": "2026-12-23",
     "terms-of-service": "2026-11-18",
@@ -89,6 +90,7 @@ def sitemap_xml(request: HttpRequest) -> HttpResponse:
             ("ai-steering", "monthly", "0.7"),
             ("agent-cost", "monthly", "0.7"),
             ("mvp-cost", "monthly", "0.7"),
+            ("redirect-generator", "monthly", "0.7"),
             ("jev-benchmark", "weekly", "0.7"),
             ("media-kit", "yearly", "0.3"),
             ("terms-of-service", "yearly", "0.3"),
@@ -233,6 +235,16 @@ class MVPCostView(TemplateView):
             page_updated=PAGE_LASTMOD["mvp-cost"],
             **kwargs,
         )
+
+
+class RedirectGeneratorView(TemplateView):
+    template_name = "website/redirect_generator.html"
+    extra_context = {
+        "example": json.loads(
+            (Path(__file__).parent / "data" / "redirect_example.json").read_text()
+        ),
+        "page_updated": PAGE_LASTMOD["redirect-generator"],
+    }
 
 
 class BlogListView(ListView):

@@ -26,8 +26,12 @@ Claims the public site may make, with their source. Recheck a dated claim before
 | The 18 problems in the SEO audit example were found on eight LVTD websites and fixed from September 19 to December 22, 2026 | static/data/seo-audit-example.csv, with the public pull request for each; the choice, grouping, and order are our judgment | 2026-12-31 |
 | On January 1, 2027, the GSA price data had 3,060 hourly prices for job titles containing "software developer", from 882 companies: a quarter at or below $110, half at or below $137, three quarters at or below $169 | website/data/mvp_rates.json, from the public GSA ceiling rates API. The data changes daily; read it again by 2027-04 | 2027-01-01 |
 | Hosting, email, and app store prices in the MVP cost calculator | The price pages linked in its table; recheck by 2027-04 | 2027-01-01 |
+| On January 2, 2027, redirect rules for 356 addresses led to the right place on Apache 2.4.71 and nginx 1.26.3, with and without a final slash, on a plain site and on one that serves /about from about.html. An earlier version looped on the second | Local test with Debian packages; rerun it when static/js/redirect-generator.js changes | 2027-01-02 |
+| Redirect formats and limits for Netlify, Cloudflare Pages, Shopify, Squarespace, and the WordPress Redirection plugin | The documentation linked on /redirect-generator/ and Shopify's sample CSV; recheck by 2027-07 | 2027-01-02 |
 
 ## Do not claim
+
+- That the redirect generator keeps rankings, or that its WordPress, Shopify, Squarespace, and Cloudflare output was tried on a live site.
 
 - That the calculator's example days, or the GSA prices, are LVTD's rates or what our own MVPs cost. We publish neither.
 - That the 18 problems came from one audit, are everything we found, or show how common each problem is. Nor that fixing them brought visitors.
