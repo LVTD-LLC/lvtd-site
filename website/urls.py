@@ -47,6 +47,11 @@ urlpatterns = [
         views.MVPCostView.as_view(),
         name="mvp-cost",
     ),
+    path(
+        "redirect-generator/",
+        views.RedirectGeneratorView.as_view(),
+        name="redirect-generator",
+    ),
     path("blog/", views.BlogListView.as_view(), name="blog-list"),
     path(
         "blog/diamond-cut-study/",

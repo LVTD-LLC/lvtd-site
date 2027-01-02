@@ -17,7 +17,7 @@ from django.test import Client, TestCase, override_settings
 from django.urls import reverse
 from django.utils.html import escape
 
-from website import agent_cost, mvp_cost
+from website import agent_cost, mvp_cost, views
 from website.models import BlogPost
 
 JEV_URL = "/blog/jev-ai-model-benchmark/"
@@ -1488,6 +1488,161 @@ class MVPCostCalculatorTests(TestCase):
             reverse("blog-list"),
             reverse("blog-detail", args=["mvp-scope-example"]),
             reverse("blog-detail", args=["how-long-does-it-take-to-build-an-mvp"]),
+            reverse("sitemap"),
+        ):
+            self.assertContains(self.client.get(page), url)
+
+
+class RedirectGeneratorTests(TestCase):
+    script = settings.BASE_DIR / "static" / "js" / "redirect-generator.js"
+
+    def run_script(self, code, data=None):
+        return json.loads(
+            subprocess.run(
+                [
+                    "node",
+                    "-e",
+                    "const g = require(process.argv[1]);"
+                    "const data = JSON.parse(process.argv[2]);"
+                    "const list = (text) => g.readList(text).items;"
+                    "const rows = (a, b) => g.match(list(a), list(b));"
+                    f"console.log(JSON.stringify({code}));",
+                    str(self.script),
+                    json.dumps(data),
+                ],
+                check=True,
+                capture_output=True,
+                text=True,
+            ).stdout
+        )
+
+    @unittest.skipUnless(shutil.which("node"), "Node.js is not installed")
+    def test_example_table_matches_the_script(self):
+        example = views.RedirectGeneratorView.extra_context["example"]
+        found = self.run_script(
+            "rows(data.old.join('\\n'), data.new.join('\\n')).map(r => "
+            "({old: r.from.path + r.from.query, "
+            "new: r.to ? r.to.path : '', why: r.why}))",
+            example,
+        )
+        self.assertEqual(
+            found,
+            [{k: row[k] for k in ("old", "new", "why")} for row in example["rows"]],
+        )
+
+    @unittest.skipUnless(shutil.which("node"), "Node.js is not installed")
+    def test_rules_for_each_format(self):
+        rules = self.run_script(
+            "Object.fromEntries(Object.keys(g.FORMATS).map(f => "
+            "[f, g.build(rows('/a.html', '/a'), f).text]))"
+        )
+        self.assertEqual(
+            rules,
+            {
+                "apache": "RewriteEngine On\n"
+                "RewriteCond %{ENV:REDIRECT_STATUS} ^$\n"
+                "RewriteRule ^/?a\\.html/?$ /a [R=301,L,NE,NS]\n",
+                "nginx": 'if ($request_uri ~ "^/a\\.html/?(?:\\?|$)") '
+                '{ return 301 "/a$is_args$args"; }\n',
+                "files": "/a.html /a 301\n/a.html/ /a 301\n",
+                "wordpress": "/a.html,/a,0,301\n",
+                "squarespace": "/a.html -> /a 301\n",
+                "shopify": "Redirect from,Redirect to\n/a.html,/a\n",
+            },
+        )
+
+    @unittest.skipUnless(shutil.which("node"), "Node.js is not installed")
+    def test_risky_addresses_are_left_out(self):
+        reasons = self.run_script(
+            "['apache', 'files', 'wordpress', 'squarespace'].map(f => "
+            "g.build(rows('/index.html/\\n/b?x=1\\n/gone\\n/About', '/\\n/about'), f)"
+            ".left.map(l => l.reason))"
+        )
+        self.assertEqual(
+            reasons,
+            [
+                ["query", "none"],
+                ["index", "query", "none"],
+                ["query", "none", "capitals"],
+                ["query", "none"],
+            ],
+        )
+
+    @unittest.skipUnless(shutil.which("node"), "Node.js is not installed")
+    def test_reads_messy_lists(self):
+        found = self.run_script(
+            "g.readList(data, true)",
+            "<urlset><url><loc>/a</loc></url></urlset>\n"
+            "/b\t200\n/a/\nbad\n/#/app\nhttps://$x/y",
+        )
+        self.assertEqual([item["path"] for item in found["items"]], ["/a", "/b"])
+        self.assertEqual(found["bad"], ["bad", "/#/app", "https://$x/y"])
+        self.assertEqual((found["repeats"], found["columns"]), (1, 1))
+
+    @unittest.skipUnless(shutil.which("node"), "Node.js is not installed")
+    def test_a_backslash_cannot_end_a_quoted_rule(self):
+        rule = self.run_script(
+            "g.build([{from: g.parse('/a'), to: g.parse('/b?x=\\\\'), why: 'edited'}],"
+            " 'nginx').text"
+        )
+        self.assertIn('return 301 "/b?x=%5C";', rule)
+
+    @unittest.skipUnless(shutil.which("node"), "Node.js is not installed")
+    def test_prefers_the_same_domain(self):
+        found = self.run_script(
+            "rows('https://e.test/a.html\\nhttps://e.test/b',"
+            " 'https://shop.e.test/b\\nhttps://e.test/b\\nhttps://e.test/a')"
+            ".map(r => [r.to.host, r.why])"
+        )
+        self.assertEqual(found, [["e.test", "spelling"], ["e.test", "same"]])
+
+    @unittest.skipUnless(shutil.which("node"), "Node.js is not installed")
+    def test_loops_and_chains_are_found(self):
+        found = self.run_script(
+            "(() => { const r = rows('/x\\n/y', '/n');"
+            "r[0].to = g.parse('/y'); r[0].why = 'edited';"
+            "r[1].to = g.parse('/y/'); r[1].why = 'edited';"
+            "return [[...g.check(r).values()], g.build(r, 'nginx').count]; })()"
+        )
+        self.assertEqual(found, [["chain", "loop"], 0])
+
+    @unittest.skipUnless(shutil.which("node"), "Node.js is not installed")
+    def test_a_new_domain_redirects_unchanged_pages(self):
+        self.assertEqual(
+            self.run_script(
+                "g.build(rows('https://old.test/a', 'https://new.test/a'), "
+                "'shopify').text"
+            ),
+            "Redirect from,Redirect to\n/a,https://new.test/a\n",
+        )
+
+    @override_settings(SITE_URL="https://lvtd.test")
+    def test_page_has_valid_data(self):
+        response = self.client.get(reverse("redirect-generator"))
+        self.assertContains(
+            response,
+            '<link rel="canonical" href="https://lvtd.test/redirect-generator/" />',
+        )
+        blocks = [
+            json.loads(block)
+            for block in re.findall(
+                r'<script type="application/ld\+json">(.*?)</script>',
+                response.content.decode(),
+                re.S,
+            )
+        ]
+        self.assertEqual(
+            [block["@type"] for block in blocks],
+            ["Organization", "WebApplication", "BreadcrumbList"],
+        )
+
+    def test_tool_is_discoverable(self):
+        url = reverse("redirect-generator")
+        for page in (
+            reverse("services"),
+            reverse("research"),
+            reverse("blog-list"),
+            reverse("blog-detail", args=["seo-audit-example"]),
             reverse("sitemap"),
         ):
             self.assertContains(self.client.get(page), url)

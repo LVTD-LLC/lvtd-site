@@ -313,6 +313,18 @@
     ]
   },
   {
+    "name": "301 redirect generator",
+    "description": "Match old page addresses to new ones after a redesign, and get redirects for your site.",
+    "category": "Website tool",
+    "links": [
+      {
+        "label": "Website",
+        "route": "redirect-generator"
+      }
+    ],
+    "section": "research"
+  },
+  {
     "name": "AI agent cost calculator",
     "description": "Estimate what an agent costs per run and per month, including the time spent checking it.",
     "category": "Calculator",
